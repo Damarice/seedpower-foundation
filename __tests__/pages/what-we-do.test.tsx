@@ -29,7 +29,7 @@ describe('WhatWeDoPage', () => {
   it('renders the five programme card titles', () => {
     render(<WhatWeDoPage />);
     const titles = [
-      'Education Centers',
+      'SeedPower School',
       'Teacher Training',
       'Water & Sanitation',
       'Sustainable Food Project',
@@ -55,7 +55,7 @@ describe('WhatWeDoPage', () => {
   it('all programme cards link to their correct routes', () => {
     render(<WhatWeDoPage />);
     const routes = [
-      [/learn more about education centers/i, '/what-we-do/education'],
+      [/learn more about seedpower school/i, '/what-we-do/education'],
       [/learn more about teacher training/i, '/what-we-do/teacher-training'],
       [/learn more about water & sanitation/i, '/what-we-do/wash'],
       [/learn more about sustainable food project/i, '/what-we-do/food-project'],

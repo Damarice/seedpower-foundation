@@ -45,15 +45,15 @@ describe('HomePage', () => {
     const impact = screen.getByRole('region', { name: /our impact/i });
     // F3 fix: each stat's figure and label render as separate visible texts
     // (the combined aria-label was removed).
-    expect(within(impact).getByText('410', { selector: '.sr-only' })).toBeInTheDocument();
-    expect(within(impact).getByText('Children Supported')).toBeInTheDocument();
+    expect(within(impact).getByText('225', { selector: '.sr-only' })).toBeInTheDocument();
+    expect(within(impact).getByText('Oyugis Campus Students')).toBeInTheDocument();
+    expect(within(impact).getByText('185', { selector: '.sr-only' })).toBeInTheDocument();
+    expect(within(impact).getByText('GF Campus, Nyakach Students')).toBeInTheDocument();
     expect(within(impact).getByText('1,738', { selector: '.sr-only' })).toBeInTheDocument();
     expect(
       within(impact).getByText('People Reached Through Teacher Development')
     ).toBeInTheDocument();
     expect(within(impact).queryByText('Educators Trained')).not.toBeInTheDocument();
-    expect(within(impact).getByText('2', { selector: '.sr-only' })).toBeInTheDocument();
-    expect(within(impact).getByText('Education Campuses')).toBeInTheDocument();
     expect(within(impact).getByText('2018', { selector: '.sr-only' })).toBeInTheDocument();
     expect(within(impact).queryByText(/women/i)).not.toBeInTheDocument();
     expect(within(impact).getByText('Year Founded')).toBeInTheDocument();
@@ -69,7 +69,7 @@ describe('HomePage', () => {
   it('renders the five programme card titles', () => {
     render(<HomePage />);
     const titles = [
-      'Education Centers',
+      'SeedPower School',
       'Teacher Training',
       'Water & Sanitation',
       'Sustainable Food Project',
@@ -96,7 +96,7 @@ describe('HomePage', () => {
         'Creating opportunities and lasting change through education, empowerment and community care.'
       )
     ).toBeInTheDocument();
-    expect(screen.getByText('410 students supported')).toBeInTheDocument();
+    expect(screen.getAllByText('225 Oyugis · 185 Grinnell Family')).not.toHaveLength(0);
     expect(screen.queryByText(/women/i)).not.toBeInTheDocument();
     expect(screen.getByText('1,738 people reached across 47 counties')).toBeInTheDocument();
     expect(screen.getByLabelText('Programme status')).toHaveTextContent('In Development');
@@ -105,7 +105,7 @@ describe('HomePage', () => {
   it('uses the existing route for each programme and the programmes index', () => {
     render(<HomePage />);
     const routes = [
-      ['/what-we-do/education', /learn more about education centers/i],
+      ['/what-we-do/education', /learn more about seedpower school/i],
       ['/what-we-do/teacher-training', /learn more about teacher training/i],
       ['/what-we-do/wash', /learn more about water & sanitation/i],
       ['/what-we-do/food-project', /learn more about sustainable food project/i],
@@ -129,7 +129,7 @@ describe('HomePage', () => {
 
   it('renders both verified story headlines', () => {
     render(<HomePage />);
-    expect(screen.getByRole('heading', { level: 3, name: 'From 12 Students to 410' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 3, name: 'Growing Across Two Campuses' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 3, name: 'Bringing Clean Water Closer' })).toBeInTheDocument();
   });
 

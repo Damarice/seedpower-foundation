@@ -71,7 +71,8 @@ export default function ImpactPage() {
       <ImpactStatsSection
         ariaLabel="Impact statistics"
         stats={[
-          { figure: '410', label: 'Children supported across two campuses' },
+          { figure: '225', label: 'Oyugis campus students' },
+          { figure: '185', label: 'GF campus, Nyakach students' },
           {
             figure: '1,738',
             label: 'People reached through teacher development',

@@ -32,10 +32,10 @@ export const metadata: Metadata = {
 
 const programmes = [
   {
-    title: 'Education Centers',
+    title: 'SeedPower School',
     description:
-      'Two campuses serving 410 vulnerable children and those with special needs in Oyugis (est. 2019) and Nyakach (est. 2021), Kenya.',
-    stats: [{ label: '410 students' }, { label: 'Two campuses' }],
+      'Two campuses serving vulnerable children and those with special needs in Oyugis (225 students, est. 2019) and Nyakach (185 students, est. 2021), Kenya.',
+    stats: [{ label: '225 Oyugis students' }, { label: '185 Nyakach students' }],
     href: '/what-we-do/education',
     imageSrc: '/images/programmes/programme-education-card.jpg',
     imageAlt: 'Two pupils read together in a classroom.',

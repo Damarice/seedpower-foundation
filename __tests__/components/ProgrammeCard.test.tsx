@@ -11,7 +11,7 @@ jest.mock('next/navigation', () => ({
 }));
 
 const baseProps = {
-  title: 'Education Centers',
+  title: 'SeedPower School',
   description: 'Providing quality education to children in Oyugis and Nyakach.',
   href: '/what-we-do/education',
 };
@@ -28,7 +28,7 @@ describe('ProgrammeCard', () => {
     await act(async () => {
       render(<ProgrammeCard {...baseProps} />);
     });
-    const heading = screen.getByRole('heading', { level: 3, name: 'Education Centers' });
+    const heading = screen.getByRole('heading', { level: 3, name: 'SeedPower School' });
     expect(heading).toBeInTheDocument();
   });
 
@@ -52,7 +52,7 @@ describe('ProgrammeCard', () => {
       render(<ProgrammeCard {...baseProps} />);
     });
     expect(
-      screen.getByRole('img', { name: 'Photo placeholder for Education Centers' })
+      screen.getByRole('img', { name: 'Photo placeholder for SeedPower School' })
     ).toBeInTheDocument();
     expect(screen.getByText('Photo placeholder')).toBeInTheDocument();
   });
@@ -124,7 +124,7 @@ describe('ProgrammeCard', () => {
     await act(async () => {
       render(<ProgrammeCard {...baseProps} />);
     });
-    const link = screen.getByRole('link', { name: /learn more about education centers/i });
+    const link = screen.getByRole('link', { name: /learn more about seedpower school/i });
     expect(link).toBeInTheDocument();
   });
 

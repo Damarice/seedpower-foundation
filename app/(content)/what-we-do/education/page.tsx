@@ -1,5 +1,5 @@
 /**
- * Education Centers — /what-we-do/education
+ * SeedPower School — /what-we-do/education
  *
  * Content sourced from:
  *   - docs/content/page-what-we-do.html (verbatim campus descriptions)
@@ -51,12 +51,12 @@ const campuses = [
 ] as const;
 
 export const metadata: Metadata = {
-  title: 'Education Centers',
+  title: 'SeedPower School',
   description:
-    'SeedPower Foundation operates two education campuses in Kenya — Oyugis (established 2019) and Nyakach (established 2021) — serving 410 vulnerable children and those with special needs.',
+    'SeedPower Foundation operates two education campuses in Kenya — Oyugis (225 students, established 2019) and Nyakach (185 students, established 2021) — serving vulnerable children and those with special needs.',
   alternates: { canonical: '/what-we-do/education' },
   openGraph: {
-    title: 'Education Centers | SeedPower Foundation',
+    title: 'SeedPower School | SeedPower Foundation',
     description:
       'Two campuses in Kenya serving vulnerable children and those with special needs in Oyugis and Nyakach.',
     url: '/what-we-do/education',
@@ -69,7 +69,7 @@ export default function EducationPage() {
     <>
       <ProgrammePageHero
         headingId="education-heading"
-        title="Education Centers"
+        title="SeedPower School"
         description="SeedPower’s campuses in Oyugis and Nyakach offer education to vulnerable children, children at risk, and children with special needs."
         imageLabel="SeedPower education campuses photography placeholder"
         imageSrc="/images/programmes/education-school-gathering.jpg"
@@ -86,12 +86,10 @@ export default function EducationPage() {
             >
               Our Campuses
             </Heading>
-            <p className="mb-0 font-[var(--font-body)] text-[var(--color-text-secondary)]">
-              <span className="font-[var(--font-heading)] text-3xl font-bold text-[var(--color-brand)]">
-                410
-              </span>{' '}
-              students across both campuses
-            </p>
+            <div className="flex gap-6 font-[var(--font-body)] text-[var(--color-text-secondary)]">
+              <p className="mb-0"><strong className="font-[var(--font-heading)] text-3xl text-[var(--color-brand)]">225</strong> Oyugis students</p>
+              <p className="mb-0"><strong className="font-[var(--font-heading)] text-3xl text-[var(--color-brand)]">185</strong> Nyakach students</p>
+            </div>
           </div>
 
           <div className="space-y-12 tablet:space-y-16">

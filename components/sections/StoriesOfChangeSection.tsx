@@ -12,10 +12,10 @@ const stories = [
   {
     id: 'education',
     category: 'Education & Inclusion',
-    title: 'From 12 Students to 410',
+    title: 'Growing Across Two Campuses',
     description:
-      'What began with 12 students in January 2019 has grown into two learning campuses supporting 410 children, including children with special educational needs.',
-    impact: '410 children supported',
+      'SeedPower School now serves 225 students at its Oyugis campus and 185 students at the Grinnell Family campus in Nyakach.',
+    impact: '225 Oyugis · 185 Grinnell Family',
     placeholder: 'Education and inclusive classroom photography placeholder',
     href: '/what-we-do/education',
     imageSrc: '/images/programmes/inclusive-classroom-support.jpg',

@@ -4,7 +4,8 @@
  * Visual Design Direction v2.0 — Section 3.2 (Homepage Section Sequence).
  *
  * STATISTICS — confirmed figures only (Architecture v1.2 Section 13, Phase 5):
- *   - 410 students across the Oyugis and Nyakach campuses
+ *   - 225 students at the Oyugis campus
+ *   - 185 students at the Grinnell Family campus in Nyakach
  *   - 1,738 individuals reached through teacher development across 47 counties
  *   - Founded 2018, Registered 2019
  *
@@ -54,24 +55,24 @@ export default function HomePage() {
 
       {/* ══ Impact Statistics
           Confirmed figures only: Architecture v1.2 Section 13, Phase 5.
-          Confirmed figures: 410 students, 2 campuses, founded 2018,
-          1,738 people reached.
+          Confirmed figures: 225 Oyugis students, 185 Nyakach students,
+          founded 2018, 1,738 people reached.
           "8 Active Programmes" excluded — not in confirmed list; campus count
           and in-development status make the figure inaccurate.
           ══ */}
       <ImpactStatsSection
         stats={[
           {
-            figure: '410',
-            label: 'Children Supported',
+            figure: '225',
+            label: 'Oyugis Campus Students',
+          },
+          {
+            figure: '185',
+            label: 'GF Campus, Nyakach Students',
           },
           {
             figure: '1,738',
             label: 'People Reached Through Teacher Development',
-          },
-          {
-            figure: '2',
-            label: 'Education Campuses',
           },
           {
             figure: '2018',
@@ -86,10 +87,10 @@ export default function HomePage() {
         subheading="Creating opportunities and lasting change through education, empowerment and community care."
         programmes={[
           {
-            title: 'Education Centers',
+            title: 'SeedPower School',
             description:
               'Inclusive learning and educational support for children, including those with special needs, across our Oyugis and Grinnell Family campuses.',
-            impactDetail: '410 students supported',
+            impactDetail: '225 Oyugis · 185 Grinnell Family',
             href: '/what-we-do/education',
             imageSrc: '/images/programmes/pupils-sharing-classwork.jpg',
             imageAlt: 'Pupils present their learning materials in a classroom.',

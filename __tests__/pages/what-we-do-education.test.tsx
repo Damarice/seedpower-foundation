@@ -12,11 +12,11 @@ describe('EducationPage', () => {
     expect(document.body).toBeTruthy();
   });
 
-  it('has a single H1 "Education Centers"', () => {
+  it('has a single H1 "SeedPower School"', () => {
     render(<EducationPage />);
     const h1s = screen.getAllByRole('heading', { level: 1 });
     expect(h1s).toHaveLength(1);
-    expect(h1s[0]).toHaveTextContent('Education Centers');
+    expect(h1s[0]).toHaveTextContent('SeedPower School');
   });
 
   it('renders the programme hero with its education photograph', () => {
@@ -50,10 +50,10 @@ describe('EducationPage', () => {
     expect(screen.getByText('185 students')).toBeInTheDocument();
   });
 
-  it('mentions 410 students as combined total', () => {
+  it('renders the Oyugis and Nyakach totals separately', () => {
     render(<EducationPage />);
-    const total = screen.getByText('410');
-    expect(total.closest('p')).toHaveTextContent('410 students across both campuses');
+    expect(screen.getByText('225', { selector: 'strong' }).closest('p')).toHaveTextContent('225 Oyugis students');
+    expect(screen.getByText('185', { selector: 'strong' }).closest('p')).toHaveTextContent('185 Nyakach students');
   });
 
   it('provides distinct photographs for both campuses', () => {

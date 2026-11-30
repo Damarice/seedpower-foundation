@@ -33,11 +33,15 @@ describe('ImpactPage', () => {
 
   it('renders the verified impact statistics without adding programme totals', () => {
     render(<ImpactPage />);
-    expect(screen.getByTestId('impact-counter-410')).toHaveTextContent('410');
+    expect(screen.getByTestId('impact-counter-225')).toHaveTextContent('225');
+    expect(screen.getByTestId('impact-counter-185')).toHaveTextContent('185');
     expect(screen.getByTestId('impact-counter-1738')).toHaveTextContent('1,738');
     expect(screen.getByTestId('impact-counter-2018')).toHaveTextContent('2018');
     expect(
-      screen.getByText('Children supported across two campuses')
+      screen.getByText('Oyugis campus students')
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText('GF campus, Nyakach students')
     ).toBeInTheDocument();
     expect(
       screen.getByText('People reached through teacher development')
