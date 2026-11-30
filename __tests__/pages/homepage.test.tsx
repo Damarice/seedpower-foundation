@@ -52,6 +52,8 @@ describe('HomePage', () => {
       within(impact).getByText('People Reached Through Teacher Development')
     ).toBeInTheDocument();
     expect(within(impact).queryByText('Educators Trained')).not.toBeInTheDocument();
+    expect(within(impact).getByText('2', { selector: '.sr-only' })).toBeInTheDocument();
+    expect(within(impact).getByText('Education Campuses')).toBeInTheDocument();
     expect(within(impact).getByText('2018', { selector: '.sr-only' })).toBeInTheDocument();
     expect(within(impact).queryByText(/women/i)).not.toBeInTheDocument();
     expect(within(impact).getByText('Year Founded')).toBeInTheDocument();

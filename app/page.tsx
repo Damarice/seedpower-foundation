@@ -54,7 +54,8 @@ export default function HomePage() {
 
       {/* ══ Impact Statistics
           Confirmed figures only: Architecture v1.2 Section 13, Phase 5.
-          Confirmed figures: 410 students, founded 2018, 1,738 people reached.
+          Confirmed figures: 410 students, 2 campuses, founded 2018,
+          1,738 people reached.
           "8 Active Programmes" excluded — not in confirmed list; campus count
           and in-development status make the figure inaccurate.
           ══ */}
@@ -67,6 +68,10 @@ export default function HomePage() {
           {
             figure: '1,738',
             label: 'People Reached Through Teacher Development',
+          },
+          {
+            figure: '2',
+            label: 'Education Campuses',
           },
           {
             figure: '2018',
