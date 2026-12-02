@@ -31,6 +31,7 @@
 import type { Metadata } from 'next';
 import { Section } from '@/components/layout/Section';
 import { Container } from '@/components/layout/Container';
+import { SectionJumpNav } from '@/components/layout/SectionJumpNav';
 import { Heading, Text } from '@/components/ui/Typography';
 import { ExternalLink } from '@/components/primitives/ExternalLink';
 import { ContactForm } from '@/components/forms/ContactForm';
@@ -76,6 +77,12 @@ export default function ContactPage() {
 
       <Section background="white" aria-labelledby="contact-channels-heading">
         <Container>
+          <SectionJumpNav
+            items={[
+              { id: 'contact-channels-heading', label: 'Contact Details' },
+              { id: 'enquiry-form-heading', label: 'Send an Enquiry' },
+            ]}
+          />
           <Heading
             variant="h2"
             id="contact-channels-heading"

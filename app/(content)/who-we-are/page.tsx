@@ -29,6 +29,7 @@ import Image from 'next/image';
 import { ButtonLink } from '@/components/ui/ButtonLink';
 import { Section } from '@/components/layout/Section';
 import { Container } from '@/components/layout/Container';
+import { SectionJumpNav } from '@/components/layout/SectionJumpNav';
 import { Heading, Text } from '@/components/ui/Typography';
 
 export const metadata: Metadata = {
@@ -270,6 +271,14 @@ export default function WhoWeArePage() {
         className="py-12 tablet:py-16 desktop:py-20"
       >
         <Container>
+          <SectionJumpNav
+            items={[
+              { id: 'founders-heading', label: 'Founders' },
+              { id: 'mission-heading', label: 'Mission & Vision' },
+              { id: 'values-heading', label: 'Values' },
+              { id: 'board-heading', label: 'Advisory Board' },
+            ]}
+          />
           <div className="mb-8 tablet:mb-10">
             <div className="mb-5">
               <p className="mb-2 font-[var(--font-body)] text-xs font-bold uppercase tracking-[0.16em] text-[var(--color-brand)]">

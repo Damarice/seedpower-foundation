@@ -6,6 +6,7 @@
 import type { Metadata } from 'next';
 import { Container } from '@/components/layout/Container';
 import { Section } from '@/components/layout/Section';
+import { SectionJumpNav } from '@/components/layout/SectionJumpNav';
 import {
   ProgrammeImagePlaceholder,
   ProgrammePageCta,
@@ -56,6 +57,13 @@ export default function VolunteerPage() {
 
       <Section background="white" aria-labelledby="volunteer-areas-heading">
         <Container>
+          <SectionJumpNav
+            items={[
+              { id: 'volunteer-areas-heading', label: 'Ways to Volunteer' },
+              { id: 'mission-trips-heading', label: 'Mission Trips' },
+              { id: 'volunteer-cta-heading', label: 'Get in Touch' },
+            ]}
+          />
           <div className="mb-8 max-w-[760px] tablet:mb-10">
             <Heading
               variant="h2"

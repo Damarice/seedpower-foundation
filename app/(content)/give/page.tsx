@@ -15,6 +15,7 @@
 import type { Metadata } from 'next';
 import { Section } from '@/components/layout/Section';
 import { Container } from '@/components/layout/Container';
+import { SectionJumpNav } from '@/components/layout/SectionJumpNav';
 import { Heading, Text } from '@/components/ui/Typography';
 import { ButtonLink } from '@/components/ui/ButtonLink';
 
@@ -56,6 +57,12 @@ export default function GivePage() {
       {/* Giving pathways */}
       <Section background="white" aria-labelledby="pathways-heading">
         <Container>
+          <SectionJumpNav
+            items={[
+              { id: 'pathways-heading', label: 'Ways to Give' },
+              { id: 'give-cta-heading', label: 'Make a Difference' },
+            ]}
+          />
           <Heading
             variant="h2"
             id="pathways-heading"

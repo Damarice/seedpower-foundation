@@ -6,6 +6,7 @@
 import type { Metadata } from 'next';
 import { Container } from '@/components/layout/Container';
 import { Section } from '@/components/layout/Section';
+import { SectionJumpNav } from '@/components/layout/SectionJumpNav';
 import {
   ProgrammeImagePlaceholder,
   ProgrammePageHero,
@@ -52,6 +53,13 @@ export default function SponsorAChildPage() {
 
       <Section background="white" aria-labelledby="sponsorship-message-heading">
         <Container>
+          <SectionJumpNav
+            items={[
+              { id: 'sponsorship-message-heading', label: 'Sponsorship' },
+              { id: 'programme-areas-heading', label: 'Programme Areas' },
+              { id: 'sponsorship-cta-heading', label: 'Next Steps' },
+            ]}
+          />
           <div className="grid items-center gap-8 tablet:grid-cols-2 desktop:gap-16">
             <div className="max-w-[600px]">
               <Heading

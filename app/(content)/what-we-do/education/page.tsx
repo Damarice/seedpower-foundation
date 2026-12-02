@@ -15,6 +15,7 @@
 import type { Metadata } from 'next';
 import { Section } from '@/components/layout/Section';
 import { Container } from '@/components/layout/Container';
+import { SectionJumpNav } from '@/components/layout/SectionJumpNav';
 import { Heading, Text } from '@/components/ui/Typography';
 import {
   ProgrammeImagePlaceholder,
@@ -81,6 +82,12 @@ export default function EducationPage() {
 
       <Section background="white" aria-labelledby="campuses-heading">
         <Container>
+          <SectionJumpNav
+            items={[
+              { id: 'campuses-heading', label: 'Our Campuses' },
+              { id: 'teacher-development-heading', label: 'Teacher Development' },
+            ]}
+          />
           <div className="mb-10 flex flex-col gap-4 tablet:mb-12 tablet:flex-row tablet:items-end tablet:justify-between">
             <Heading
               variant="h2"

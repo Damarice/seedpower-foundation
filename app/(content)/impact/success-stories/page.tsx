@@ -10,12 +10,14 @@
 import type { Metadata } from 'next';
 import { Section } from '@/components/layout/Section';
 import { Container } from '@/components/layout/Container';
+import { SectionJumpNav } from '@/components/layout/SectionJumpNav';
 import { Heading, Text } from '@/components/ui/Typography';
 import { ButtonLink } from '@/components/ui/ButtonLink';
 import {
   ProgrammeImagePlaceholder,
   ProgrammePageHero,
 } from '@/components/sections/ProgrammePageSections';
+import { ImpactGallery } from '@/components/sections/ImpactGallery';
 
 export const metadata: Metadata = {
   title: 'Success Stories',
@@ -135,6 +137,14 @@ export default function SuccessStoriesPage() {
 
       <Section background="white" aria-labelledby="growth-story-heading">
         <Container>
+          <SectionJumpNav
+            items={[
+              { id: 'growth-story-heading', label: 'Education Milestone' },
+              { id: 'water-projects-heading', label: 'Water Projects' },
+              { id: 'milestones-heading', label: 'Milestones' },
+              { id: 'gallery-heading', label: 'Photo Gallery' },
+            ]}
+          />
           <div className="grid items-center gap-8 tablet:grid-cols-2 desktop:gap-16">
             <div>
               <p className="mb-2 font-[var(--font-body)] text-xs font-bold uppercase tracking-[0.16em] text-[var(--color-brand)]">
@@ -279,27 +289,9 @@ export default function SuccessStoriesPage() {
           >
             The original page references photographs from January 2019 and
             March 2023, alongside school, water-project, and community images.
-            The gallery includes photographs from those dated groupings.
+            Select a photo to view it full size, then use the arrows to browse.
           </Text>
-          <div
-            className="grid grid-cols-2 gap-x-4 gap-y-6 tablet:grid-cols-3 desktop:grid-cols-4"
-            aria-label="Impact photo gallery"
-          >
-            {galleryItems.map((item) => (
-              <figure key={item.label} className="m-0">
-                <ProgrammeImagePlaceholder
-                  label={item.label}
-                  imageSrc={item.imageSrc}
-                  imageAlt={item.imageAlt}
-                  imageSizes="(max-width: 767px) 50vw, (max-width: 1279px) 33vw, 25vw"
-                  className="relative aspect-[4/3] w-full rounded-[var(--radius-md)]"
-                />
-                <figcaption className="mt-2 font-[var(--font-body)] text-sm text-[var(--color-text-secondary)]">
-                  {item.caption}
-                </figcaption>
-              </figure>
-            ))}
-          </div>
+          <ImpactGallery items={galleryItems} />
         </Container>
       </Section>
 

@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { manrope, inter } from '@/lib/fonts';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
+import { SiteInteractions } from '@/components/layout/SiteInteractions';
 import { WhatsAppContactButton } from '@/components/layout/WhatsAppContactButton';
 import './globals.css';
 
@@ -93,6 +94,7 @@ export default function RootLayout({
           Skip to main content
         </a>
         <Header />
+        <SiteInteractions />
         {/*
          * tabIndex={-1} allows the skip link to programmatically move focus
          * into <main> in browsers that do not natively focus non-interactive

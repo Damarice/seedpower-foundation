@@ -26,6 +26,7 @@
 import type { Metadata } from 'next';
 import { Section } from '@/components/layout/Section';
 import { Container } from '@/components/layout/Container';
+import { SectionJumpNav } from '@/components/layout/SectionJumpNav';
 import { Heading, Text } from '@/components/ui/Typography';
 import { ExternalLink } from '@/components/primitives/ExternalLink';
 import { ButtonLink } from '@/components/ui/ButtonLink';
@@ -93,6 +94,13 @@ export default function DonatePage() {
 
       <Section background="white" aria-labelledby="why-donate-heading">
         <Container>
+          <SectionJumpNav
+            items={[
+              { id: 'why-donate-heading', label: 'Why Give' },
+              { id: 'impact-tiers-heading', label: 'Your Gift in Action' },
+              { id: 'other-ways-donate-heading', label: 'Other Ways to Help' },
+            ]}
+          />
           <div className="grid gap-5 tablet:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] tablet:gap-10 desktop:gap-16">
             <Heading
               variant="h2"

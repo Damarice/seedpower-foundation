@@ -12,6 +12,7 @@ import {
 } from '@/components/sections/ProgrammePageSections';
 import { Container } from '@/components/layout/Container';
 import { Section } from '@/components/layout/Section';
+import { SectionJumpNav } from '@/components/layout/SectionJumpNav';
 import { Heading, Text } from '@/components/ui/Typography';
 import { ButtonLink } from '@/components/ui/ButtonLink';
 
@@ -71,6 +72,12 @@ export default function ImpactPage() {
 
       <Section background="white" aria-labelledby="impact-areas-heading">
         <Container>
+          <SectionJumpNav
+            items={[
+              { id: 'impact-areas-heading', label: 'Impact Areas' },
+              { id: 'stories-cta-heading', label: 'Support the Work' },
+            ]}
+          />
           <div className="mb-10 flex flex-col gap-6 tablet:flex-row tablet:items-end tablet:justify-between">
             <div className="max-w-[760px]">
               <p className="mb-2 font-[var(--font-body)] text-xs font-bold uppercase tracking-[0.16em] text-[var(--color-brand)]">

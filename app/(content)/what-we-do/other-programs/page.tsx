@@ -8,6 +8,7 @@ import type { Metadata } from 'next';
 import { Badge } from '@/components/ui/Badge';
 import { Container } from '@/components/layout/Container';
 import { Section } from '@/components/layout/Section';
+import { SectionJumpNav } from '@/components/layout/SectionJumpNav';
 import { Heading, Text } from '@/components/ui/Typography';
 import {
   ProgrammeImagePlaceholder,
@@ -94,6 +95,13 @@ export default function OtherProgramsPage() {
 
       <Section background="white" aria-labelledby="wash-heading" id="wash">
         <Container>
+          <SectionJumpNav
+            items={[
+              { id: 'wash', label: 'WASH' },
+              { id: 'food-project', label: 'Food Project' },
+              { id: 'community-outreach', label: 'Community Outreach' },
+            ]}
+          />
           <div className="mb-8 grid items-center gap-8 tablet:grid-cols-2 tablet:gap-10 desktop:mb-10 desktop:gap-16">
             <div>
               <p className="mb-2 font-[var(--font-body)] text-xs font-bold uppercase tracking-[0.16em] text-[var(--color-brand)]">
