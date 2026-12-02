@@ -23,10 +23,7 @@ export const NAV_ITEMS: NavItem[] = [
     href: '/what-we-do',
     children: [
       { label: 'Education', href: '/what-we-do/education' },
-      { label: 'Teacher Training', href: '/what-we-do/teacher-training' },
-      { label: 'WASH', href: '/what-we-do/wash' },
-      { label: 'Food Project', href: '/what-we-do/food-project' },
-      { label: 'Community Outreach', href: '/what-we-do/community-outreach' },
+      { label: 'Other Programs', href: '/what-we-do/other-programs' },
     ],
   },
   {
@@ -39,17 +36,10 @@ export const NAV_ITEMS: NavItem[] = [
   },
   {
     label: 'Get Involved',
-    href: '/get-involved',
+    href: '/get-involved/volunteer',
     children: [
       { label: 'Volunteer', href: '/get-involved/volunteer' },
       { label: 'Sponsor a Child', href: '/get-involved/sponsor-a-child' },
-    ],
-  },
-  {
-    label: 'Give',
-    href: '/give',
-    children: [
-      { label: 'Donate', href: '/give/donate' },
     ],
   },
   {

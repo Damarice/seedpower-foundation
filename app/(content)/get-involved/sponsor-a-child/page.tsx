@@ -27,11 +27,13 @@ export const metadata: Metadata = {
   },
 };
 
-const programmeAreas = [
+const educationAreas = [
   'Education for children from early childhood through elementary level',
   'Teacher training and outreach',
-  'Family and community outreach',
-  'Youth empowerment',
+] as const;
+
+const otherProgramAreas = [
+  'Family and community outreach, including youth empowerment',
   'Sustainable food systems',
   'Water and sanitation',
 ] as const;
@@ -82,26 +84,56 @@ export default function SponsorAChildPage() {
               id="programme-areas-heading"
               className="mb-3 text-[var(--color-text-primary)]"
             >
-              SeedPower’s Programme Areas
+              Education at the Core
             </Heading>
             <Text variant="body-lg" className="text-[var(--color-text-secondary)]">
-              The original page also lists these areas of work:
+              Education for children is SeedPower Foundation’s primary work.
+              Other programmes support learners and their communities.
             </Text>
           </div>
-          <ul className="m-0 grid list-none grid-cols-1 gap-x-8 gap-y-4 p-0 tablet:grid-cols-2 desktop:grid-cols-3">
-            {programmeAreas.map((area) => (
-              <li
-                key={area}
-                className="border-t border-[var(--color-border)] py-4 font-[var(--font-body)] text-[length:var(--text-body)] leading-[var(--text-body--lh)] text-[var(--color-text-secondary)]"
+          <div className="grid gap-8 desktop:grid-cols-3 desktop:gap-10">
+            <article className="border-t border-[var(--color-border)] pt-5 desktop:col-span-2">
+              <Heading
+                variant="h3"
+                className="mb-3 text-[var(--color-brand)]"
               >
-                {area}
-              </li>
-            ))}
-          </ul>
-          <div className="mt-8">
-            <ButtonLink href="/what-we-do" variant="ghost" size="sm">
-              View Our Programmes
-            </ButtonLink>
+                Education
+              </Heading>
+              <ul className="m-0 list-none p-0">
+                {educationAreas.map((area) => (
+                  <li
+                    key={area}
+                    className="border-t border-[var(--color-border)] py-4 font-[var(--font-body)] text-[length:var(--text-body)] leading-[var(--text-body--lh)] text-[var(--color-text-secondary)]"
+                  >
+                    {area}
+                  </li>
+                ))}
+              </ul>
+              <ButtonLink href="/what-we-do/education" variant="ghost" size="sm">
+                Explore Education
+              </ButtonLink>
+            </article>
+            <article className="border-t border-[var(--color-border)] pt-5">
+              <Heading
+                variant="h3"
+                className="mb-3 text-[var(--color-text-primary)]"
+              >
+                Other Programs
+              </Heading>
+              <ul className="m-0 list-none p-0">
+                {otherProgramAreas.map((area) => (
+                  <li
+                    key={area}
+                    className="border-t border-[var(--color-border)] py-4 font-[var(--font-body)] text-[length:var(--text-body)] leading-[var(--text-body--lh)] text-[var(--color-text-secondary)]"
+                  >
+                    {area}
+                  </li>
+                ))}
+              </ul>
+              <ButtonLink href="/what-we-do/other-programs" variant="ghost" size="sm">
+                Explore Other Programs
+              </ButtonLink>
+            </article>
           </div>
         </Container>
       </Section>

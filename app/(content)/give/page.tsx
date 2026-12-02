@@ -21,12 +21,12 @@ import { ButtonLink } from '@/components/ui/ButtonLink';
 export const metadata: Metadata = {
   title: 'Give',
   description:
-    'Support SeedPower Foundation\'s work in Kenya. Donate to fund education and community programmes, or sponsor a child\'s place at one of our campuses.',
+    'Support SeedPower Foundation’s education work for children in Kenya. Donate or sponsor a child, with other programmes supporting learners and communities.',
   alternates: { canonical: '/give' },
   openGraph: {
     title: 'Give | SeedPower Foundation',
     description:
-      'Donate or sponsor a child to support SeedPower Foundation\'s education and community programmes in Kenya.',
+      'Donate or sponsor a child to support education for vulnerable children and children with special needs in Kenya.',
     url: '/give',
     type: 'website',
   },
@@ -46,9 +46,9 @@ export default function GivePage() {
             Give
           </Heading>
           <Text variant="body-lg" className="text-[var(--color-text-primary)]">
-            Your generosity makes a direct difference in the lives of
-            vulnerable children and families in Kenya. There are several ways
-            to support SeedPower Foundation&apos;s work.
+            Education for vulnerable children is SeedPower Foundation’s
+            primary work. Your generosity supports children’s learning and
+            the programmes that serve their families and communities.
           </Text>
         </Container>
       </Section>
@@ -82,9 +82,9 @@ export default function GivePage() {
                 Donate
               </Heading>
               <Text variant="body" className="text-[var(--color-text-primary)] flex-1">
-                Make a one-time or recurring donation to support education,
-                community outreach, and other programmes. Every amount
-                counts.
+                Make a one-time or recurring donation to support education
+                for children and the programmes that complement this work.
+                Every amount counts.
               </Text>
               <ButtonLink href="/give/donate" variant="primary" size="default">
                 Donate Now
@@ -126,8 +126,9 @@ export default function GivePage() {
                 Events
               </Heading>
               <Text variant="body-sm" className="text-[var(--color-text-secondary)] flex-1">
-                SeedPower Foundation hosts fundraising events to support its
-                programmes. Event details will be published here when confirmed.
+                SeedPower Foundation hosts fundraising events to support
+                education and other programmes. Event details will be
+                published here when confirmed.
               </Text>
             </div>
 

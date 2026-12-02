@@ -1,6 +1,6 @@
 /**
  * What We Do — /what-we-do
- * Programme hub page linking to the five programmes listed on this site.
+ * Programme hub page highlighting Education and supporting programmes.
  *
  * Content sourced from:
  *   - docs/research/full-website-discovery-report.md (page 4)
@@ -19,12 +19,12 @@ import { ProgrammeCard } from '@/components/composite/ProgrammeCard';
 export const metadata: Metadata = {
   title: 'What We Do',
   description:
-    'SeedPower Foundation works across five programme areas in Kenya — education, teacher training, water and sanitation, sustainable food, and community outreach.',
+    'SeedPower Foundation supports school-based education and teacher development, alongside WASH, food and community outreach programmes.',
   alternates: { canonical: '/what-we-do' },
   openGraph: {
     title: 'What We Do | SeedPower Foundation',
     description:
-      'Explore SeedPower Foundation\'s five programme areas serving vulnerable children and communities in Kenya.',
+      'Education for children and schools, with supporting programmes serving communities in Kenya.',
     url: '/what-we-do',
     type: 'website',
   },
@@ -32,47 +32,22 @@ export const metadata: Metadata = {
 
 const programmes = [
   {
-    title: 'SeedPower School',
+    title: 'Education',
     description:
-      'Two campuses serving vulnerable children and those with special needs in Oyugis (225 students, est. 2019) and Nyakach (185 students, est. 2021), Kenya.',
-    stats: [{ label: '225 Oyugis students' }, { label: '185 Nyakach students' }],
+      'Education for vulnerable children and children with special needs includes school-based support at Oyugis and Nyakach, inclusive education and teacher development.',
+    className: 'bg-[var(--color-brand-surface)]',
     href: '/what-we-do/education',
     imageSrc: '/images/programmes/programme-education-card.jpg',
+    imageLoading: 'eager' as const,
     imageAlt: 'Two pupils read together in a classroom.',
   },
   {
-    title: 'Teacher Training',
+    title: 'Other Programs',
     description:
-      'Partnership with Little Light House USA has reached 1,738 individuals — including teachers, social workers, parents, and community leaders — across 47 Kenyan counties in special needs education.',
-    stats: [{ label: '1,738 trained' }, { label: '47 counties' }],
-    href: '/what-we-do/teacher-training',
-    imageSrc: '/images/programmes/teacher-development-workshop.jpg',
-    imageAlt: 'Participants demonstrate a visual-skills activity during a teacher conference in Kisumu.',
-  },
-  {
-    title: 'Water & Sanitation',
-    description:
-      'Clean water access, sanitation facilities, and hygiene education for students and community members at both campuses.',
-    href: '/what-we-do/wash',
+      'WASH, a sustainable food project in development, and community outreach support the wellbeing of learners and surrounding communities.',
+    href: '/what-we-do/other-programs',
     imageSrc: '/images/programmes/school-water-point.jpg',
     imageAlt: 'Pupils collect water at a school water point.',
-  },
-  {
-    title: 'Sustainable Food Project',
-    description:
-      'Poultry, aquaponics, regenerative gardening, and dairy farming to provide nutrition and agricultural skills training. Currently in development.',
-    stats: [{ label: 'In development' }],
-    href: '/what-we-do/food-project',
-    imageSrc: '/images/programmes/regenerative-garden-field.jpg',
-    imageAlt: 'Leafy vegetables growing in prepared garden beds.',
-  },
-  {
-    title: 'Community Outreach',
-    description:
-      'Relief food distribution, hygiene supplies, child rights advocacy, and substance abuse prevention reaching disadvantaged families and youth.',
-    href: '/what-we-do/community-outreach',
-    imageSrc: '/images/programmes/outreach-food-distribution.jpg',
-    imageAlt: 'A community member receives food during an outreach.',
   },
 ];
 
@@ -90,9 +65,19 @@ export default function WhatWeDoPage() {
             What We Do
           </Heading>
           <Text variant="body-lg" className="text-[var(--color-text-primary)]">
-            Improved and sustainable livelihoods of children, caregivers and
-            vulnerable communities through environmentally sound interventions
-            focusing on quality to promote positive change.
+            We work with children and schools to strengthen access to
+            inclusive learning, particularly for children with special needs.
+            Teacher development is part of this Education work. WASH, the Food
+            Project and community outreach complement it.
+          </Text>
+          <Text
+            variant="body"
+            className="mt-4 text-[var(--color-text-primary)]"
+          >
+            SeedPower’s wider work aims to improve livelihoods for children,
+            caregivers and vulnerable communities through environmentally
+            sound, quality-focused interventions that promote positive
+            change.
           </Text>
         </Container>
       </Section>
@@ -109,13 +94,13 @@ export default function WhatWeDoPage() {
           </Heading>
           <Text
             variant="body-lg"
-            className="text-[var(--color-text-secondary)] mb-10 tablet:mb-12 max-w-[600px]"
+            className="text-[var(--color-text-secondary)] mb-6 tablet:mb-8 max-w-[760px]"
           >
-            SeedPower works with the vulnerable and children with special
-            needs, those at risk, and their families across five core programme
-            areas.
+            SeedPower provides education for vulnerable children, children
+            with special needs, and those at risk, alongside supporting
+            programmes for learners and surrounding communities.
           </Text>
-          <div className="grid grid-cols-1 tablet:grid-cols-2 desktop:grid-cols-3 gap-6 tablet:gap-8">
+          <div className="grid grid-cols-1 items-start gap-6 tablet:grid-cols-2 tablet:gap-8">
             {programmes.map((programme) => (
               <ProgrammeCard key={programme.href} {...programme} />
             ))}

@@ -29,7 +29,7 @@ const stories = [
       'SeedPower’s school and community water projects support pupils and surrounding communities in Oyugis and Nyakach.',
     impact: 'Oyugis: 225 students · 360 community members',
     placeholder: 'Clean water infrastructure photography placeholder',
-    href: '/what-we-do/wash',
+    href: '/what-we-do/other-programs#wash',
     imageSrc: '/images/programmes/school-handwashing.jpg',
     imageAlt: 'Pupils wash their hands at an outdoor handwashing station.',
   },
@@ -94,7 +94,8 @@ export function StoriesOfChangeSection() {
                     src={story.imageSrc}
                     alt={story.imageAlt ?? ''}
                     fill
-                    sizes="(max-width: 767px) 100vw, (max-width: 1279px) 50vw, 33vw"
+                    sizes="(max-width: 767px) 100vw, (max-width: 1279px) 50vw, 600px"
+                    quality={85}
                     className={[
                       'object-cover',
                       '[transition:transform_var(--transition-slow)]',

@@ -57,7 +57,9 @@ const baseStyles = [
   'inline-flex items-center justify-center',
   'rounded-[var(--radius-sm)]',
   'no-underline',
-  'transition-colors duration-[var(--transition-std)]',
+  'transition-[color,background-color,border-color,transform] duration-[var(--transition-std)]',
+  '[@media(hover:hover)]:hover:-translate-y-0.5 active:translate-y-0',
+  'motion-reduce:transition-none motion-reduce:transform-none',
   'min-h-[var(--touch-target-min)]',
   /* Focus ring */
   'focus-visible:outline',

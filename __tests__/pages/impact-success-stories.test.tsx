@@ -61,6 +61,12 @@ describe('SuccessStoriesPage', () => {
     expect(screen.getByText('59')).toBeInTheDocument();
     expect(screen.queryByText(/teenage girls|sanitary and hygiene supplies|1,200/i)).not.toBeInTheDocument();
     expect(screen.getByText(/July 2022/i)).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { level: 3, name: 'Education: Teacher Development' })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/Education outcomes, including teacher development, appear first/i)
+    ).toBeInTheDocument();
   });
 
   it('renders a gallery section heading', () => {

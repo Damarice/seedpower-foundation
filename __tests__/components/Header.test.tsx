@@ -1,5 +1,5 @@
 import React from 'react';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, fireEvent, within } from '@testing-library/react';
 import { act } from 'react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import { Header } from '@/components/layout/Header';
@@ -49,6 +49,28 @@ describe('Header', () => {
     expect(screen.getByRole('link', { name: /contact/i })).toHaveAttribute('href', '/contact');
   });
 
+  it('shows only Education and Other Programs under What We Do', async () => {
+    await act(async () => {
+      render(<Header />);
+    });
+    const navigation = screen.getByRole('navigation', { name: /main navigation/i });
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: /^what we do$/i }));
+    });
+    const menu = within(navigation).getByRole('menu');
+    expect(within(menu).getAllByRole('menuitem')).toHaveLength(2);
+    expect(within(menu).getByRole('menuitem', { name: 'Education' })).toHaveAttribute(
+      'href',
+      '/what-we-do/education'
+    );
+    expect(within(menu).getByRole('menuitem', { name: 'Other Programs' })).toHaveAttribute(
+      'href',
+      '/what-we-do/other-programs'
+    );
+    expect(within(menu).queryByRole('menuitem', { name: 'Teacher Training' })).not.toBeInTheDocument();
+    expect(within(menu).queryByRole('menuitem', { name: 'WASH' })).not.toBeInTheDocument();
+  });
+
   it('renders Donate button linking to /give/donate', async () => {
     await act(async () => {
       render(<Header />);
@@ -58,6 +80,21 @@ describe('Header', () => {
     // The header may have a ButtonLink + potentially the drawer, but at least one points to /give/donate
     const donateLink = donateLinks.find((el) => el.getAttribute('href') === '/give/donate');
     expect(donateLink).toBeDefined();
+  });
+
+  it('omits the Give menu from desktop navigation', async () => {
+    await act(async () => {
+      render(<Header />);
+    });
+    const navigation = screen.getByRole('navigation', { name: /main navigation/i });
+    expect(
+      screen.queryByRole('button', { name: /^give$/i })
+    ).not.toBeInTheDocument();
+    expect(
+      Array.from(navigation.querySelectorAll('a')).some((link) =>
+        link.textContent?.trim() === 'Give'
+      )
+    ).toBe(false);
   });
 
   it('hamburger button is present', async () => {

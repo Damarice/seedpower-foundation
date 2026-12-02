@@ -6,7 +6,6 @@
  * STATISTICS — confirmed figures only (Architecture v1.2 Section 13, Phase 5):
  *   - 225 students at the Oyugis campus
  *   - 185 students at the Grinnell Family campus in Nyakach
- *   - 1,738 individuals reached through teacher development across 47 counties
  *   - Founded 2018, Registered 2019
  *
  * EXCLUDED (require client confirmation before display):
@@ -26,14 +25,14 @@ import { HomeHeroCarousel } from '@/components/sections/HomeHeroCarousel';
 export const metadata: Metadata = {
   title: 'SeedPower Foundation | Empowering Communities Through Education',
   description:
-    'SeedPower Foundation empowers vulnerable communities in Kenya through education, teacher development, and sustainable community programmes.',
+    'SeedPower Foundation supports inclusive, school-based education and teacher development for children and communities in Kenya.',
   alternates: {
     canonical: '/',
   },
   openGraph: {
     title: 'SeedPower Foundation | Empowering Communities Through Education',
     description:
-      'Empowering vulnerable communities in Kenya through education, teacher development, and sustainable development.',
+      'School-based education and teacher development for children, with supporting programmes for communities in Kenya.',
     url: 'https://seedpowerfoundation.org/',
     siteName: 'SeedPower Foundation',
     type: 'website',
@@ -56,7 +55,7 @@ export default function HomePage() {
       {/* ══ Impact Statistics
           Confirmed figures only: Architecture v1.2 Section 13, Phase 5.
           Confirmed figures: 225 Oyugis students, 185 Nyakach students,
-          founded 2018, 1,738 people reached.
+          founded 2018.
           "8 Active Programmes" excluded — not in confirmed list; campus count
           and in-development status make the figure inaccurate.
           ══ */}
@@ -71,61 +70,31 @@ export default function HomePage() {
             label: 'GF Campus, Nyakach Students',
           },
           {
-            figure: '1,738',
-            label: 'People Reached Through Teacher Development',
-          },
-          {
             figure: '2018',
             label: 'Year Founded',
           },
         ]}
       />
 
-      {/* ══ What We Do — Programme Grid (5 programmes) ══ */}
+      {/* ══ What We Do — Education and supporting programmes ══ */}
       <ProgrammeGridSection
         heading="What We Do"
-        subheading="Creating opportunities and lasting change through education, empowerment and community care."
+        subheading="We support learning for children, particularly children with special needs, through school-based education and teacher development. WASH, food and community outreach complement this work."
         programmes={[
           {
-            title: 'SeedPower School',
+            title: 'Education',
             description:
-              'Inclusive learning and educational support for children, including those with special needs, across our Oyugis and Grinnell Family campuses.',
-            impactDetail: '225 Oyugis · 185 Grinnell Family',
+              'Education for vulnerable children and children with special needs, with school-based support at Oyugis and Nyakach and teacher development alongside support for parents and communities.',
+            className: 'bg-[var(--color-brand-surface)]',
             href: '/what-we-do/education',
             imageSrc: '/images/programmes/pupils-sharing-classwork.jpg',
             imageAlt: 'Pupils present their learning materials in a classroom.',
           },
           {
-            title: 'Teacher Training',
+            title: 'Other Programs',
             description:
-              'Teacher development and community training initiatives that strengthen inclusive education and support children with special needs.',
-            impactDetail: '1,738 people reached across 47 counties',
-            href: '/what-we-do/teacher-training',
-            imageSrc: '/images/programmes/teacher-training-participants.jpg',
-            imageAlt: 'Teachers and community participants gather at a teacher-development conference in Kisumu.',
-          },
-          {
-            title: 'Water & Sanitation',
-            description:
-              'Improving access to clean water, sanitation facilities and hygiene education for students and surrounding communities.',
-            href: '/what-we-do/wash',
-            imageSrc: '/images/programmes/community-water-access.jpg',
-            imageAlt: 'A community member transports water containers by donkey.',
-          },
-          {
-            title: 'Sustainable Food Project',
-            description:
-              'Developing practical agricultural initiatives through poultry, aquaponics, regenerative gardening and dairy farming to strengthen nutrition and agricultural skills.',
-            status: 'In Development',
-            href: '/what-we-do/food-project',
-            imageSrc: '/images/programmes/poultry-farming.jpg',
-            imageAlt: 'Chickens in a poultry shelter.',
-          },
-          {
-            title: 'Community Outreach',
-            description:
-              'Supporting vulnerable communities through relief food distribution, hygiene supplies, substance abuse prevention and child rights advocacy.',
-            href: '/what-we-do/community-outreach',
+              'WASH, a sustainable food project in development, and community outreach support learners and surrounding communities.',
+            href: '/what-we-do/other-programs',
             imageSrc: '/images/programmes/community-food-assistance.jpg',
             imageAlt: 'Community members receive relief food during an outreach.',
           },
@@ -139,7 +108,6 @@ export default function HomePage() {
       {/* ══ Get Involved CTA ══ */}
       <GetInvolvedCTA
         columns={[
-
           {
             title: 'Donate',
             description:
@@ -167,7 +135,7 @@ export default function HomePage() {
           {
             title: 'Volunteer',
             description:
-              'Join a mission trip or contribute your skills to empower communities in Kenya.',
+              'Support children’s learning and teacher development, or contribute to community programmes in Kenya.',
             href: '/get-involved/volunteer',
             buttonText: 'Get Involved',
             icon: (

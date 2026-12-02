@@ -1,6 +1,6 @@
 /**
  * Volunteer — /get-involved/volunteer
- * Content is based on the original Volunteer page, including its five
+ * Content is based on the original Volunteer page, including its
  * participation areas and mission-trip information.
  */
 import type { Metadata } from 'next';
@@ -16,14 +16,14 @@ import { Heading, Text } from '@/components/ui/Typography';
 export const metadata: Metadata = {
   title: 'Volunteer',
   description:
-    'Volunteer with SeedPower in children’s learning, community outreach, and teacher development.',
+    'Volunteer in SeedPower Foundation’s education work, including children’s learning and teacher development, or contribute to supporting community programmes.',
   alternates: {
     canonical: '/get-involved/volunteer',
   },
   openGraph: {
     title: 'Volunteer | SeedPower Foundation',
     description:
-      'Explore ways to volunteer with SeedPower in learning, outreach, and teacher development.',
+      'Explore ways to support education for children and contribute to SeedPower Foundation’s community programmes.',
     url: '/get-involved/volunteer',
     type: 'website',
   },
@@ -31,20 +31,14 @@ export const metadata: Metadata = {
 
 const volunteerAreas = [
   {
-    title: "Children's Education",
-    description: 'Help children learn at SeedPower’s campuses.',
+    title: 'Education',
+    description:
+      'Help children learn at SeedPower’s campuses and contribute to teacher professional development and training.',
   },
   {
-    title: 'Sustainable Food Project',
-    description: 'Volunteer at SeedPower’s Sustainable Food Project.',
-  },
-  {
-    title: 'Community and Family Outreach',
-    description: 'Join SeedPower’s community and family outreach.',
-  },
-  {
-    title: 'Teacher Professional Development',
-    description: 'Contribute to teacher professional development and training.',
+    title: 'Other Programs',
+    description:
+      'Join SeedPower’s community and family outreach or volunteer at the Sustainable Food Project.',
   },
 ] as const;
 
@@ -54,7 +48,7 @@ export default function VolunteerPage() {
       <ProgrammePageHero
         headingId="volunteer-page-heading"
         title="Volunteer"
-        description="Share your time at SeedPower in children’s learning, community outreach, or teacher development."
+        description="Share your time in children’s learning and teacher development, or contribute to community outreach and the Sustainable Food Project."
         imageLabel="Volunteer photography placeholder"
         imageSrc="/images/programmes/volunteer-outreach-session.jpg"
         imageAlt="Participants meet during a school-based outreach activity."
@@ -71,7 +65,7 @@ export default function VolunteerPage() {
               Ways to Volunteer
             </Heading>
             <Text variant="body-lg" className="text-[var(--color-text-secondary)]">
-              You can volunteer across these four areas:
+              You can volunteer in education and supporting programmes:
             </Text>
           </div>
 

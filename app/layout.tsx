@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     default: 'SeedPower Foundation',
   },
   description:
-    'SeedPower Foundation works to exploit potential and eradicate poverty through education, community outreach, and empowerment programmes in Kenya.',
+    'Education for vulnerable children, especially children with special needs, is SeedPower Foundation’s primary work. WASH, food and community outreach programmes support children, schools and communities in Kenya.',
   // Production domain: seedpowerfoundation.org (see .env.example).
   // Set NEXT_PUBLIC_SITE_URL in the deployment environment before building.
   // See docs/architecture/phase-1-implementation-decisions.md — Decision 4.

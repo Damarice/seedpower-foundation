@@ -6,7 +6,7 @@ import { Footer } from '@/components/layout/Footer';
 expect.extend(toHaveNoViolations);
 
 describe('Footer', () => {
-  it('renders the organisation identity and original description', () => {
+  it('renders the organisation identity and education-first description', () => {
     render(<Footer />);
 
     expect(screen.getByRole('link', { name: 'SeedPower Foundation — home' })).toHaveAttribute(
@@ -22,7 +22,7 @@ describe('Footer', () => {
     ).toBeInTheDocument();
     expect(
       screen.getByText(
-        'Educating, equipping and empowering the vulnerable, children with special needs, and those at risk to become Godly leaders and agents of community transformation.'
+        'Education is central to SeedPower’s work: educating, equipping and empowering vulnerable children, including children with special needs and those at risk, to become Godly leaders and agents of community transformation.'
       )
     ).toBeInTheDocument();
   });
@@ -53,10 +53,7 @@ describe('Footer', () => {
 
     const expectedLinks = [
       ['Education', '/what-we-do/education'],
-      ['Teacher Training', '/what-we-do/teacher-training'],
-      ['Water & Sanitation', '/what-we-do/wash'],
-      ['Sustainable Food Project', '/what-we-do/food-project'],
-      ['Community Outreach', '/what-we-do/community-outreach'],
+      ['Other Programs', '/what-we-do/other-programs'],
     ];
 
     for (const [label, href] of expectedLinks) {

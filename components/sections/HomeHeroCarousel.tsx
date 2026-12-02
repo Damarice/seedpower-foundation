@@ -17,7 +17,7 @@ const slides: HeroSlide[] = [
   {
     headline: 'Every potential deserves a chance to shine.',
     description:
-      'We empower vulnerable children, families and communities through education, opportunity and care.',
+      'Education for vulnerable children, especially children with special needs, is at the heart of our work.',
     cta: 'Discover Our Mission',
     href: '/who-we-are',
     imageAlt: 'Pupils and staff gather for an outdoor school assembly.',
@@ -33,11 +33,11 @@ const slides: HeroSlide[] = [
     imageSrc: '/images/programmes/pupils-playing-at-school.jpg',
   },
   {
-    headline: 'Empowered people. Stronger communities.',
+    headline: 'Supporting children and communities.',
     description:
-      'We equip individuals and communities with knowledge, opportunities and the support to create lasting change.',
-    cta: 'Explore Our Programmes',
-    href: '/what-we-do',
+      'WASH, the food project in development, and community outreach complement our education work.',
+    cta: 'Explore Other Programs',
+    href: '/what-we-do/other-programs',
     imageAlt: 'Children and adults perform a cultural dance outdoors.',
     imageSrc: '/images/programmes/community-cultural-dance.jpg',
   },
@@ -123,6 +123,8 @@ export function HomeHeroCarousel() {
             alt=""
             fill
             sizes="100vw"
+            quality={85}
+            loading={index === activeIndex ? 'eager' : 'lazy'}
             fetchPriority={index === activeIndex ? 'high' : undefined}
             className="object-cover object-center"
           />

@@ -14,7 +14,7 @@
  *   - axe accessibility check.
  */
 import React from 'react';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, fireEvent, within } from '@testing-library/react';
 import { act } from 'react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import { MobileNav } from '@/components/layout/MobileNav';
@@ -109,14 +109,36 @@ describe('MobileNav', () => {
     expect(screen.getByRole('link', { name: /contact/i })).toBeInTheDocument();
   });
 
-  it('does not show Events in the Give submenu', async () => {
+  it('omits the Give menu while retaining the Donate Now button', async () => {
+    await act(async () => {
+      render(<MobileNav {...defaultProps} />);
+    });
+    expect(screen.queryByRole('button', { name: /^give$/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /^give$/i })).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /donate now/i })).toHaveAttribute(
+      'href',
+      '/give/donate'
+    );
+  });
+
+  it('shows only Education and Other Programs under What We Do', async () => {
     await act(async () => {
       render(<MobileNav {...defaultProps} />);
     });
     await act(async () => {
-      fireEvent.click(screen.getByRole('button', { name: /^give$/i }));
+      fireEvent.click(screen.getByRole('button', { name: /^what we do$/i }));
     });
-    expect(screen.queryByRole('link', { name: /^events$/i })).not.toBeInTheDocument();
+    const submenu = document.getElementById('mobile-nav-what-we-do');
+    expect(submenu).not.toBeNull();
+    expect(within(submenu!).getAllByRole('link')).toHaveLength(2);
+    expect(within(submenu!).getByRole('link', { name: 'Education' })).toHaveAttribute(
+      'href',
+      '/what-we-do/education'
+    );
+    expect(within(submenu!).getByRole('link', { name: 'Other Programs' })).toHaveAttribute(
+      'href',
+      '/what-we-do/other-programs'
+    );
   });
 
   it('accordion button starts with aria-expanded="false"', async () => {

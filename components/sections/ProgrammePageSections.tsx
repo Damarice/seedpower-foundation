@@ -10,6 +10,7 @@ interface ProgrammeImagePlaceholderProps {
   imageSrc?: string;
   imageAlt?: string;
   imageSizes?: string;
+  imageLoading?: 'eager' | 'lazy';
   imageClassName?: string;
   className?: string;
   placement?: 'center' | 'bottom-right';
@@ -20,6 +21,7 @@ export function ProgrammeImagePlaceholder({
   imageSrc,
   imageAlt,
   imageSizes = '100vw',
+  imageLoading = 'lazy',
   imageClassName,
   className,
   placement = 'center',
@@ -38,6 +40,8 @@ export function ProgrammeImagePlaceholder({
           alt={imageAlt ?? label}
           fill
           sizes={imageSizes}
+          quality={85}
+          loading={imageLoading}
           className={cn('object-cover object-center', imageClassName)}
         />
       ) : (
@@ -77,6 +81,7 @@ interface ProgrammePageHeroProps {
   imageSrc?: string;
   imageAlt?: string;
   imageSizes?: string;
+  imageLoading?: 'eager' | 'lazy';
   imageClassName?: string;
 }
 
@@ -88,6 +93,7 @@ export function ProgrammePageHero({
   imageSrc,
   imageAlt,
   imageSizes = '100vw',
+  imageLoading = 'eager',
   imageClassName,
 }: ProgrammePageHeroProps) {
   return (
@@ -101,6 +107,7 @@ export function ProgrammePageHero({
         imageSrc={imageSrc}
         imageAlt={imageAlt}
         imageSizes={imageSizes}
+        imageLoading={imageLoading}
         imageClassName={imageClassName}
         placement="bottom-right"
         className="absolute inset-0 z-0 rounded-none"

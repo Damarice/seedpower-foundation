@@ -20,12 +20,12 @@ import {
 export const metadata: Metadata = {
   title: 'Success Stories',
   description:
-    'Documented milestones from SeedPower Foundation’s education, teacher development, water, and community programmes.',
+    'Documented education milestones, including teacher development, alongside supporting community programme outcomes.',
   alternates: { canonical: '/impact/success-stories' },
   openGraph: {
     title: 'Success Stories | SeedPower Foundation',
     description:
-      'Explore documented milestones from SeedPower Foundation programmes in Kenya.',
+      'Explore SeedPower Foundation’s education milestones and outcomes from supporting community programmes in Kenya.',
     url: '/impact/success-stories',
     type: 'website',
   },
@@ -48,14 +48,14 @@ const milestones = [
   {
     figure: '1,738',
     label: 'individuals reached',
-    title: 'Teacher development',
+    title: 'Education: Teacher Development',
     description:
       'Special needs education training reached teachers, ECDE teachers, social workers, parents, community leaders, and community-based organisations across Kenya’s 47 counties.',
   },
   {
     figure: '500+',
     label: 'teachers trained in 2023',
-    title: 'Teacher training in Rwanda',
+    title: 'Inclusive Education Training in Rwanda',
     description:
       'SeedPower reports that its special needs education training extended to Rwanda in 2023.',
   },
@@ -127,7 +127,7 @@ export default function SuccessStoriesPage() {
       <ProgrammePageHero
         headingId="success-stories-heading"
         title="Success Stories"
-        description="Documented milestones from SeedPower’s education, teacher development, water, and community programmes."
+        description="Education for children is SeedPower’s primary work. These stories include school access, inclusive teacher development, and supporting community programmes."
         imageLabel="Success stories photography placeholder"
         imageSrc="/images/programmes/success-stories-classroom.jpg"
         imageAlt="Pupils take part in a classroom activity at a SeedPower education centre."
@@ -167,6 +167,9 @@ export default function SuccessStoriesPage() {
 
       <Section background="warm" aria-labelledby="water-projects-heading">
         <Container>
+        <p className="mb-2 font-[var(--font-body)] text-xs font-bold uppercase tracking-[0.16em] text-[var(--color-brand)]">
+          Supporting programme · Other Programs
+        </p>
           <Heading
             variant="h2"
             id="water-projects-heading"
@@ -178,8 +181,9 @@ export default function SuccessStoriesPage() {
             variant="body-lg"
             className="mb-8 max-w-[720px] text-[var(--color-text-secondary)]"
           >
-            The source reports each campus project separately, preserving the
-            different units used for community reach.
+            These community water projects complement SeedPower’s education
+            work. The source reports each campus project separately, preserving
+            the different units used for community reach.
           </Text>
 
           <ul className="m-0 list-none p-0">
@@ -223,11 +227,11 @@ export default function SuccessStoriesPage() {
               id="milestones-heading"
               className="mb-3 text-[var(--color-text-primary)]"
             >
-              Documented programme milestones
+              Education and Supporting Programme Milestones
             </Heading>
             <Text variant="body-lg" className="text-[var(--color-text-secondary)]">
-              Selected outcomes reported by SeedPower across education and
-              community programmes.
+              Education outcomes, including teacher development, appear first.
+              Other documented milestones reflect supporting community work.
             </Text>
           </div>
 

@@ -4,7 +4,7 @@
  * Covers:
  *   - Rendering without error
  *   - Correct H1 heading
- *   - All four volunteering areas rendered with correct headings
+ *   - Education and Other Programs rendered as the two volunteering areas
  *   - Mission trips section present
  *   - CTA tagline and "Become a Volunteer" link present with correct destination
  *   - No invented content (statistics, quotes)
@@ -44,14 +44,9 @@ describe('VolunteerPage', () => {
     ).toBeInTheDocument();
   });
 
-  it('renders all five volunteering area headings as H3', () => {
+  it('renders the two programme areas as H3', () => {
     render(<VolunteerPage />);
-    const expectedAreas = [
-      "Children's Education",
-      'Sustainable Food Project',
-      'Community and Family Outreach',
-      'Teacher Professional Development',
-    ];
+    const expectedAreas = ['Education', 'Other Programs'];
     for (const area of expectedAreas) {
       expect(
         screen.getByRole('heading', { level: 3, name: area })
@@ -59,10 +54,12 @@ describe('VolunteerPage', () => {
     }
   });
 
-  it('renders four volunteering areas in an accessible list', () => {
+  it('renders two volunteering areas in an accessible list', () => {
     render(<VolunteerPage />);
     const list = screen.getByRole('list', { name: /volunteering areas/i });
-    expect(list.querySelectorAll(':scope > li')).toHaveLength(4);
+    expect(list.querySelectorAll(':scope > li')).toHaveLength(2);
+    expect(screen.getByText(/teacher professional development and training/i)).toBeInTheDocument();
+    expect(screen.getByText(/community and family outreach/i)).toBeInTheDocument();
   });
 
   it('renders Mission Trips section heading', () => {

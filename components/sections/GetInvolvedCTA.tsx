@@ -35,43 +35,40 @@ export function GetInvolvedCTA({ columns }: GetInvolvedCTAProps) {
       aria-labelledby="get-involved-heading"
     >
       <Container>
-        {/* Visually hidden heading provides accessible section name */}
         <h2
           id="get-involved-heading"
-          className="sr-only"
+          className="mb-3 font-[var(--font-heading)] text-2xl font-bold text-white tablet:text-3xl"
         >
           Get Involved
         </h2>
+        <p className="mb-8 max-w-[680px] font-[var(--font-body)] text-base text-white/85 tablet:mb-10">
+          Support children’s learning and the communities around their schools.
+        </p>
         <div
           className="grid grid-cols-1 tablet:grid-cols-3 gap-8 tablet:gap-12"
         >
           {columns.map((column, index) => (
             <div
               key={index}
-              className="flex flex-col items-center text-center gap-4"
+              className="group flex flex-col items-center gap-4 text-center"
             >
-              {/* Icon (32px, white) */}
               <div
-                className="text-white w-8 h-8 flex items-center justify-center"
+                className="flex h-14 w-14 items-center justify-center rounded-full bg-white/10 text-white transition-transform duration-[var(--transition-std)] [@media(hover:hover)]:group-hover:scale-105 motion-reduce:transition-none"
                 aria-hidden="true"
               >
                 {column.icon}
               </div>
 
-              {/* Heading (white, Manrope 20px) */}
               <h3
-                className="font-[var(--font-heading)] text-[20px] font-semibold 
-                           text-white"
+                className="font-[var(--font-heading)] text-[20px] font-semibold text-white"
               >
                 {column.title}
               </h3>
 
-              {/* Description (white, Inter 15px) */}
-              <p className="font-[var(--font-body)] text-[15px] text-white">
+              <p className="max-w-[300px] font-[var(--font-body)] text-[15px] text-white/85">
                 {column.description}
               </p>
 
-              {/* Ghost button — white outline for brand background */}
               <ButtonLink
                 href={column.href}
                 variant="ghost"

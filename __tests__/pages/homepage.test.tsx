@@ -6,7 +6,7 @@
  *   - Single H1 (the active hero carousel slide).
  *   - The standalone mission strip is omitted from the homepage.
  *   - Impact statistics section with the confirmed figures.
- *   - Programme grid section heading and five programme titles.
+ *   - Programme grid section heading and two consolidated programme titles.
  *   - Stories of Change heading and two story features.
  *   - Get Involved CTA section heading and three column links.
  *   - Sections have accessible labels.
@@ -49,10 +49,6 @@ describe('HomePage', () => {
     expect(within(impact).getByText('Oyugis Campus Students')).toBeInTheDocument();
     expect(within(impact).getByText('185', { selector: '.sr-only' })).toBeInTheDocument();
     expect(within(impact).getByText('GF Campus, Nyakach Students')).toBeInTheDocument();
-    expect(within(impact).getByText('1,738', { selector: '.sr-only' })).toBeInTheDocument();
-    expect(
-      within(impact).getByText('People Reached Through Teacher Development')
-    ).toBeInTheDocument();
     expect(within(impact).queryByText('Educators Trained')).not.toBeInTheDocument();
     expect(within(impact).getByText('2018', { selector: '.sr-only' })).toBeInTheDocument();
     expect(within(impact).queryByText(/women/i)).not.toBeInTheDocument();
@@ -66,50 +62,34 @@ describe('HomePage', () => {
     ).toBeInTheDocument();
   });
 
-  it('renders the five programme card titles', () => {
+  it('renders Education first and avoids a mandate label', () => {
     render(<HomePage />);
-    const titles = [
-      'SeedPower School',
-      'Teacher Training',
-      'Water & Sanitation',
-      'Sustainable Food Project',
-      'Community Outreach',
-    ];
-    for (const title of titles) {
-      expect(screen.getByRole('heading', { level: 3, name: title })).toBeInTheDocument();
-    }
-  });
-
-  it('uses a teacher-training photograph on the Teacher Training programme card', () => {
-    render(<HomePage />);
+    expect(screen.getByRole('heading', { level: 3, name: 'Education' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 3, name: 'Other Programs' })).toBeInTheDocument();
+    expect(screen.queryByText(/core mandate/i)).not.toBeInTheDocument();
     expect(
-      screen.getByRole('img', {
-        name: 'Teachers and community participants gather at a teacher-development conference in Kisumu.',
-      })
+      screen.getByText(/school-based support .* teacher development/i)
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/children’s learning and teacher development/i)
     ).toBeInTheDocument();
   });
 
-  it('renders the requested programme introduction and impact details', () => {
+  it('describes Education as the main work and supporting programmes as complementary', () => {
     render(<HomePage />);
     expect(
       screen.getByText(
-        'Creating opportunities and lasting change through education, empowerment and community care.'
+        'We support learning for children, particularly children with special needs, through school-based education and teacher development. WASH, food and community outreach complement this work.'
       )
     ).toBeInTheDocument();
-    expect(screen.getAllByText('225 Oyugis · 185 Grinnell Family')).not.toHaveLength(0);
     expect(screen.queryByText(/women/i)).not.toBeInTheDocument();
-    expect(screen.getByText('1,738 people reached across 47 counties')).toBeInTheDocument();
-    expect(screen.getByLabelText('Programme status')).toHaveTextContent('In Development');
   });
 
-  it('uses the existing route for each programme and the programmes index', () => {
+  it('links to the two consolidated programme pages and the programmes index', () => {
     render(<HomePage />);
     const routes = [
-      ['/what-we-do/education', /learn more about seedpower school/i],
-      ['/what-we-do/teacher-training', /learn more about teacher training/i],
-      ['/what-we-do/wash', /learn more about water & sanitation/i],
-      ['/what-we-do/food-project', /learn more about sustainable food project/i],
-      ['/what-we-do/community-outreach', /learn more about community outreach/i],
+      ['/what-we-do/education', /learn more about education/i],
+      ['/what-we-do/other-programs', /learn more about other programs/i],
     ] as const;
     for (const [href, accessibleName] of routes) {
       expect(screen.getByRole('link', { name: accessibleName })).toHaveAttribute('href', href);
@@ -144,7 +124,7 @@ describe('HomePage', () => {
     expect(screen.getAllByRole('link', { name: 'Explore Story' })).toHaveLength(2);
     expect(screen.getAllByRole('link', { name: 'Explore Story' }).map((link) => link.getAttribute('href'))).toEqual([
       '/what-we-do/education',
-      '/what-we-do/wash',
+      '/what-we-do/other-programs#wash',
     ]);
     expect(screen.getByRole('link', { name: 'View All Stories' })).toHaveAttribute('href', '/impact/success-stories');
   });

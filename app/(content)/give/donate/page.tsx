@@ -33,12 +33,12 @@ import { ButtonLink } from '@/components/ui/ButtonLink';
 export const metadata: Metadata = {
   title: 'Donate',
   description:
-    'Support SeedPower Foundation\'s work in Kenya. Every donation, however small, helps vulnerable children access quality education and empowers communities.',
+    'Support education for vulnerable children and children with special needs in Kenya. Donations also help sustain programmes serving their communities.',
   alternates: { canonical: '/give/donate' },
   openGraph: {
     title: 'Donate | SeedPower Foundation',
     description:
-      'Your generous gift brings joy and purpose to vulnerable families and children in Kenya. Donate to SeedPower Foundation today.',
+      'Donate to support education for vulnerable children and children with special needs, alongside the community programmes that support them.',
     url: '/give/donate',
     type: 'website',
   },

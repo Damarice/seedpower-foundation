@@ -30,6 +30,7 @@ export function ImpactStatsSection({
   stats,
   ariaLabel = 'Our impact',
 }: ImpactStatsSectionProps) {
+  const hasThreeStats = stats.length === 3;
   const sectionRef = useRef<HTMLElement>(null);
   const [hasEnteredViewport, setHasEnteredViewport] = useState(false);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(
@@ -108,7 +109,13 @@ export function ImpactStatsSection({
       className="bg-[var(--color-bg-warm)] py-8 tablet:py-10 desktop:py-12"
     >
       <Container>
-        <div className="grid grid-cols-2 gap-x-4 gap-y-7 tablet:gap-x-8 tablet:gap-y-8 desktop:grid-cols-4 desktop:gap-8">
+        <div
+          className={`grid gap-y-7 tablet:gap-y-8 ${
+            hasThreeStats
+              ? 'grid-cols-3 gap-x-3 tablet:gap-x-8'
+              : 'grid-cols-2 gap-x-4 tablet:gap-x-8 desktop:grid-cols-4'
+          }`}
+        >
           {stats.map((stat) => {
             const target = getTargetValue(stat.figure);
             const currentValue =

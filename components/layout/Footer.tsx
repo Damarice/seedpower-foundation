@@ -16,10 +16,7 @@ const QUICK_LINKS = [
 
 const PROGRAMME_LINKS = [
   { label: 'Education', href: '/what-we-do/education' },
-  { label: 'Teacher Training', href: '/what-we-do/teacher-training' },
-  { label: 'Water & Sanitation', href: '/what-we-do/wash' },
-  { label: 'Sustainable Food Project', href: '/what-we-do/food-project' },
-  { label: 'Community Outreach', href: '/what-we-do/community-outreach' },
+  { label: 'Other Programs', href: '/what-we-do/other-programs' },
 ];
 
 const footerLinkClass = [
@@ -82,8 +79,9 @@ export function Footer() {
               Exploring Potential
             </h2>
             <p className="max-w-[360px] text-[length:var(--text-body-sm)] leading-relaxed text-[var(--color-text-footer-secondary)]">
-              Educating, equipping and empowering the vulnerable, children with
-              special needs, and those at risk to become Godly leaders and
+              Education is central to SeedPower’s work: educating, equipping
+              and empowering vulnerable children, including children with
+              special needs and those at risk, to become Godly leaders and
               agents of community transformation.
             </p>
           </div>

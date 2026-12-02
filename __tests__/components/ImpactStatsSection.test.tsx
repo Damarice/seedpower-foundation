@@ -73,6 +73,13 @@ describe('ImpactStatsSection', () => {
     expect(getVisibleCounterText('impact-counter-1738')).toBe('1,738');
   });
 
+  it('uses the full row for three impact figures', () => {
+    render(<ImpactStatsSection stats={stats.slice(0, 3)} />);
+
+    const grid = screen.getByRole('region', { name: 'Our impact' }).querySelector('.grid');
+    expect(grid).toHaveClass('grid-cols-3');
+  });
+
   it('animates from zero after the section enters view and finishes within two seconds', () => {
     jest.useFakeTimers();
     render(<ImpactStatsSection stats={stats} />);

@@ -71,6 +71,11 @@ describe('ProgrammeCard', () => {
     expect(img.getAttribute('src')).toContain(
       encodeURIComponent('/images/programmes/education.jpg')
     );
+    expect(img).toHaveAttribute(
+      'sizes',
+      '(max-width: 767px) 100vw, (max-width: 1279px) 50vw, 600px'
+    );
+    expect(img.getAttribute('src')).toContain('q=85');
   });
 
   it('renders stats when provided', async () => {

@@ -44,7 +44,7 @@ describe('ImpactPage', () => {
       screen.getByText('GF campus, Nyakach students')
     ).toBeInTheDocument();
     expect(
-      screen.getByText('People reached through teacher development')
+      screen.getByText('Individuals reached through special-needs education training')
     ).toBeInTheDocument();
   });
 
@@ -56,23 +56,17 @@ describe('ImpactPage', () => {
     ).not.toBeInTheDocument();
   });
 
-  it('links programme areas to their existing routes', () => {
+  it('links to the two consolidated programme pages', () => {
     render(<ImpactPage />);
     expect(
       screen.getByRole('link', { name: 'Explore Education' })
     ).toHaveAttribute('href', '/what-we-do/education');
     expect(
-      screen.getByRole('link', { name: 'Explore Teacher Training' })
-    ).toHaveAttribute('href', '/what-we-do/teacher-training');
-    expect(
       screen.queryByRole('link', { name: /women/i })
     ).not.toBeInTheDocument();
     expect(
-      screen.getByRole('link', { name: 'Explore Water & Sanitation' })
-    ).toHaveAttribute('href', '/what-we-do/wash');
-    expect(
-      screen.getByRole('link', { name: 'Explore Community Outreach' })
-    ).toHaveAttribute('href', '/what-we-do/community-outreach');
+      screen.getByRole('link', { name: 'Explore Other Programs' })
+    ).toHaveAttribute('href', '/what-we-do/other-programs');
   });
 
   it('links to /impact/success-stories', () => {

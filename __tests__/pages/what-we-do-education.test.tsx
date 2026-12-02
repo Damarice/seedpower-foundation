@@ -12,23 +12,24 @@ describe('EducationPage', () => {
     expect(document.body).toBeTruthy();
   });
 
-  it('has a single H1 "SeedPower School"', () => {
+  it('has a single H1 "Education"', () => {
     render(<EducationPage />);
     const h1s = screen.getAllByRole('heading', { level: 1 });
     expect(h1s).toHaveLength(1);
-    expect(h1s[0]).toHaveTextContent('SeedPower School');
+    expect(h1s[0]).toHaveTextContent('Education');
   });
 
   it('renders the programme hero with its education photograph', () => {
     render(<EducationPage />);
     expect(
-      screen.getByText(/campuses in Oyugis and Nyakach offer education/i)
+      screen.getByText(/SeedPower’s Oyugis and Nyakach campuses provide education/i)
     ).toBeInTheDocument();
-    expect(
-      screen.getByRole('img', {
-        name: 'Pupils and staff gather at a SeedPower education campus.',
-      })
-    ).toBeInTheDocument();
+    expect(screen.queryByText(/core mandate/i)).not.toBeInTheDocument();
+    const heroImage = screen.getByRole('img', {
+      name: 'Pupils and staff gather at a SeedPower education campus.',
+    });
+    expect(heroImage).toBeInTheDocument();
+    expect(heroImage).toHaveAttribute('loading', 'eager');
   });
 
   it('renders both campus H3 headings', () => {
@@ -58,11 +59,27 @@ describe('EducationPage', () => {
 
   it('provides distinct photographs for both campuses', () => {
     render(<EducationPage />);
-    expect(
-      screen.getByRole('img', { name: 'Pupils gather outside SeedPower School at the Oyugis Campus.' })
-    ).toBeInTheDocument();
+    const oyugisImage = screen.getByRole('img', {
+      name: 'Pupils gather outside SeedPower School at the Oyugis Campus.',
+    });
+    expect(oyugisImage).toBeInTheDocument();
+    expect(oyugisImage).toHaveAttribute('loading', 'eager');
     expect(
       screen.getByRole('img', { name: 'Pupils gather outside the Grinnell Family Campus in Nyakach.' })
+    ).toBeInTheDocument();
+  });
+
+  it('includes teacher development within the Education page', () => {
+    render(<EducationPage />);
+    expect(
+      screen.getByRole('heading', { level: 2, name: 'Teacher Development' })
+    ).toBeInTheDocument();
+    expect(screen.getByText(/Little Light House USA/i)).toBeInTheDocument();
+    expect(screen.getByText(/1,738 individuals reached across all 47 counties/i)).toBeInTheDocument();
+    expect(screen.getByText('Parents of children with special needs')).toBeInTheDocument();
+    expect(screen.getByText('Community-based organisations (CBOs)')).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: /International Conference — January 2022/i })
     ).toBeInTheDocument();
   });
 

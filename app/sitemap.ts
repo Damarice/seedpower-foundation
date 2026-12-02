@@ -5,7 +5,7 @@
  * Architecture v1.2 — Section 11.4.
  * Base URL: https://seedpowerfoundation.org (confirmed production domain).
  *
- * Includes the 15 canonical routes currently implemented.
+ * Includes the 12 canonical routes currently implemented.
  * Conditional/deferred routes are excluded per Architecture Section 11.4:
  *   - /what-we-do/turkana   — pending client decision
  *   - /give/events          — deferred; no verified current event content
@@ -22,11 +22,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: base,                                      changeFrequency: 'weekly',  priority: 1.0 },
     { url: `${base}/who-we-are`,                      changeFrequency: 'monthly', priority: 0.8 },
     { url: `${base}/what-we-do`,                      changeFrequency: 'monthly', priority: 0.9 },
-    { url: `${base}/what-we-do/education`,            changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${base}/what-we-do/teacher-training`,     changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${base}/what-we-do/wash`,                 changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${base}/what-we-do/food-project`,         changeFrequency: 'monthly', priority: 0.6 },
-    { url: `${base}/what-we-do/community-outreach`,   changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${base}/what-we-do/education`,            changeFrequency: 'monthly', priority: 0.9 },
+    { url: `${base}/what-we-do/other-programs`,       changeFrequency: 'monthly', priority: 0.7 },
     { url: `${base}/impact`,                          changeFrequency: 'monthly', priority: 0.8 },
     { url: `${base}/impact/success-stories`,          changeFrequency: 'monthly', priority: 0.7 },
     { url: `${base}/get-involved/volunteer`,          changeFrequency: 'monthly', priority: 0.7 },

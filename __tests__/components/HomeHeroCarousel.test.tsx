@@ -14,7 +14,7 @@ describe('HomeHeroCarousel', () => {
     ).toBeInTheDocument();
     expect(
       screen.getByText(
-        'We empower vulnerable children, families and communities through education, opportunity and care.'
+        'Education for vulnerable children, especially children with special needs, is at the heart of our work.'
       )
     ).toBeInTheDocument();
     expect(
@@ -61,19 +61,19 @@ describe('HomeHeroCarousel', () => {
     expect(
       screen.getByRole('heading', {
         level: 1,
-        name: 'Empowered people. Stronger communities.',
+        name: 'Supporting children and communities.',
       })
     ).toBeInTheDocument();
     expect(
       screen.getByText(
-        'We equip individuals and communities with knowledge, opportunities and the support to create lasting change.'
+        'WASH, the food project in development, and community outreach complement our education work.'
       )
     ).toBeInTheDocument();
     expect(
-      screen.getByRole('link', { name: 'Explore Our Programmes' })
-    ).toHaveAttribute('href', '/what-we-do');
+      screen.getByRole('link', { name: 'Explore Other Programs' })
+    ).toHaveAttribute('href', '/what-we-do/other-programs');
     expect(screen.getAllByRole('link')).toHaveLength(1);
-    expect(screen.queryByText(/375|1,738|COMMUNITY/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/375|1,738/i)).not.toBeInTheDocument();
 
     fireEvent.keyDown(screen.getByRole('region', { name: 'Homepage highlights' }), {
       key: 'ArrowLeft',
@@ -97,7 +97,7 @@ describe('HomeHeroCarousel', () => {
     expect(
       screen.getByRole('heading', {
         level: 1,
-        name: 'Empowered people. Stronger communities.',
+        name: 'Supporting children and communities.',
       })
     ).toBeInTheDocument();
   });
@@ -133,7 +133,7 @@ describe('HomeHeroCarousel', () => {
     expect(
       screen.getByRole('heading', {
         level: 1,
-        name: 'Empowered people. Stronger communities.',
+        name: 'Supporting children and communities.',
       })
     ).toBeInTheDocument();
     act(() => jest.advanceTimersByTime(1));
@@ -182,7 +182,7 @@ describe('HomeHeroCarousel', () => {
     expect(
       screen.getByRole('heading', {
         level: 1,
-        name: 'Empowered people. Stronger communities.',
+        name: 'Supporting children and communities.',
       })
     ).toBeInTheDocument();
 

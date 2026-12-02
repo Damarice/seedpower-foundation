@@ -35,6 +35,8 @@ export interface ProgrammeCardProps {
   href: string;
   /** Optional image src. When absent, a placeholder is shown. */
   imageSrc?: string;
+  /** Whether to eagerly load an above-the-fold image. */
+  imageLoading?: 'eager' | 'lazy';
   /** Alt text for the image (required when imageSrc is provided). */
   imageAlt?: string;
   /** Additional className applied to the outer card element. */
@@ -49,33 +51,34 @@ export function ProgrammeCard({
   stats,
   href,
   imageSrc,
+  imageLoading = 'lazy',
   imageAlt,
   className,
 }: ProgrammeCardProps) {
   return (
     <article
       className={cn(
-        'group flex h-full flex-col overflow-hidden rounded-[var(--radius-md)]',
-        'bg-[var(--color-bg-page)]',
-        'border border-[var(--color-border)]',
-        '[transition:transform_var(--transition-std),border-color_var(--transition-std),box-shadow_var(--transition-std)]',
+        'group flex flex-col overflow-hidden rounded-[var(--radius-lg)]',
+        '[transition:transform_var(--transition-std),box-shadow_var(--transition-std)]',
         '[@media(hover:hover)]:hover:-translate-y-1',
-        '[@media(hover:hover)]:hover:border-[var(--color-brand)]',
         '[@media(hover:hover)]:hover:shadow-[var(--shadow-card)]',
+        'motion-reduce:transition-none',
         className
       )}
     >
       {/* ── Image area ──────────────────────────────────────────── */}
       <div
-        className="relative aspect-[16/10] w-full overflow-hidden bg-[var(--color-bg-soft)]"
+        className="relative aspect-[16/9] w-full overflow-hidden bg-[var(--color-bg-soft)]"
       >
         {imageSrc ? (
           <Image
             src={imageSrc}
             alt={imageAlt ?? ''}
             fill
-            sizes="(max-width: 767px) 100vw, (max-width: 1279px) 50vw, 33vw"
-            className="object-cover [transition:transform_var(--transition-slow)] group-hover:scale-[1.03] group-focus-within:scale-[1.03]"
+            sizes="(max-width: 767px) 100vw, (max-width: 1279px) 50vw, 600px"
+            quality={85}
+            loading={imageLoading}
+            className="object-cover [transition:transform_var(--transition-slow)] [@media(hover:hover)]:group-hover:scale-[1.035] group-focus-within:scale-[1.035] motion-reduce:transition-none"
           />
         ) : (
           <div
@@ -139,8 +142,28 @@ export function ProgrammeCard({
         )}
 
         <div className="mt-auto pt-4">
-          <ButtonLink href={href} variant="ghost" size="sm" aria-label={`Learn more about ${title}`}>
+          <ButtonLink
+            href={href}
+            variant="ghost"
+            size="sm"
+            aria-label={`Learn more about ${title}`}
+            className="gap-2"
+          >
             Learn More
+            <svg
+              viewBox="0 0 20 20"
+              fill="none"
+              aria-hidden="true"
+              className="h-4 w-4 transition-transform duration-[var(--transition-std)] [@media(hover:hover)]:group-hover:translate-x-1 group-focus-within:translate-x-1 motion-reduce:transition-none"
+            >
+              <path
+                d="M3.75 10h12.5m0 0-5-5m5 5-5 5"
+                stroke="currentColor"
+                strokeWidth="1.7"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
           </ButtonLink>
         </div>
       </div>

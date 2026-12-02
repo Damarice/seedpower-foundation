@@ -3,6 +3,9 @@ import type { NextConfig } from 'next';
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
+  images: {
+    qualities: [75, 85],
+  },
 
   /**
    * Security headers — applied to every route.
@@ -44,7 +47,7 @@ const nextConfig: NextConfig = {
       },
       {
         source: '/elementor-2202',
-        destination: '/what-we-do/womens-empowerment',
+        destination: '/what-we-do/other-programs',
         permanent: true,
       },
       {
@@ -64,16 +67,41 @@ const nextConfig: NextConfig = {
       },
       {
         source: '/fundraise',
-        destination: '/give/events',
+        destination: '/give',
         permanent: true,
       },
       {
         source: '/what-we-do/teacher-outreach-training',
-        destination: '/what-we-do/teacher-training',
+        destination: '/what-we-do/education#teacher-development',
+        permanent: true,
+      },
+      {
+        source: '/what-we-do/teacher-training',
+        destination: '/what-we-do/education#teacher-development',
+        permanent: true,
+      },
+      {
+        source: '/what-we-do/wash',
+        destination: '/what-we-do/other-programs#wash',
+        permanent: true,
+      },
+      {
+        source: '/what-we-do/food-project',
+        destination: '/what-we-do/other-programs#food-project',
+        permanent: true,
+      },
+      {
+        source: '/what-we-do/community-outreach',
+        destination: '/what-we-do/other-programs#community-outreach',
         permanent: true,
       },
       {
         source: '/volunteer',
+        destination: '/get-involved/volunteer',
+        permanent: true,
+      },
+      {
+        source: '/get-involved',
         destination: '/get-involved/volunteer',
         permanent: true,
       },
@@ -84,7 +112,7 @@ const nextConfig: NextConfig = {
       },
       {
         source: '/visit-your-child',
-        destination: '/get-involved',
+        destination: '/get-involved/sponsor-a-child',
         permanent: true,
       },
       {

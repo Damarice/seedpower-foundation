@@ -18,12 +18,12 @@ import { ButtonLink } from '@/components/ui/ButtonLink';
 export const metadata: Metadata = {
   title: 'Our Impact',
   description:
-    'Explore SeedPower Foundation’s published reach through education, teacher development, and community programmes.',
+    'Explore SeedPower Foundation’s education impact, including school-based support and teacher development, alongside supporting community programmes.',
   alternates: { canonical: '/impact' },
   openGraph: {
     title: 'Our Impact | SeedPower Foundation',
     description:
-      'Explore SeedPower Foundation’s published reach through education and community programmes.',
+      'Education is SeedPower Foundation’s primary work, supported by WASH, food and community outreach programmes.',
     url: '/impact',
     type: 'website',
   },
@@ -31,28 +31,16 @@ export const metadata: Metadata = {
 
 const impactAreas = [
   {
-    title: 'Inclusive education',
+    title: 'Education',
     description:
-      'Education centres in Oyugis and Nyakach serve vulnerable children, children at risk, and children with special needs.',
+      'Education centres in Oyugis and Nyakach serve vulnerable children, children at risk, and children with special needs. Teacher development with Little Light House USA supports inclusive education with teachers, parents, social workers, community leaders and community organisations.',
     links: [{ label: 'Explore Education', href: '/what-we-do/education' }],
   },
   {
-    title: 'Teacher development',
+    title: 'Other Programs',
     description:
-      'With Little Light House USA, SeedPower reaches special needs and ECDE teachers, social workers, parents, community leaders, and community organisations across Kenya’s 47 counties.',
-    links: [{ label: 'Explore Teacher Training', href: '/what-we-do/teacher-training' }],
-  },
-  {
-    title: 'Community wellbeing',
-    description:
-      'Community initiatives include school and community water, relief food, hygiene supplies, child-rights advocacy, and substance-abuse prevention.',
-    links: [
-      { label: 'Explore Water & Sanitation', href: '/what-we-do/wash' },
-      {
-        label: 'Explore Community Outreach',
-        href: '/what-we-do/community-outreach',
-      },
-    ],
+      'Supporting programmes include school and community water and hygiene, the food project in development, relief food, child-rights advocacy, and substance-abuse prevention.',
+    links: [{ label: 'Explore Other Programs', href: '/what-we-do/other-programs' }],
   },
 ] as const;
 
@@ -62,7 +50,7 @@ export default function ImpactPage() {
       <ProgrammePageHero
         headingId="impact-heading"
         title="Our Impact"
-        description="SeedPower seeks to empower vulnerable communities to develop their potential and shape solutions for their communities."
+        description="Education for children, especially children with special needs, is central to SeedPower Foundation’s work. Teacher development supports inclusive learning, while other programmes serve surrounding communities."
         imageLabel="Impact photography placeholder"
         imageSrc="/images/programmes/impact-classroom-learning.jpg"
         imageAlt="Pupils take part in a classroom lesson at a SeedPower education centre."
@@ -75,7 +63,7 @@ export default function ImpactPage() {
           { figure: '185', label: 'GF campus, Nyakach students' },
           {
             figure: '1,738',
-            label: 'People reached through teacher development',
+            label: 'Individuals reached through special-needs education training',
           },
           { figure: '2018', label: 'Year established' },
         ]}
@@ -96,8 +84,8 @@ export default function ImpactPage() {
                 Where change takes shape
               </Heading>
               <Text variant="body-lg" className="text-[var(--color-text-secondary)]">
-                These programme areas reflect SeedPower’s published work with
-                children and communities.
+                Education is SeedPower’s primary work; other programmes
+                support learners and surrounding communities.
               </Text>
             </div>
             <ButtonLink
@@ -110,11 +98,15 @@ export default function ImpactPage() {
             </ButtonLink>
           </div>
 
-          <ul className="m-0 grid list-none grid-cols-1 gap-x-8 gap-y-10 p-0 tablet:grid-cols-2 desktop:grid-cols-4">
+          <ul className="m-0 grid list-none grid-cols-1 gap-x-8 gap-y-10 p-0 tablet:grid-cols-2 desktop:grid-cols-3">
             {impactAreas.map((area) => (
               <li
                 key={area.title}
-                className="border-t border-[var(--color-border)] pt-5"
+                className={`border-t border-[var(--color-border)] pt-5 ${
+                  area.title === 'Education'
+                    ? 'tablet:col-span-2 desktop:col-span-2'
+                    : ''
+                }`}
               >
                 <Heading
                   variant="h3"
@@ -144,8 +136,8 @@ export default function ImpactPage() {
 
       <ProgrammePageCta
         headingId="impact-cta-heading"
-        heading="Support SeedPower’s work"
-        description="Your support helps SeedPower continue its education and community programmes."
+        heading="Support Education"
+        description="Your support helps children access education and sustains the programmes that serve students and surrounding communities."
         buttonLabel="Donate Now"
         buttonHref="/give/donate"
       />

@@ -22,44 +22,35 @@ describe('WhatWeDoPage', () => {
   it('renders the verified overview statement', () => {
     render(<WhatWeDoPage />);
     expect(
-      screen.getByText(/Improved and sustainable livelihoods/i)
-    ).toBeInTheDocument();
-  });
-
-  it('renders the five programme card titles', () => {
-    render(<WhatWeDoPage />);
-    const titles = [
-      'SeedPower School',
-      'Teacher Training',
-      'Water & Sanitation',
-      'Sustainable Food Project',
-      'Community Outreach',
-    ];
-    for (const title of titles) {
-      expect(screen.getByRole('heading', { level: 3, name: title })).toBeInTheDocument();
-    }
-  });
-
-  it('uses distinct photographs for teacher training and water access', () => {
-    render(<WhatWeDoPage />);
-    expect(
-      screen.getByRole('img', {
-        name: 'Participants demonstrate a visual-skills activity during a teacher conference in Kisumu.',
-      })
+      screen.getByText(/strengthen access to inclusive learning, particularly for children with special needs/i)
     ).toBeInTheDocument();
     expect(
-      screen.getByRole('img', { name: 'Pupils collect water at a school water point.' })
+      screen.getByText(/improve livelihoods for children, caregivers and vulnerable communities/i)
     ).toBeInTheDocument();
   });
 
-  it('all programme cards link to their correct routes', () => {
+  it('renders Education and Other Programs as the two programme pages', () => {
+    render(<WhatWeDoPage />);
+    expect(screen.getByRole('heading', { level: 3, name: 'Education' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 3, name: 'Other Programs' })).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { level: 3, name: 'Teacher Training' })).not.toBeInTheDocument();
+  });
+
+  it('uses images for the Education and Other Programs cards', () => {
+    render(<WhatWeDoPage />);
+    const educationImage = screen.getByRole('img', {
+      name: 'Two pupils read together in a classroom.',
+    });
+    expect(educationImage).toBeInTheDocument();
+    expect(educationImage).toHaveAttribute('loading', 'eager');
+    expect(screen.getByRole('img', { name: 'Pupils collect water at a school water point.' })).toBeInTheDocument();
+  });
+
+  it('programme cards link to the two consolidated routes', () => {
     render(<WhatWeDoPage />);
     const routes = [
-      [/learn more about seedpower school/i, '/what-we-do/education'],
-      [/learn more about teacher training/i, '/what-we-do/teacher-training'],
-      [/learn more about water & sanitation/i, '/what-we-do/wash'],
-      [/learn more about sustainable food project/i, '/what-we-do/food-project'],
-      [/learn more about community outreach/i, '/what-we-do/community-outreach'],
+      [/learn more about education/i, '/what-we-do/education'],
+      [/learn more about other programs/i, '/what-we-do/other-programs'],
     ] as const;
     for (const [name, href] of routes) {
       expect(screen.getByRole('link', { name })).toHaveAttribute('href', href);
@@ -71,12 +62,9 @@ describe('WhatWeDoPage', () => {
     expect(await axe(container)).toHaveNoViolations();
   });
 
-  it('Teacher Training card describes 1,738 as individuals, not teachers alone', () => {
+  it('describes Education directly without a mandate label', () => {
     render(<WhatWeDoPage />);
-    // The description must use "individuals" or equivalent — not "teachers" as the sole noun
-    // before the 1,738 figure, which would mischaracterise the participant composition.
-    expect(screen.getByText(/1,738 individuals/i)).toBeInTheDocument();
-    // Guard against regression to the old misleading wording
-    expect(screen.queryByText(/1,738 teachers,/i)).not.toBeInTheDocument();
+    expect(screen.getByText(/inclusive learning, particularly for children with special needs/i)).toBeInTheDocument();
+    expect(screen.queryByText(/core mandate/i)).not.toBeInTheDocument();
   });
 });

@@ -34,14 +34,14 @@ import { Heading, Text } from '@/components/ui/Typography';
 export const metadata: Metadata = {
   title: 'Who We Are',
   description:
-    'SeedPower Foundation is a community-based nonprofit founded in 2018 in Kenya. Meet the co-founders and advisory board who guide our mission to empower vulnerable children, young people, and communities.',
+    'SeedPower Foundation is a community-based nonprofit founded in 2018 in Kenya. Education for vulnerable children, including children with special needs, is central to its mission.',
   alternates: {
     canonical: '/who-we-are',
   },
   openGraph: {
     title: 'Who We Are | SeedPower Foundation',
     description:
-      'Meet the co-founders and advisory board of SeedPower Foundation, a nonprofit empowering vulnerable communities in Kenya since 2018.',
+      'Meet the co-founders and advisory board of SeedPower Foundation, whose primary work is education for vulnerable children and children with special needs.',
     url: '/who-we-are',
     type: 'website',
   },
@@ -49,40 +49,37 @@ export const metadata: Metadata = {
 
 /* ── Data ──────────────────────────────────────────────────────────── */
 
-/**
- * Six core values.
- * Source: page-about-us.html and docs/research/full-website-discovery-report.md (page 2).
- */
+/** Core values. */
 const coreValues = [
   {
-    id: 'faith',
-    name: 'Faith',
-    description: 'Believing God for and trusting Him to do.',
+    id: 'christ-centered-faith',
+    name: 'Christ-Centered Faith',
+    description:
+      "We love Jesus, grow in faith and follow God's Word in all that we do.",
   },
   {
-    id: 'respect',
-    name: 'Respect',
-    description: 'Respect for human dignity.',
+    id: 'character-and-integrity',
+    name: 'Character and Integrity',
+    description:
+      'We are honest, kind, respectful and responsible, choosing to do what is right at all times.',
   },
   {
-    id: 'integrity',
-    name: 'Integrity',
-    description: 'Financial transparency and truthful representation.',
+    id: 'academic-excellence',
+    name: 'Academic Excellence',
+    description:
+      'We love learning, think creatively, give our best and develop our God-given abilities.',
   },
   {
-    id: 'word-of-god',
-    name: 'The Word of God',
-    description: 'Biblical literacy and personal disciplines.',
+    id: 'servant-leadership',
+    name: 'Servant Leadership',
+    description:
+      'We lead with love and humility, help others and make our world a better place.',
   },
   {
-    id: 'prayer',
-    name: 'Prayer',
-    description: 'Wisdom and protection for our partners and our team.',
-  },
-  {
-    id: 'hope',
-    name: 'Hope',
-    description: 'Giving hope to those we serve.',
+    id: 'stewardship',
+    name: 'Stewardship',
+    description:
+      "We value and care for our time, talents, resources and God's creation.",
   },
 ] as const;
 
@@ -114,6 +111,20 @@ const founders = [
  * Portraits were identified on the original SeedPower Who We Are page.
  */
 const boardMembers = [
+  {
+    id: 'beldon',
+    name: 'Beldon Okeyo',
+    role: 'Board Member',
+    imageSrc: '/images/programmes/beldon-okeyo-portrait.jpg',
+    imageAlt: 'Portrait of Beldon Okeyo, Board Member.',
+  },
+  {
+    id: 'peter',
+    name: 'Peter Opinya',
+    role: 'Board Member',
+    imageSrc: '/images/programmes/peter-opinya-portrait.jpg',
+    imageAlt: 'Portrait of Peter Opinya, Board Member.',
+  },
   {
     id: 'jean-winfrey',
     name: 'Jean Karsten Winfrey',
@@ -184,6 +195,7 @@ function PhotoPlaceholder({
           alt={imageAlt ?? label}
           fill
           sizes={imageSizes}
+          quality={85}
           className={`object-cover ${imagePosition === 'top' ? 'object-top' : 'object-center'}`}
         />
       ) : (
@@ -244,7 +256,9 @@ export default function WhoWeArePage() {
               Who We Are
             </Heading>
             <Text variant="body-lg" className="max-w-[560px] text-white/90">
-              Empowering vulnerable children, young people, and communities.
+              Education for vulnerable children, especially children with
+              special needs, is central to our work with young people and
+              communities.
             </Text>
           </div>
         </Container>
@@ -335,8 +349,10 @@ export default function WhoWeArePage() {
                 Our Mission
               </Heading>
               <Text variant="body-lg" className="text-[var(--color-text-primary)]">
-                To empower vulnerable communities through education, resources
-                and skills for future self-reliance and poverty eradication.
+                Education for vulnerable children and children with special
+                needs is central to our work. We empower vulnerable
+                communities through education, resources and skills for future
+                self-reliance and poverty eradication.
               </Text>
             </article>
             <article className="border-t border-[var(--color-border)] pt-5">
@@ -493,7 +509,7 @@ export default function WhoWeArePage() {
             </Text>
           </div>
 
-          <div className="grid grid-cols-2 gap-x-5 gap-y-8 tablet:grid-cols-5 tablet:gap-x-4 desktop:gap-x-6 desktop:gap-y-10">
+          <div className="grid grid-cols-2 gap-x-5 gap-y-8 tablet:grid-cols-4 tablet:gap-x-4 desktop:gap-x-6 desktop:gap-y-10">
             {boardMembers.map((member) => (
               <article
                 key={member.id}
@@ -542,8 +558,9 @@ export default function WhoWeArePage() {
                 Support SeedPower&apos;s work
               </Heading>
               <Text variant="body-lg" className="text-white/90">
-                SeedPower works to empower vulnerable children, young people,
-                and communities.
+                Support education for vulnerable children and children with
+                special needs, alongside the programmes that serve their
+                communities.
               </Text>
             </div>
             <div className="flex flex-wrap gap-3">

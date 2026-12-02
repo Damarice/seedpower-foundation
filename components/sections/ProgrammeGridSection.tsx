@@ -28,10 +28,10 @@ export function ProgrammeGridSection({
   return (
     <section
       aria-labelledby="programmes-heading"
-      className="bg-[var(--color-bg-page)] py-12 tablet:py-16"
+      className="bg-[var(--color-bg-page)] py-8 tablet:py-12 desktop:py-14"
     >
       <Container>
-        <div className="mb-8 max-w-[680px] tablet:mb-10">
+        <div className="mb-6 max-w-[760px] tablet:mb-8">
           <h2
             id="programmes-heading"
             className="mb-3 font-[var(--font-heading)] text-[length:var(--text-h2)] font-bold text-[var(--color-text-primary)]"
@@ -49,7 +49,7 @@ export function ProgrammeGridSection({
 
         {/* Programme grid */}
         <div
-          className="grid auto-rows-fr grid-cols-1 items-stretch gap-5 tablet:grid-cols-2 tablet:gap-6 desktop:grid-cols-3 desktop:gap-7"
+          className="grid grid-cols-1 items-start gap-6 tablet:grid-cols-2 tablet:gap-8"
         >
           {programmes.map((programme) => (
             <ProgrammeCard key={programme.href} {...programme} />

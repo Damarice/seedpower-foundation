@@ -52,7 +52,9 @@ const ghostSizeStyles = {
 const baseStyles = [
   'inline-flex items-center justify-center',
   'rounded-[var(--radius-sm)]',
-  'transition-colors duration-[var(--transition-std)]',
+  'transition-[color,background-color,border-color,transform] duration-[var(--transition-std)]',
+  '[@media(hover:hover)]:hover:-translate-y-0.5 active:translate-y-0',
+  'motion-reduce:transition-none motion-reduce:transform-none',
   'min-h-[var(--touch-target-min)]',
   'cursor-pointer',
   /* Focus ring */

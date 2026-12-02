@@ -42,7 +42,9 @@ describe('WhoWeArePage', () => {
     const hero = screen.getByRole('region', { name: 'Who We Are' });
 
     expect(
-      screen.getByText('Empowering vulnerable children, young people, and communities.')
+      screen.getByText(
+        'Education for vulnerable children, especially children with special needs, is central to our work with young people and communities.'
+      )
     ).toBeInTheDocument();
     expect(
       screen.getByRole('img', {
@@ -74,11 +76,38 @@ describe('WhoWeArePage', () => {
     ).toBeInTheDocument();
   });
 
-  it('renders all six core values', () => {
+  it('renders all five core values and their descriptions', () => {
     render(<WhoWeArePage />);
-    const values = ['Faith', 'Respect', 'Integrity', 'The Word of God', 'Prayer', 'Hope'];
+    const values = [
+      {
+        name: 'Christ-Centered Faith',
+        description:
+          "We love Jesus, grow in faith and follow God's Word in all that we do.",
+      },
+      {
+        name: 'Character and Integrity',
+        description:
+          'We are honest, kind, respectful and responsible, choosing to do what is right at all times.',
+      },
+      {
+        name: 'Academic Excellence',
+        description:
+          'We love learning, think creatively, give our best and develop our God-given abilities.',
+      },
+      {
+        name: 'Servant Leadership',
+        description:
+          'We lead with love and humility, help others and make our world a better place.',
+      },
+      {
+        name: 'Stewardship',
+        description:
+          "We value and care for our time, talents, resources and God's creation.",
+      },
+    ];
     for (const value of values) {
-      expect(screen.getByText(value)).toBeInTheDocument();
+      expect(screen.getByText(value.name)).toBeInTheDocument();
+      expect(screen.getByText(value.description)).toBeInTheDocument();
     }
   });
 
@@ -92,9 +121,9 @@ describe('WhoWeArePage', () => {
   it('renders Beldon Okeyo as an H3 with his role', () => {
     render(<WhoWeArePage />);
     expect(
-      screen.getByRole('heading', { level: 3, name: 'Beldon Okeyo' })
-    ).toBeInTheDocument();
-    // Both founders share the same role text; assert it appears at least twice
+      screen.getAllByRole('heading', { level: 3, name: 'Beldon Okeyo' }).length
+    ).toBeGreaterThanOrEqual(2);
+    // The founders share the Co-Executive Director role.
     const roleEls = screen.getAllByText(/Co-Executive Director, Co-Founder/i);
     expect(roleEls.length).toBeGreaterThanOrEqual(2);
   });
@@ -102,8 +131,8 @@ describe('WhoWeArePage', () => {
   it('renders Peter Opinya as an H3 with his role', () => {
     render(<WhoWeArePage />);
     expect(
-      screen.getByRole('heading', { level: 3, name: 'Peter Opinya' })
-    ).toBeInTheDocument();
+      screen.getAllByRole('heading', { level: 3, name: 'Peter Opinya' }).length
+    ).toBeGreaterThanOrEqual(2);
   });
 
   it('renders Our Founders as an H2', () => {
@@ -221,9 +250,11 @@ describe('WhoWeArePage', () => {
     }
   });
 
-  it('renders identified portraits for all five board members', () => {
+  it('renders identified portraits for all seven board members', () => {
     render(<WhoWeArePage />);
     const boardAlts = [
+      /beldon okeyo, board member/i,
+      /peter opinya, board member/i,
       /jean karsten winfrey/i,
       /jim grinnell/i,
       /laura grinnell/i,
