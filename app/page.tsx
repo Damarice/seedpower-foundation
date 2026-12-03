@@ -21,6 +21,7 @@ import {
   GetInvolvedCTA,
 } from '@/components/sections';
 import { HomeHeroCarousel } from '@/components/sections/HomeHeroCarousel';
+import { IMPACT_STATISTICS } from '@/lib/impactStatistics';
 
 export const metadata: Metadata = {
   title: 'SeedPower Foundation | Empowering Communities Through Education',
@@ -59,22 +60,7 @@ export default function HomePage() {
           "8 Active Programmes" excluded — not in confirmed list; campus count
           and in-development status make the figure inaccurate.
           ══ */}
-      <ImpactStatsSection
-        stats={[
-          {
-            figure: '225',
-            label: 'Oyugis Campus Students',
-          },
-          {
-            figure: '185',
-            label: 'GF Campus, Nyakach Students',
-          },
-          {
-            figure: '2018',
-            label: 'Year Founded',
-          },
-        ]}
-      />
+      <ImpactStatsSection stats={IMPACT_STATISTICS} />
 
       {/* ══ What We Do — Education and supporting programmes ══ */}
       <ProgrammeGridSection

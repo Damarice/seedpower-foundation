@@ -15,6 +15,7 @@ import { Section } from '@/components/layout/Section';
 import { SectionJumpNav } from '@/components/layout/SectionJumpNav';
 import { Heading, Text } from '@/components/ui/Typography';
 import { ButtonLink } from '@/components/ui/ButtonLink';
+import { IMPACT_STATISTICS } from '@/lib/impactStatistics';
 
 export const metadata: Metadata = {
   title: 'Our Impact',
@@ -59,15 +60,7 @@ export default function ImpactPage() {
 
       <ImpactStatsSection
         ariaLabel="Impact statistics"
-        stats={[
-          { figure: '225', label: 'Oyugis campus students' },
-          { figure: '185', label: 'GF campus, Nyakach students' },
-          {
-            figure: '1,738',
-            label: 'Individuals reached through special-needs education training',
-          },
-          { figure: '2018', label: 'Year established' },
-        ]}
+        stats={IMPACT_STATISTICS}
       />
 
       <Section background="white" aria-labelledby="impact-areas-heading">
