@@ -78,7 +78,7 @@ describe('SuccessStoriesPage', () => {
     render(<SuccessStoriesPage />);
     const galleryContainer = screen.getByLabelText('Impact photo gallery');
     const imageElements = galleryContainer.querySelectorAll('img');
-    expect(imageElements).toHaveLength(6);
+    expect(imageElements).toHaveLength(9);
     imageElements.forEach((img) => {
       expect(img.getAttribute('src')).not.toBe('');
       expect(img.getAttribute('src')).not.toBeNull();
@@ -97,6 +97,21 @@ describe('SuccessStoriesPage', () => {
     expect(
       screen.getByRole('img', {
         name: 'Children gather outdoors beside a building in a 2019 SeedPower photograph.',
+      })
+    ).toBeInTheDocument();
+    expect(
+      within(galleryContainer).getByRole('img', {
+        name: 'A pupil receives an eye screening while a healthcare worker operates diagnostic equipment.',
+      })
+    ).toBeInTheDocument();
+    expect(
+      within(galleryContainer).getByRole('img', {
+        name: 'Welcome signs at SeedPower School announce a visiting dental team and free dental services.',
+      })
+    ).toBeInTheDocument();
+    expect(
+      within(galleryContainer).getByRole('img', {
+        name: 'An outreach team stands beside a van in a dry rural landscape.',
       })
     ).toBeInTheDocument();
   });

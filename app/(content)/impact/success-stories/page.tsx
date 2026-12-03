@@ -121,6 +121,24 @@ const galleryItems = [
     imageSrc: '/images/programmes/community-outreach-workshop.jpg',
     imageAlt: 'Community members take part in an outreach meeting.',
   },
+  {
+    label: 'Community eye screening photograph',
+    caption: 'Community eye screening',
+    imageSrc: '/images/programmes/community-eye-screening.jpg',
+    imageAlt: 'A pupil receives an eye screening while a healthcare worker operates diagnostic equipment.',
+  },
+  {
+    label: 'Oyugis dental care outreach photograph',
+    caption: 'Dental care outreach in Oyugis',
+    imageSrc: '/images/programmes/oyugis-dental-care-outreach.jpg',
+    imageAlt: 'Welcome signs at SeedPower School announce a visiting dental team and free dental services.',
+  },
+  {
+    label: 'Turkana outreach photograph',
+    caption: 'Turkana outreach',
+    imageSrc: '/images/programmes/turkana-outreach-team.jpg',
+    imageAlt: 'An outreach team stands beside a van in a dry rural landscape.',
+  },
 ] as const;
 
 export default function SuccessStoriesPage() {

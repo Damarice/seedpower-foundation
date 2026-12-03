@@ -95,7 +95,6 @@ export function Header() {
               alt="SeedPower Foundation"
               width={540}
               height={575}
-              priority
               className="h-18 w-18 object-contain desktop:h-20 desktop:w-20"
             />
           </Link>
