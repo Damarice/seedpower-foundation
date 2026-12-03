@@ -30,6 +30,7 @@ export function ProgrammeImagePlaceholder({
     <div
       {...(!imageSrc ? { role: 'img', 'aria-label': label } : {})}
       className={cn(
+        'group',
         'flex items-center justify-center overflow-hidden bg-[radial-gradient(ellipse_at_72%_24%,rgba(255,255,255,0.78),transparent_38%),linear-gradient(145deg,var(--color-bg-warm),var(--color-bg-soft))]',
         className
       )}
@@ -42,7 +43,14 @@ export function ProgrammeImagePlaceholder({
           sizes={imageSizes}
           quality={85}
           loading={imageLoading}
-          className={cn('object-cover object-center', imageClassName)}
+          className={cn(
+            'object-cover object-center',
+            'transition-transform duration-[var(--transition-slow)]',
+            '[@media(hover:hover)]:group-hover:scale-[1.035]',
+            'group-focus-within:scale-[1.035]',
+            'motion-reduce:transition-none',
+            imageClassName
+          )}
         />
       ) : (
         <span

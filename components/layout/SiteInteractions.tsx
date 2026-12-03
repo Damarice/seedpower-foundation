@@ -43,9 +43,8 @@ export function SiteInteractions() {
   }, [pathname]);
 
   useEffect(() => {
-    const prefersReducedMotion = window.matchMedia?.(
-      '(prefers-reduced-motion: reduce)'
-    ).matches;
+    const prefersReducedMotion =
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
 
     if (
       prefersReducedMotion ||
@@ -55,22 +54,41 @@ export function SiteInteractions() {
       return;
     }
 
-    const sections = document.querySelectorAll<HTMLElement>(
-      '#main-content > section'
+    const main = document.getElementById('main-content');
+    if (!main) return;
+
+    const targets = new Set<HTMLElement>();
+    const revealDelays = new WeakMap<HTMLElement, number>();
+    main.querySelectorAll<HTMLElement>(':scope > section').forEach((target) =>
+      targets.add(target)
     );
+
+    main.querySelectorAll<HTMLElement>('.grid').forEach((grid) => {
+      Array.from(grid.children).forEach((child, index) => {
+        if (!(child instanceof HTMLElement)) return;
+        if (child.matches('article, li')) {
+          revealDelays.set(child, Math.min(index * 70, 280));
+          targets.add(child);
+        }
+      });
+    });
+
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           if (!entry.isIntersecting) continue;
-
-          entry.target.animate(
+          const target = entry.target as HTMLElement;
+          const delay = revealDelays.get(target) ?? 0;
+          target.animate(
             [
-              { opacity: 0.96, transform: 'translateY(12px)' },
+              { opacity: 0, transform: 'translateY(14px)' },
               { opacity: 1, transform: 'translateY(0)' },
             ],
             {
               duration: 420,
+              delay,
               easing: 'cubic-bezier(0.2, 0.7, 0.2, 1)',
+              fill: 'both',
             }
           );
           observer.unobserve(entry.target);
@@ -79,8 +97,10 @@ export function SiteInteractions() {
       { threshold: 0.08 }
     );
 
-    sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
+    targets.forEach((target) => observer.observe(target));
+    return () => {
+      observer.disconnect();
+    };
   }, [pathname]);
 
   const scrollToTop = () => {

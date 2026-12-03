@@ -136,6 +136,7 @@ function DropdownItem({ item }: DropdownItemProps) {
           id={dropdownId}
           role="menu"
           className={[
+            'nav-dropdown-enter',
             'absolute left-0 mt-1',
             'min-w-[200px]',
             'bg-[var(--color-bg-page)]',

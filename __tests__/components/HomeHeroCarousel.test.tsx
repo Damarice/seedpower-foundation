@@ -210,4 +210,27 @@ describe('HomeHeroCarousel', () => {
     window.matchMedia = originalMatchMedia;
     jest.useRealTimers();
   });
+
+  it('provides an accessible pause and play control', () => {
+    jest.useFakeTimers();
+    render(<HomeHeroCarousel />);
+
+    const pauseButton = screen.getByRole('button', { name: 'Pause carousel' });
+    expect(pauseButton).toHaveAttribute('aria-pressed', 'false');
+
+    fireEvent.click(pauseButton);
+    expect(
+      screen.getByRole('button', { name: 'Play carousel' })
+    ).toHaveAttribute('aria-pressed', 'true');
+
+    act(() => jest.advanceTimersByTime(5000));
+    expect(
+      screen.getByRole('heading', {
+        level: 1,
+        name: 'Every potential deserves a chance to shine.',
+      })
+    ).toBeInTheDocument();
+
+    jest.useRealTimers();
+  });
 });

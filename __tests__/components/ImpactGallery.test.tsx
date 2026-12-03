@@ -1,5 +1,5 @@
 import React from 'react';
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { ImpactGallery, type ImpactGalleryItem } from '@/components/sections/ImpactGallery';
 
 const firstItem: ImpactGalleryItem = {
@@ -55,7 +55,7 @@ afterEach(() => {
 });
 
 describe('ImpactGallery', () => {
-  it('opens a photo viewer and supports keyboard navigation and closing', () => {
+  it('opens a photo viewer and supports keyboard navigation and closing', async () => {
     render(<ImpactGallery items={items} />);
 
     fireEvent.click(
@@ -74,10 +74,13 @@ describe('ImpactGallery', () => {
     expect(within(dialog).getByText('March 2023 · 2 of 2')).toBeInTheDocument();
 
     fireEvent.click(within(dialog).getByRole('button', { name: 'Close photo viewer' }));
+    await act(async () => {
+      await new Promise((resolve) => setTimeout(resolve, 220));
+    });
     expect(screen.queryByRole('dialog', { name: 'Impact photo viewer' })).not.toBeInTheDocument();
   });
 
-  it('closes the photo viewer when Escape is pressed', () => {
+  it('closes the photo viewer when Escape is pressed', async () => {
     render(<ImpactGallery items={items} />);
 
     fireEvent.click(
@@ -86,6 +89,9 @@ describe('ImpactGallery', () => {
 
     const dialog = screen.getByRole('dialog', { name: 'Impact photo viewer' });
     fireEvent.keyDown(dialog, { key: 'Escape' });
+    await act(async () => {
+      await new Promise((resolve) => setTimeout(resolve, 220));
+    });
 
     expect(screen.queryByRole('dialog', { name: 'Impact photo viewer' })).not.toBeInTheDocument();
   });

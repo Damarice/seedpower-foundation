@@ -82,8 +82,10 @@ export default function GivePage() {
 
             {/* Donate */}
             <div
-              className="p-6 bg-[var(--color-bg-soft)] rounded-[var(--radius-md)]
-                         flex flex-col gap-4"
+              className="group p-6 bg-[var(--color-bg-soft)] border border-transparent rounded-[var(--radius-md)]
+                         flex flex-col gap-4 transition-[transform,box-shadow,border-color] duration-[var(--transition-std)]
+                         [@media(hover:hover)]:hover:-translate-y-0.5 [@media(hover:hover)]:hover:shadow-[var(--shadow-card)]
+                         [@media(hover:hover)]:hover:border-[var(--color-brand)]/20 motion-reduce:transition-none"
             >
               <Heading variant="h3" className="text-[var(--color-brand)]">
                 Donate
@@ -100,8 +102,10 @@ export default function GivePage() {
 
             {/* Sponsor a Child */}
             <div
-              className="p-6 bg-[var(--color-bg-soft)] rounded-[var(--radius-md)]
-                         flex flex-col gap-4"
+              className="group p-6 bg-[var(--color-bg-soft)] border border-transparent rounded-[var(--radius-md)]
+                         flex flex-col gap-4 transition-[transform,box-shadow,border-color] duration-[var(--transition-std)]
+                         [@media(hover:hover)]:hover:-translate-y-0.5 [@media(hover:hover)]:hover:shadow-[var(--shadow-card)]
+                         [@media(hover:hover)]:hover:border-[var(--color-brand)]/20 motion-reduce:transition-none"
             >
               <Heading variant="h3" className="text-[var(--color-brand)]">
                 Sponsor a Child

@@ -81,7 +81,8 @@ export function StoriesOfChangeSection() {
                 className={[
                   'group relative isolate min-h-[430px] overflow-hidden rounded-[var(--radius-lg)]',
                   'border border-[var(--color-border)] bg-[var(--color-bg-warm)]',
-                  'outline-none',
+                  'outline-none focus-visible:outline focus-visible:outline-[length:var(--focus-ring-width)]',
+                  'focus-visible:outline-[var(--focus-ring-color)] focus-visible:outline-offset-4',
                   '[@media(hover:hover)]:hover:border-[var(--color-brand)]',
                   '[@media(hover:hover)]:hover:shadow-[var(--shadow-card)]',
                   'transition-[border-color,box-shadow] duration-[var(--transition-std)]',
@@ -146,6 +147,8 @@ export function StoriesOfChangeSection() {
                     'text-xl leading-none backdrop-blur-sm',
                     'transition-colors duration-[var(--transition-std)]',
                     'hover:bg-[var(--color-brand)]',
+                    'focus-visible:outline focus-visible:outline-[length:var(--focus-ring-width)]',
+                    'focus-visible:outline-white focus-visible:outline-offset-2',
                   ].join(' ')}
                 >
                   <span aria-hidden="true">{isActive ? '−' : '+'}</span>

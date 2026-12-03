@@ -53,6 +53,130 @@ html {
   }
 }
 
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes dropdown-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes drawer-in {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes drawer-out {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes overlay-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes accordion-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes gallery-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes gallery-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+.nav-dropdown-enter {
+  transform-origin: top left;
+  animation: dropdown-in var(--transition-std) cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.mobile-drawer-enter {
+  animation: drawer-in var(--transition-slow) cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.mobile-drawer-exit {
+  animation: drawer-out var(--transition-slow) cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.mobile-nav-overlay-enter {
+  animation: overlay-in var(--transition-std) ease-out both;
+}
+
+.mobile-nav-overlay-exit {
+  animation: overlay-in var(--transition-std) ease-out reverse both;
+}
+
+.mobile-nav-accordion:not([hidden]) {
+  animation: accordion-in var(--transition-std) ease-out both;
+}
+
+.impact-dialog-enter[open] {
+  animation: gallery-in var(--transition-std) ease-out both;
+}
+
+.impact-dialog-exit {
+  animation: gallery-out var(--transition-std) ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-dropdown-enter,
+  .mobile-drawer-enter,
+  .mobile-drawer-exit,
+  .mobile-nav-overlay-enter,
+  .mobile-nav-overlay-exit,
+  .mobile-nav-accordion:not([hidden]),
+  .impact-dialog-enter[open],
+  .impact-dialog-exit {
+    animation: none;
+  }
+}
+
 body {
   font-family: var(--font-body);
   font-size: var(--text-body);

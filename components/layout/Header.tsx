@@ -33,22 +33,38 @@ const focusRing = [
 
 export function Header() {
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const [mobileNavClosing, setMobileNavClosing] = useState(false);
   const hamburgerRef = useRef<HTMLButtonElement>(null);
+  const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // Close drawer when resized to desktop width
   useEffect(() => {
     const handleResize = () => {
-      if (window.innerWidth >= 1024) setMobileNavOpen(false);
+      if (window.innerWidth >= 1024) {
+        setMobileNavOpen(false);
+        setMobileNavClosing(false);
+      }
     };
     window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
+    return () => {
+      window.removeEventListener('resize', handleResize);
+      if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
+    };
   }, []);
 
-  const openMobileNav = () => setMobileNavOpen(true);
+  const openMobileNav = () => {
+    setMobileNavClosing(false);
+    setMobileNavOpen(true);
+  };
 
   const closeMobileNav = () => {
-    setMobileNavOpen(false);
-    hamburgerRef.current?.focus();
+    if (mobileNavClosing) return;
+    setMobileNavClosing(true);
+    closeTimerRef.current = setTimeout(() => {
+      setMobileNavOpen(false);
+      setMobileNavClosing(false);
+      hamburgerRef.current?.focus();
+    }, 300);
   };
 
   return (
@@ -132,7 +148,11 @@ export function Header() {
 
       {/* Mobile drawer rendered outside header so it covers the full viewport */}
       {mobileNavOpen && (
-        <MobileNav id="mobile-nav-drawer" onClose={closeMobileNav} />
+        <MobileNav
+          id="mobile-nav-drawer"
+          onClose={closeMobileNav}
+          closing={mobileNavClosing}
+        />
       )}
     </>
   );

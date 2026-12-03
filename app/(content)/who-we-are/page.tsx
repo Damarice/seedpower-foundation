@@ -176,6 +176,7 @@ function PhotoPlaceholder({
   imageSizes = '100vw',
   imagePosition = 'center',
   position = 'center',
+  imageLoading = 'lazy',
 }: {
   label: string;
   className: string;
@@ -184,10 +185,11 @@ function PhotoPlaceholder({
   imageSizes?: string;
   imagePosition?: 'center' | 'top';
   position?: 'center' | 'bottom-right';
+  imageLoading?: 'eager' | 'lazy';
 }) {
   return (
     <div
-      className={`flex items-center justify-center overflow-hidden rounded-[var(--radius-md)] bg-[radial-gradient(ellipse_at_72%_24%,rgba(255,255,255,0.78),transparent_38%),linear-gradient(145deg,var(--color-bg-warm),var(--color-bg-soft))] ${className}`}
+      className={`group flex items-center justify-center overflow-hidden rounded-[var(--radius-md)] bg-[radial-gradient(ellipse_at_72%_24%,rgba(255,255,255,0.78),transparent_38%),linear-gradient(145deg,var(--color-bg-warm),var(--color-bg-soft))] ${className}`}
       {...(!imageSrc ? { role: 'img', 'aria-label': label } : {})}
     >
       {imageSrc ? (
@@ -197,7 +199,8 @@ function PhotoPlaceholder({
           fill
           sizes={imageSizes}
           quality={85}
-          className={`object-cover ${imagePosition === 'top' ? 'object-top' : 'object-center'}`}
+          loading={imageLoading}
+          className={`object-cover transition-transform duration-[var(--transition-slow)] [@media(hover:hover)]:group-hover:scale-[1.035] motion-reduce:transition-none ${imagePosition === 'top' ? 'object-top' : 'object-center'}`}
         />
       ) : (
         <span
@@ -244,6 +247,7 @@ export default function WhoWeArePage() {
           label="SeedPower community activities photography placeholder"
           imageSrc="/images/programmes/school-community-gathering.jpg"
           imageAlt="SeedPower community members gather outside a school building."
+          imageLoading="eager"
           className="absolute inset-0 z-0 h-full w-full rounded-none bg-cover bg-center"
           position="bottom-right"
         />

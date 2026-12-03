@@ -47,6 +47,7 @@ export function HomeHeroCarousel() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
   const [isFocused, setIsFocused] = useState(false);
+  const [isPaused, setIsPaused] = useState(false);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
   const slide = slides[activeIndex];
 
@@ -62,14 +63,14 @@ export function HomeHeroCarousel() {
   }, []);
 
   useEffect(() => {
-    if (isHovered || isFocused || prefersReducedMotion) return;
+    if (isHovered || isFocused || isPaused || prefersReducedMotion) return;
 
     const interval = window.setInterval(() => {
       setActiveIndex((index) => (index + 1) % slides.length);
     }, 5000);
 
     return () => window.clearInterval(interval);
-  }, [activeIndex, isFocused, isHovered, prefersReducedMotion]);
+  }, [activeIndex, isFocused, isHovered, isPaused, prefersReducedMotion]);
 
   if (!slide) {
     throw new Error(`Hero carousel slide index ${activeIndex} is out of range.`);
@@ -194,6 +195,23 @@ export function HomeHeroCarousel() {
         </div>
 
         <div className="flex items-center gap-2">
+          <button
+            type="button"
+            aria-label={isPaused ? 'Play carousel' : 'Pause carousel'}
+            aria-pressed={isPaused}
+            onClick={() => setIsPaused((paused) => !paused)}
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-white/55 text-white transition-[background-color,transform] duration-[var(--transition-std)] hover:bg-white/15 active:scale-95 motion-reduce:transition-none focus-visible:outline focus-visible:outline-[length:var(--focus-ring-width)] focus-visible:outline-white focus-visible:outline-offset-2"
+          >
+            {isPaused ? (
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className="h-5 w-5">
+                <path d="m8 5 11 7-11 7V5Z" fill="currentColor" />
+              </svg>
+            ) : (
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className="h-5 w-5">
+                <path d="M8 5v14M16 5v14" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+              </svg>
+            )}
+          </button>
           <button
             type="button"
             aria-label="Previous slide"

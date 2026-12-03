@@ -32,6 +32,12 @@ export function ImpactCard({ figure, label, icon, className }: ImpactCardProps) 
         /* Background: warm off-white per VDD Section 2.7 */
         'bg-[var(--color-bg-warm)]',
         'rounded-[var(--radius-md)]',
+        'border border-transparent',
+        'transition-[transform,box-shadow,border-color] duration-[var(--transition-std)]',
+        '[@media(hover:hover)]:hover:-translate-y-0.5',
+        '[@media(hover:hover)]:hover:border-[var(--color-brand)]/20',
+        '[@media(hover:hover)]:hover:shadow-[var(--shadow-card)]',
+        'motion-reduce:transition-none',
         /* No border, no shadow per VDD Section 2.7 */
         'p-4 tablet:p-5 desktop:p-6',
         'flex flex-col items-start gap-2',

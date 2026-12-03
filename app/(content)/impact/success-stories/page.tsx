@@ -169,6 +169,7 @@ export default function SuccessStoriesPage() {
               label="SeedPower January 2019 success story photograph"
               imageSrc="/images/programmes/early-students-2019.jpg"
               imageAlt="Children gather outdoors beside a building in a 2019 SeedPower photograph."
+              imageSizes="(max-width: 767px) 100vw, 50vw"
               className="relative aspect-[4/3] w-full rounded-[var(--radius-md)]"
             />
           </div>

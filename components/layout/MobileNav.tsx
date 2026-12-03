@@ -18,6 +18,7 @@
  */
 import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { ButtonLink } from '@/components/ui/ButtonLink';
 import { NAV_ITEMS } from '@/lib/navItems';
 import { cn } from '@/lib/cn';
@@ -33,10 +34,12 @@ const focusRing = [
 export interface MobileNavProps {
   id: string;
   onClose: () => void;
+  closing?: boolean;
 }
 
-export function MobileNav({ id, onClose }: MobileNavProps) {
+export function MobileNav({ id, onClose, closing = false }: MobileNavProps) {
   const [expanded, setExpanded] = useState<Set<string>>(new Set());
+  const pathname = usePathname();
   const drawerRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
 
@@ -115,7 +118,10 @@ export function MobileNav({ id, onClose }: MobileNavProps) {
     <>
       {/* Overlay */}
       <div
-        className="fixed inset-0 bg-black/40 z-40"
+        className={[
+          'fixed inset-0 bg-black/40 z-40',
+          closing ? 'mobile-nav-overlay-exit' : 'mobile-nav-overlay-enter',
+        ].join(' ')}
         onClick={onClose}
         aria-hidden="true"
       />
@@ -133,7 +139,7 @@ export function MobileNav({ id, onClose }: MobileNavProps) {
           'bg-[var(--color-bg-page)]',
           'shadow-[var(--shadow-modal)]',
           'z-50 overflow-y-auto',
-          'transition-transform duration-[var(--transition-slow)]',
+          closing ? 'mobile-drawer-exit' : 'mobile-drawer-enter',
         ].join(' ')}
       >
         {/* Header: title + close button */}
@@ -186,7 +192,10 @@ export function MobileNav({ id, onClose }: MobileNavProps) {
                       'flex items-center justify-between',
                       'min-h-[var(--touch-target-min)]',
                       'border-none bg-transparent cursor-pointer',
-                      'transition-colors duration-[var(--transition-fast)]',
+                      'transition-[color,background-color] duration-[var(--transition-fast)]',
+                      expanded.has(item.label) || item.children.some((child) => pathname === child.href)
+                        ? 'text-[var(--color-brand)] bg-[var(--color-brand-surface)]'
+                        : '',
                       focusRing
                     )}
                   >
@@ -213,17 +222,21 @@ export function MobileNav({ id, onClose }: MobileNavProps) {
                   <ul
                     id={`mobile-nav-${item.label.toLowerCase().replace(/\s+/g, '-')}`}
                     hidden={!expanded.has(item.label)}
-                    className="pl-4 space-y-1 py-1"
+                    className="mobile-nav-accordion pl-4 space-y-1 py-1"
                   >
                     {item.children.map((child) => (
                       <li key={child.href}>
                         <Link
                           href={child.href}
                           onClick={onClose}
+                          aria-current={pathname === child.href ? 'page' : undefined}
                           className={cn(
                             'block px-4 py-2 no-underline',
                             'text-[length:var(--text-body-sm)] text-[var(--color-text-secondary)]',
                             'hover:text-[var(--color-brand)]',
+                            pathname === child.href
+                              ? 'bg-[var(--color-brand-surface)] text-[var(--color-brand)] font-semibold'
+                              : '',
                             'rounded-[var(--radius-sm)]',
                             'min-h-[var(--touch-target-min)] flex items-center',
                             'transition-colors duration-[var(--transition-fast)]',
@@ -240,6 +253,7 @@ export function MobileNav({ id, onClose }: MobileNavProps) {
                 <Link
                   href={item.href}
                   onClick={onClose}
+                  aria-current={pathname === item.href ? 'page' : undefined}
                   className={cn(
                     'block px-4 py-3 no-underline',
                     'text-base font-medium text-[var(--color-text-primary)]',

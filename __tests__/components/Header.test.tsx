@@ -148,6 +148,7 @@ describe('Header', () => {
     expect(screen.getByRole('dialog')).toBeInTheDocument();
     await act(async () => {
       fireEvent.keyDown(document, { key: 'Escape' });
+      await new Promise((resolve) => setTimeout(resolve, 350));
     });
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
