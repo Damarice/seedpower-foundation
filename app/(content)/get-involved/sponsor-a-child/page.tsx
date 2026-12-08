@@ -13,6 +13,7 @@ import {
 } from '@/components/sections/ProgrammePageSections';
 import { ButtonLink } from '@/components/ui/ButtonLink';
 import { Heading, Text } from '@/components/ui/Typography';
+import { COMPLEMENTARY_PROGRAMMES_TITLE } from '@/lib/programmeContent';
 
 export const metadata: Metadata = {
   title: 'Sponsor a Child',
@@ -96,7 +97,7 @@ export default function SponsorAChildPage() {
             </Heading>
             <Text variant="body-lg" className="text-[var(--color-text-secondary)]">
               Education for children is SeedPower Foundation’s primary work.
-              Other programmes support learners and their communities.
+              Complementary programmes support learners and their communities.
             </Text>
           </div>
           <div className="grid gap-8 desktop:grid-cols-3 desktop:gap-10">
@@ -126,7 +127,7 @@ export default function SponsorAChildPage() {
                 variant="h3"
                 className="mb-3 text-[var(--color-text-primary)]"
               >
-                Other Programs
+                {COMPLEMENTARY_PROGRAMMES_TITLE}
               </Heading>
               <ul className="m-0 list-none p-0">
                 {otherProgramAreas.map((area) => (
@@ -139,7 +140,7 @@ export default function SponsorAChildPage() {
                 ))}
               </ul>
               <ButtonLink href="/what-we-do/other-programs" variant="ghost" size="sm">
-                Explore Other Programs
+                Explore {COMPLEMENTARY_PROGRAMMES_TITLE}
               </ButtonLink>
             </article>
           </div>

@@ -15,6 +15,10 @@ import { Section } from '@/components/layout/Section';
 import { Container } from '@/components/layout/Container';
 import { Heading, Text } from '@/components/ui/Typography';
 import { ProgrammeCard } from '@/components/composite/ProgrammeCard';
+import {
+  COMPLEMENTARY_PROGRAMMES_DESCRIPTION,
+  COMPLEMENTARY_PROGRAMMES_TITLE,
+} from '@/lib/programmeContent';
 
 export const metadata: Metadata = {
   title: 'What We Do',
@@ -42,9 +46,8 @@ const programmes = [
     imageAlt: 'Two pupils read together in a classroom.',
   },
   {
-    title: 'Other Programs',
-    description:
-      'WASH, a sustainable food project in development, and community outreach support the wellbeing of learners and surrounding communities.',
+    title: COMPLEMENTARY_PROGRAMMES_TITLE,
+    description: COMPLEMENTARY_PROGRAMMES_DESCRIPTION,
     href: '/what-we-do/other-programs',
     imageSrc: '/images/programmes/school-water-point.jpg',
     imageAlt: 'Pupils collect water at a school water point.',

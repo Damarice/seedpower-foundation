@@ -47,9 +47,9 @@ describe('SuccessStoriesPage', () => {
   it('renders water reach for each campus without combining different units', () => {
     render(<SuccessStoriesPage />);
     expect(screen.getByText('225 students')).toBeInTheDocument();
-    expect(screen.getByText('Over 360 community members')).toBeInTheDocument();
+    expect(screen.getByText('360 families')).toBeInTheDocument();
     expect(screen.getByText('185 students')).toBeInTheDocument();
-    expect(screen.getByText('290 families')).toBeInTheDocument();
+    expect(screen.getByText('315 families')).toBeInTheDocument();
   });
 
   it('renders documented programme outcomes without unverified timeframes', () => {

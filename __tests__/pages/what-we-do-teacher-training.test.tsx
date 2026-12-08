@@ -7,35 +7,30 @@ expect.extend(toHaveNoViolations);
 jest.mock('next/navigation', () => ({ usePathname: () => '/what-we-do/education' }));
 
 describe('Education teacher development section', () => {
-  it('includes the Little Light House USA partnership and all participant groups', () => {
+  it('includes the Little Light House USA partnership and the stakeholder statement', () => {
     render(<EducationPage />);
-    expect(screen.getByText(/Little Light House USA/i)).toBeInTheDocument();
-    expect(screen.getByText('Special Needs and ECDE teachers')).toBeInTheDocument();
-    expect(screen.getByText('Social workers')).toBeInTheDocument();
-    expect(screen.getByText('Parents of children with special needs')).toBeInTheDocument();
-    expect(screen.getByText('Community leaders')).toBeInTheDocument();
-    expect(screen.getByText('Community-based organisations (CBOs)')).toBeInTheDocument();
+    expect(screen.getAllByText(/Little Light House USA/i)).toHaveLength(2);
+    expect(
+      screen.getByText(/The training brings together key stakeholders across the inclusive education ecosystem/i)
+    ).toBeInTheDocument();
   });
 
-  it('preserves participant reach and the confirmed conference details', () => {
+  it('preserves training impact and omits the removed conference feature', () => {
     render(<EducationPage />);
     expect(
-      screen.getByText('1,738 individuals reached across all 47 counties in Kenya.')
+      screen.getByText(/trained and empowered 3,238 education and community stakeholders across all 47 counties in Kenya/i)
     ).toBeInTheDocument();
+    expect(screen.queryByText('Kisumu, Kenya')).not.toBeInTheDocument();
     expect(
-      screen.getByRole('heading', { name: /International Conference — January 2022/i })
-    ).toBeInTheDocument();
-    expect(screen.getByText(/305 special needs and ECDE teachers/i)).toBeInTheDocument();
-    expect(
-      screen.getByRole('img', {
+      screen.queryByRole('img', {
         name: 'Participants work through an activity at a teacher-development conference.',
       })
-    ).toBeInTheDocument();
+    ).not.toBeInTheDocument();
   });
 
-  it('does not invent a date range for the cumulative 1,738 figure', () => {
+  it('does not invent a date range for the cumulative 3,238 figure', () => {
     render(<EducationPage />);
-    expect(screen.queryByText(/since \d{4}.*1,738|1,738.*since \d{4}/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/since \d{4}.*3,238|3,238.*since \d{4}/i)).not.toBeInTheDocument();
   });
 
   it('passes axe accessibility check', async () => {

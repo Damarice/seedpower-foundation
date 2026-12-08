@@ -22,6 +22,10 @@ import {
 } from '@/components/sections';
 import { HomeHeroCarousel } from '@/components/sections/HomeHeroCarousel';
 import { IMPACT_STATISTICS } from '@/lib/impactStatistics';
+import {
+  COMPLEMENTARY_PROGRAMMES_DESCRIPTION,
+  COMPLEMENTARY_PROGRAMMES_TITLE,
+} from '@/lib/programmeContent';
 
 export const metadata: Metadata = {
   title: 'SeedPower Foundation | Empowering Communities Through Education',
@@ -65,21 +69,46 @@ export default function HomePage() {
       {/* ══ What We Do — Education and supporting programmes ══ */}
       <ProgrammeGridSection
         heading="What We Do"
-        subheading="We support learning for children, particularly children with special needs, through school-based education and teacher development. WASH, food and community outreach complement this work."
+        subheading={
+          <>
+            <p className="border-b border-[var(--color-border)] pb-5 text-[length:var(--text-body-lg)] leading-relaxed text-[var(--color-text-primary)] tablet:pb-6 desktop:col-span-3 desktop:pb-7 desktop:text-[21px] desktop:leading-[1.55]">
+              Guided by the love of Christ and grounded in our belief that every
+              child is created in the image of God, we are committed to nurturing
+              the God-given potential of the most vulnerable children in our
+              communities, especially children at risk and those with special
+              needs.
+            </p>
+            <p className="border-t border-[var(--color-border)] pt-5 desktop:pt-6">
+              Through tuition-free, inclusive education and teacher development,
+              we strive to ensure that every child has the opportunity to learn,
+              grow and thrive, regardless of their circumstances or abilities.
+            </p>
+            <p className="border-t border-[var(--color-border)] pt-5 desktop:pt-6">
+              Our educational mission is complemented by water, sanitation and
+              hygiene (WASH) initiatives, food support and community outreach,
+              reflecting Christ&apos;s call to serve others with love, compassion
+              and dignity.
+            </p>
+            <p className="border-t border-[var(--color-border)] pt-5 desktop:pt-6">
+              Through these efforts, we seek to restore hope, transform lives and
+              empower communities, bearing witness to God&apos;s love through
+              practical acts of service and ensuring that no child is left behind.
+            </p>
+          </>
+        }
         programmes={[
           {
             title: 'Education',
             description:
-              'Education for vulnerable children and children with special needs, with school-based support at Oyugis and Nyakach and teacher development alongside support for parents and communities.',
+              'Providing inclusive education for vulnerable children, children at risk and those with special needs through school-based support in Oyugis and Nyakach, teacher development, and the empowerment of parents and communities.',
             className: 'bg-[var(--color-brand-surface)]',
             href: '/what-we-do/education',
             imageSrc: '/images/programmes/pupils-sharing-classwork.jpg',
             imageAlt: 'Pupils present their learning materials in a classroom.',
           },
           {
-            title: 'Other Programs',
-            description:
-              'WASH, a sustainable food project in development, and community outreach support learners and surrounding communities.',
+            title: COMPLEMENTARY_PROGRAMMES_TITLE,
+            description: COMPLEMENTARY_PROGRAMMES_DESCRIPTION,
             href: '/what-we-do/other-programs',
             imageSrc: '/images/programmes/community-food-assistance.jpg',
             imageAlt: 'Community members receive relief food during an outreach.',

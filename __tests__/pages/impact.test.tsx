@@ -65,7 +65,7 @@ describe('ImpactPage', () => {
       screen.queryByRole('link', { name: /women/i })
     ).not.toBeInTheDocument();
     expect(
-      screen.getByRole('link', { name: 'Explore Other Programs' })
+      screen.getByRole('link', { name: 'Explore Complementary Programmes' })
     ).toHaveAttribute('href', '/what-we-do/other-programs');
   });
 

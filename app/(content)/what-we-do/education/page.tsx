@@ -80,7 +80,7 @@ export default function EducationPage() {
         imageAlt="Pupils and staff gather at a SeedPower education campus."
       />
 
-      <Section background="white" aria-labelledby="campuses-heading">
+      <Section background="soft" aria-labelledby="campuses-heading">
         <Container>
           <SectionJumpNav
             items={[
@@ -88,7 +88,7 @@ export default function EducationPage() {
               { id: 'teacher-development-heading', label: 'Teacher Development' },
             ]}
           />
-          <div className="mb-10 flex flex-col gap-4 tablet:mb-12 tablet:flex-row tablet:items-end tablet:justify-between">
+          <div className="mb-8 flex flex-col gap-6 tablet:mb-10 tablet:flex-row tablet:items-end tablet:justify-between">
             <Heading
               variant="h2"
               id="campuses-heading"
@@ -96,20 +96,24 @@ export default function EducationPage() {
             >
               Our Campuses
             </Heading>
-            <div className="flex gap-6 font-[var(--font-body)] text-[var(--color-text-secondary)]">
-              <p className="mb-0"><strong className="font-[var(--font-heading)] text-3xl text-[var(--color-brand)]">225</strong> Oyugis students</p>
-              <p className="mb-0"><strong className="font-[var(--font-heading)] text-3xl text-[var(--color-brand)]">185</strong> Nyakach students</p>
+            <div className="grid grid-cols-2 gap-3 font-[var(--font-body)] text-[var(--color-text-secondary)] tablet:min-w-[360px] tablet:gap-4">
+              <p className="mb-0 rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-bg-page)] px-4 py-3">
+                <strong className="mr-2 font-[var(--font-heading)] text-3xl leading-none text-[var(--color-brand)]">225</strong>
+                {' '}Oyugis students
+              </p>
+              <p className="mb-0 rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-bg-page)] px-4 py-3">
+                <strong className="mr-2 font-[var(--font-heading)] text-3xl leading-none text-[var(--color-brand)]">185</strong>
+                {' '}Nyakach students
+              </p>
             </div>
           </div>
 
-          <div className="space-y-12 tablet:space-y-16">
+          <div className="grid gap-6 desktop:grid-cols-2 desktop:gap-8">
             {campuses.map((campus) => {
-              const isReversed = campus.id === 'nyakach';
-
               return (
                 <article
                   key={campus.id}
-                  className="grid items-center gap-6 tablet:grid-cols-2 tablet:gap-10 desktop:gap-16"
+                  className="overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-bg-page)] shadow-[var(--shadow-card)]"
                 >
                   <ProgrammeImagePlaceholder
                     label={campus.imageLabel}
@@ -117,11 +121,9 @@ export default function EducationPage() {
                     imageAlt={campus.imageAlt}
                     imageSizes="(max-width: 767px) 100vw, 50vw"
                     imageLoading={campus.imageLoading}
-                    className={`relative aspect-[4/3] w-full rounded-[var(--radius-md)] ${
-                      isReversed ? 'tablet:order-2' : ''
-                    }`}
+                    className="relative aspect-[16/10] w-full rounded-none"
                   />
-                  <div className={isReversed ? 'tablet:order-1' : ''}>
+                  <div className="p-5 tablet:p-6 desktop:p-7">
                     <Heading
                       variant="h3"
                       className="mb-1 text-[var(--color-brand)]"
@@ -133,7 +135,7 @@ export default function EducationPage() {
                         {campus.subtitle}
                       </p>
                     )}
-                    <dl className="mb-5 grid grid-cols-2 gap-x-4 gap-y-3 desktop:grid-cols-3">
+                    <dl className="mb-5 grid grid-cols-2 gap-x-4 gap-y-3 border-y border-[var(--color-border)] py-4 desktop:grid-cols-3">
                       <div>
                         <dt className="font-[var(--font-body)] text-xs font-semibold uppercase tracking-wide text-[var(--color-text-secondary)]">
                           Established
@@ -179,104 +181,54 @@ export default function EducationPage() {
         id="teacher-development"
       >
         <Container>
-          <div className="mb-8 max-w-[760px] tablet:mb-10">
-            <p className="mb-2 font-[var(--font-body)] text-xs font-bold uppercase tracking-[0.16em] text-[var(--color-brand)]">
-              Inclusive education
-            </p>
-            <Heading
-              variant="h2"
-              id="teacher-development-heading"
-              className="mb-4 text-[var(--color-text-primary)]"
-            >
-              Teacher Development
-            </Heading>
-            <Text variant="body-lg" className="text-[var(--color-text-secondary)]">
-              In partnership with Little Light House USA, SeedPower trains
-              teachers and community stakeholders in special needs education
-              methodology, supporting holistic education for all children.
+          <div className="mb-10 grid gap-5 tablet:mb-12 desktop:grid-cols-[0.8fr_1.2fr] desktop:items-end desktop:gap-16">
+            <div>
+              <p className="mb-2 font-[var(--font-body)] text-xs font-bold uppercase tracking-[0.16em] text-[var(--color-brand)]">
+                Inclusive education
+              </p>
+              <Heading
+                variant="h2"
+                id="teacher-development-heading"
+                className="text-[var(--color-text-primary)]"
+              >
+                Teacher Development
+              </Heading>
+            </div>
+            <Text variant="body-lg" className="max-w-[760px] text-[var(--color-text-secondary)]">
+              In partnership with Little Light House USA and other like-minded
+              organizations, SeedPower equips teachers and community stakeholders
+              with the knowledge and practical skills needed to deliver inclusive,
+              holistic education that nurtures the unique potential of every child.
             </Text>
           </div>
 
-          <div className="grid gap-8 desktop:grid-cols-[0.7fr_1.3fr] desktop:gap-16">
-            <div className="border-t border-[var(--color-border)] pt-5">
+          <div className="grid gap-5 desktop:grid-cols-2 desktop:gap-6">
+            <div className="rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-bg-page)] p-6 tablet:p-8">
               <Heading
                 variant="h3"
-                className="mb-3 text-[var(--color-text-primary)]"
+                className="mb-4 max-w-[520px] text-[var(--color-text-primary)]"
               >
-                Training reach
+                Training Impact Through Conferences and Workshops
               </Heading>
               <Text variant="body-lg" className="text-[var(--color-text-secondary)]">
-                1,738 individuals reached across all 47 counties in Kenya.
+                Through its partnership with Little Light House USA, SeedPower has
+                trained and empowered 3,238 education and community stakeholders
+                across all 47 counties in Kenya and beyond into East Africa. These
+                initiatives strengthen inclusive education practices, build
+                professional capacity and foster supportive learning environments
+                where every child can thrive.
               </Text>
             </div>
-            <div>
-              <Heading
-                variant="h3"
-                className="mb-3 text-[var(--color-text-primary)]"
-              >
-                Who the training reaches
-              </Heading>
-              <ul className="m-0 grid list-none grid-cols-1 gap-x-8 p-0 tablet:grid-cols-2">
-                {[
-                  'Special Needs and ECDE teachers',
-                  'Social workers',
-                  'Parents of children with special needs',
-                  'Community leaders',
-                  'Community-based organisations (CBOs)',
-                ].map((category) => (
-                  <li
-                    key={category}
-                    className="border-t border-[var(--color-border)] py-3"
-                  >
-                    <Text variant="body-sm" className="text-[var(--color-text-primary)]">
-                      {category}
-                    </Text>
-                  </li>
-                ))}
-              </ul>
+            <div className="flex items-center rounded-[var(--radius-lg)] border-l-4 border-[var(--color-brand)] bg-[var(--color-brand-surface)] p-6 tablet:p-8">
+              <Text variant="body-lg" className="text-[var(--color-text-primary)]">
+                The training brings together key stakeholders across the inclusive
+                education ecosystem, equipping educators, parents, social workers,
+                community leaders and organisations to collectively support the
+                learning, development and well-being of every child.
+              </Text>
             </div>
           </div>
 
-          <div className="mt-10 grid items-center gap-6 border-t border-[var(--color-border)] pt-8 tablet:grid-cols-2 tablet:gap-10 desktop:mt-12 desktop:gap-16">
-            <ProgrammeImagePlaceholder
-              label="Teacher conference photography placeholder"
-              imageSrc="/images/programmes/teacher-conference-activity.jpg"
-              imageAlt="Participants work through an activity at a teacher-development conference."
-              imageSizes="(max-width: 767px) 100vw, 50vw"
-              className="relative aspect-[4/3] w-full rounded-[var(--radius-md)]"
-            />
-            <div>
-              <p className="mb-2 font-[var(--font-body)] text-xs font-bold uppercase tracking-[0.16em] text-[var(--color-brand)]">
-                Kisumu, Kenya
-              </p>
-              <Heading
-                variant="h3"
-                className="mb-4 text-[var(--color-text-primary)]"
-              >
-                International Conference — January 2022
-              </Heading>
-              <Text
-                variant="body"
-                className="mb-4 text-[var(--color-text-secondary)]"
-              >
-                In partnership with Little Light House, SeedPower held its
-                second International Conference on 6–7 January 2022.
-              </Text>
-              <Text
-                variant="body"
-                className="mb-4 text-[var(--color-text-secondary)]"
-              >
-                It was attended by 305 special needs and ECDE teachers from
-                across Kenya’s 47 counties, as well as social workers, parents
-                of children with special needs, and community leaders from
-                Kisumu and Homabay counties.
-              </Text>
-              <Text variant="body" className="text-[var(--color-text-secondary)]">
-                The conference focused on helping education stakeholders
-                support vulnerable children and children with special needs.
-              </Text>
-            </div>
-          </div>
         </Container>
       </Section>
 

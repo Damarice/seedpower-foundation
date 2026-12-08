@@ -11,8 +11,8 @@ import { ButtonLink } from '@/components/ui/ButtonLink';
 interface ProgrammeGridSectionProps {
   /** Section heading */
   heading: string;
-  /** Optional subheading (1 line maximum) */
-  subheading?: string;
+  /** Optional subheading content */
+  subheading?: React.ReactNode;
   /** Array of programmes to display (up to 6 on homepage) */
   programmes: ProgrammeCardProps[];
   /** Optional "View all" link */
@@ -28,22 +28,20 @@ export function ProgrammeGridSection({
   return (
     <section
       aria-labelledby="programmes-heading"
-      className="bg-[var(--color-bg-page)] py-8 tablet:py-12 desktop:py-14"
+      className="bg-[var(--color-bg-soft)] py-10 tablet:py-14 desktop:py-16"
     >
       <Container>
-        <div className="mb-6 max-w-[760px] tablet:mb-8">
+        <div className="mb-8 tablet:mb-10 desktop:mb-12">
           <h2
             id="programmes-heading"
-            className="mb-3 font-[var(--font-heading)] text-[length:var(--text-h2)] font-bold text-[var(--color-text-primary)]"
+            className="mb-6 font-[var(--font-heading)] text-[length:var(--text-h2)] font-bold leading-[var(--text-h2--lh)] text-[var(--color-text-primary)] tablet:mb-8"
           >
             {heading}
           </h2>
           {subheading && (
-            <p
-              className="max-w-[600px] font-[var(--font-body)] text-[length:var(--text-body-lg)] leading-relaxed text-[var(--color-text-secondary)]"
-            >
+            <div className="grid max-w-[1120px] gap-5 font-[var(--font-body)] text-[length:var(--text-body)] leading-[var(--text-body--lh)] text-[var(--color-text-secondary)] tablet:gap-6 desktop:grid-cols-3 desktop:gap-x-8">
               {subheading}
-            </p>
+            </div>
           )}
         </div>
 

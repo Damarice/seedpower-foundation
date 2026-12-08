@@ -13,16 +13,40 @@ describe('OtherProgramsPage', () => {
     render(<OtherProgramsPage />);
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
     expect(
-      screen.getByRole('heading', { level: 1, name: 'Other Programs' })
+      screen.getByRole('heading', { level: 1, name: 'Complementary Programmes' })
     ).toBeInTheDocument();
     expect(
-      screen.getByRole('heading', { level: 2, name: 'Water, Sanitation & Hygiene' })
+      screen.getByText(/WASH, community outreach, and sustainable projects support healthier learning and a more resilient future/i)
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { level: 2, name: 'Water, Sanitation & Hygiene (WASH)' })
     ).toBeInTheDocument();
     expect(
       screen.getByRole('heading', { level: 2, name: 'Sustainable Food Project' })
     ).toBeInTheDocument();
     expect(
-      screen.getByRole('heading', { level: 2, name: 'Community Outreach' })
+      screen.getByRole('heading', {
+        level: 2,
+        name: 'SeedPower Guest House – A Sustainability Initiative',
+      })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { level: 2, name: 'Community Outreach Initiatives' })
+    ).toBeInTheDocument();
+  });
+
+  it('describes the guest house as a sustainability initiative', () => {
+    render(<OtherProgramsPage />);
+    expect(
+      screen.getByText(/SeedPower is constructing a guest house as part of its long-term sustainability strategy/i)
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/strengthen the Foundation’s financial resilience, reduce its dependence on donations alone/i)
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('img', {
+        name: 'Guest house construction photography placeholder',
+      })
     ).toBeInTheDocument();
   });
 
@@ -35,18 +59,25 @@ describe('OtherProgramsPage', () => {
 
   it('preserves the separate campus water figures and units', () => {
     render(<OtherProgramsPage />);
-    expect(screen.getByText('220')).toBeInTheDocument();
+    expect(screen.getByText('225')).toBeInTheDocument();
     expect(screen.getByText('360')).toBeInTheDocument();
-    expect(screen.getByText('155')).toBeInTheDocument();
-    expect(screen.getByText('290')).toBeInTheDocument();
-    expect(screen.getByText('Community members')).toBeInTheDocument();
-    expect(screen.getByText('Community families')).toBeInTheDocument();
+    expect(screen.getByText('185')).toBeInTheDocument();
+    expect(screen.getByText('315')).toBeInTheDocument();
+    expect(screen.getAllByText('Students')).toHaveLength(2);
+    expect(screen.getAllByText('Families')).toHaveLength(2);
     expect(screen.queryByText(/650|1,025/)).not.toBeInTheDocument();
   });
 
   it('keeps the food project marked in development and lists its planned components', () => {
     render(<OtherProgramsPage />);
     expect(screen.getByText('In Development')).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { level: 3, name: 'Food Project Components' })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/SeedPower’s sustainable food and agriculture project continues to expand and develop/i)
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/Once operational/i)).not.toBeInTheDocument();
     for (const component of [
       'Poultry Farming',
       'Aquaponics',
@@ -60,14 +91,17 @@ describe('OtherProgramsPage', () => {
     ).not.toBeInTheDocument();
   });
 
-  it('preserves the original outreach activities and states the reach caveat', () => {
+  it('shows the new community outreach initiatives and removes the old location-specific copy', () => {
     render(<OtherProgramsPage />);
-    expect(screen.getByRole('heading', { name: 'Relief Food Programmes' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Child Rights Advocacy' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Substance Abuse Prevention' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Food and Nutrition Support' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Medical and Healthcare Support' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Water, Sanitation and Hygiene (WASH)' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Advocacy and Awareness' })).toBeInTheDocument();
     expect(
-      screen.getByText(/3,600 people have been reached; it does not specify a timeframe/i)
+      screen.getByText(/reaching vulnerable communities both locally and in underserved regions such as Turkana/i)
     ).toBeInTheDocument();
+    expect(screen.queryByText(/3,600 people have been reached/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/substance-abuse prevention in Nyakach and Oyugis/i)).not.toBeInTheDocument();
     expect(screen.getByRole('link', { name: /donate now/i })).toHaveAttribute(
       'href',
       '/give/donate'

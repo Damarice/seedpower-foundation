@@ -27,7 +27,7 @@ const stories = [
     title: 'Bringing Clean Water Closer',
     description:
       'SeedPower’s school and community water projects support pupils and surrounding communities in Oyugis and Nyakach.',
-    impact: 'Oyugis: 225 students · 360 community members',
+    impact: 'Oyugis: 225 students · 360 families · Nyakach: 185 students · 315 families',
     placeholder: 'Clean water infrastructure photography placeholder',
     href: '/what-we-do/other-programs#wash',
     imageSrc: '/images/programmes/school-handwashing.jpg',

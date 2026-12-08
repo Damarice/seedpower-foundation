@@ -4,7 +4,7 @@
  * Covers:
  *   - Rendering without error
  *   - Correct H1 heading
- *   - Education and Other Programs rendered as the two volunteering areas
+ *   - Education and Complementary Programmes rendered as the two volunteering areas
  *   - Mission trips section present
  *   - CTA tagline and "Become a Volunteer" link present with correct destination
  *   - No invented content (statistics, quotes)
@@ -46,7 +46,7 @@ describe('VolunteerPage', () => {
 
   it('renders the two programme areas as H3', () => {
     render(<VolunteerPage />);
-    const expectedAreas = ['Education', 'Other Programs'];
+    const expectedAreas = ['Education', 'Complementary Programmes'];
     for (const area of expectedAreas) {
       expect(
         screen.getByRole('heading', { level: 3, name: area })

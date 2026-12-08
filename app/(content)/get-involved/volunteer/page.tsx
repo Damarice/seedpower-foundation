@@ -13,6 +13,7 @@ import {
   ProgrammePageHero,
 } from '@/components/sections/ProgrammePageSections';
 import { Heading, Text } from '@/components/ui/Typography';
+import { COMPLEMENTARY_PROGRAMMES_TITLE } from '@/lib/programmeContent';
 
 export const metadata: Metadata = {
   title: 'Volunteer',
@@ -37,7 +38,7 @@ const volunteerAreas = [
       'Help children learn at SeedPower’s campuses and contribute to teacher professional development and training.',
   },
   {
-    title: 'Other Programs',
+    title: COMPLEMENTARY_PROGRAMMES_TITLE,
     description:
       'Join SeedPower’s community and family outreach or volunteer at the Sustainable Food Project.',
   },

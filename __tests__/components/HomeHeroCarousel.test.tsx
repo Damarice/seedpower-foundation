@@ -70,7 +70,7 @@ describe('HomeHeroCarousel', () => {
       )
     ).toBeInTheDocument();
     expect(
-      screen.getByRole('link', { name: 'Explore Other Programs' })
+      screen.getByRole('link', { name: 'Explore Complementary Programmes' })
     ).toHaveAttribute('href', '/what-we-do/other-programs');
     expect(screen.getAllByRole('link')).toHaveLength(1);
     expect(screen.queryByText(/375|1,738/i)).not.toBeInTheDocument();

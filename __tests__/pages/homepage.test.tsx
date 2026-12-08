@@ -65,7 +65,10 @@ describe('HomePage', () => {
   it('renders Education first and avoids a mandate label', () => {
     render(<HomePage />);
     expect(screen.getByRole('heading', { level: 3, name: 'Education' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { level: 3, name: 'Other Programs' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 3, name: 'Complementary Programmes' })).toBeInTheDocument();
+    expect(
+      screen.getByText(/Beyond education, SeedPower strengthens the well-being of learners and their communities through Water, Sanitation and Hygiene \(WASH\) initiatives/i)
+    ).toBeInTheDocument();
     expect(screen.queryByText(/core mandate/i)).not.toBeInTheDocument();
     expect(
       screen.getByText(/school-based support .* teacher development/i)
@@ -78,9 +81,7 @@ describe('HomePage', () => {
   it('describes Education as the main work and supporting programmes as complementary', () => {
     render(<HomePage />);
     expect(
-      screen.getByText(
-        'We support learning for children, particularly children with special needs, through school-based education and teacher development. WASH, food and community outreach complement this work.'
-      )
+      screen.getByText(/Guided by the love of Christ and grounded in our belief that every child is created in the image of God/i)
     ).toBeInTheDocument();
     expect(screen.queryByText(/women/i)).not.toBeInTheDocument();
   });
@@ -89,7 +90,7 @@ describe('HomePage', () => {
     render(<HomePage />);
     const routes = [
       ['/what-we-do/education', /learn more about education/i],
-      ['/what-we-do/other-programs', /learn more about other programs/i],
+      ['/what-we-do/other-programs', /learn more about complementary programmes/i],
     ] as const;
     for (const [href, accessibleName] of routes) {
       expect(screen.getByRole('link', { name: accessibleName })).toHaveAttribute('href', href);

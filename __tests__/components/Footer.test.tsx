@@ -53,7 +53,7 @@ describe('Footer', () => {
 
     const expectedLinks = [
       ['Education', '/what-we-do/education'],
-      ['Other Programs', '/what-we-do/other-programs'],
+      ['Complementary Programmes', '/what-we-do/other-programs'],
     ];
 
     for (const [label, href] of expectedLinks) {

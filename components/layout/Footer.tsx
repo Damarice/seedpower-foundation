@@ -4,6 +4,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { CopyrightYear } from '@/components/layout/CopyrightYear';
+import { COMPLEMENTARY_PROGRAMMES_TITLE } from '@/lib/programmeContent';
 
 const QUICK_LINKS = [
   { label: 'About Us', href: '/who-we-are' },
@@ -16,7 +17,7 @@ const QUICK_LINKS = [
 
 const PROGRAMME_LINKS = [
   { label: 'Education', href: '/what-we-do/education' },
-  { label: 'Other Programs', href: '/what-we-do/other-programs' },
+  { label: COMPLEMENTARY_PROGRAMMES_TITLE, href: '/what-we-do/other-programs' },
 ];
 
 const footerLinkClass = [

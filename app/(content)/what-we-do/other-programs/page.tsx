@@ -1,7 +1,7 @@
 /**
- * Other Programs — /what-we-do/other-programs
+ * Complementary Programmes — /what-we-do/other-programs
  *
- * Consolidates WASH, the sustainable food project, and community outreach.
+ * Consolidates WASH, sustainable projects, and community outreach.
  * Content and figures are carried over from their former programme pages.
  */
 import type { Metadata } from 'next';
@@ -15,16 +15,18 @@ import {
   ProgrammePageCta,
   ProgrammePageHero,
 } from '@/components/sections/ProgrammePageSections';
+import {
+  COMPLEMENTARY_PROGRAMMES_DESCRIPTION,
+  COMPLEMENTARY_PROGRAMMES_TITLE,
+} from '@/lib/programmeContent';
 
 export const metadata: Metadata = {
-  title: 'Other Programs',
-  description:
-    'WASH, a sustainable food project in development, and community outreach support SeedPower Foundation’s education work and surrounding communities.',
+  title: COMPLEMENTARY_PROGRAMMES_TITLE,
+  description: COMPLEMENTARY_PROGRAMMES_DESCRIPTION,
   alternates: { canonical: '/what-we-do/other-programs' },
   openGraph: {
-    title: 'Other Programs | SeedPower Foundation',
-    description:
-      'Explore SeedPower Foundation’s WASH, sustainable food, and community outreach initiatives.',
+    title: `${COMPLEMENTARY_PROGRAMMES_TITLE} | SeedPower Foundation`,
+    description: COMPLEMENTARY_PROGRAMMES_DESCRIPTION,
     url: '/what-we-do/other-programs',
     type: 'website',
   },
@@ -37,8 +39,8 @@ const campusWater = [
     description:
       'The project serves students at the campus and members of the surrounding community.',
     measures: [
-      { label: 'Students served', value: '220' },
-      { label: 'Community members', value: '360' },
+      { label: 'Students', value: '225' },
+      { label: 'Families', value: '360' },
     ],
   },
   {
@@ -47,8 +49,8 @@ const campusWater = [
     description:
       'The project serves students at the campus and families in the surrounding community.',
     measures: [
-      { label: 'Students served', value: '155' },
-      { label: 'Community families', value: '290' },
+      { label: 'Students', value: '185' },
+      { label: 'Families', value: '315' },
     ],
   },
 ] as const;
@@ -60,24 +62,30 @@ const foodProjectComponents = [
   'Dairy Farming',
 ] as const;
 
-const outreachActivities = [
+const outreachInitiatives = [
   {
-    id: 'relief-food',
-    title: 'Relief Food Programmes',
+    id: 'food-nutrition',
+    title: 'Food and Nutrition Support',
     description:
-      'SeedPower reaches out to disadvantaged families in the Nyakach and Oyugis communities through relief food programmes.',
+      'Providing food assistance to vulnerable individuals and families facing hunger and food insecurity.',
   },
   {
-    id: 'child-rights',
-    title: 'Child Rights Advocacy',
+    id: 'medical-healthcare',
+    title: 'Medical and Healthcare Support',
     description:
-      'SeedPower advocates for the rights of children at risk and children with special needs across the community.',
+      'Facilitating access to medical assistance and promoting health awareness.',
   },
   {
-    id: 'substance-abuse',
-    title: 'Substance Abuse Prevention',
+    id: 'water-sanitation-hygiene',
+    title: 'Water, Sanitation and Hygiene (WASH)',
     description:
-      'SeedPower reaches out to teenage boys to train them against substance and drug abuse, which can lead to depression and crime.',
+      'Promoting access to water, improved sanitation and healthy hygiene practices.',
+  },
+  {
+    id: 'advocacy-awareness',
+    title: 'Advocacy and Awareness',
+    description:
+      'Championing the rights, dignity and inclusion of vulnerable children, persons with disabilities and marginalised communities.',
   },
 ] as const;
 
@@ -86,8 +94,8 @@ export default function OtherProgramsPage() {
     <>
       <ProgrammePageHero
         headingId="other-programs-heading"
-        title="Other Programs"
-        description="WASH, a sustainable food project in development, and community outreach support learners and surrounding communities."
+        title={COMPLEMENTARY_PROGRAMMES_TITLE}
+        description="WASH, community outreach, and sustainable projects support healthier learning and a more resilient future."
         imageLabel="Supporting programmes photography placeholder"
         imageSrc="/images/programmes/community-outreach-workshop.jpg"
         imageAlt="Community members take part in an outreach workshop."
@@ -99,6 +107,7 @@ export default function OtherProgramsPage() {
             items={[
               { id: 'wash', label: 'WASH' },
               { id: 'food-project', label: 'Food Project' },
+              { id: 'guest-house', label: 'Guest House' },
               { id: 'community-outreach', label: 'Community Outreach' },
             ]}
           />
@@ -112,15 +121,16 @@ export default function OtherProgramsPage() {
                 id="wash-heading"
                 className="mb-4 text-[var(--color-text-primary)]"
               >
-                Water, Sanitation &amp; Hygiene
+                Water, Sanitation &amp; Hygiene (WASH)
               </Heading>
               <Text
                 variant="body-lg"
                 className="text-[var(--color-text-secondary)]"
               >
-                SeedPower provides water to both campuses and their surrounding
-                communities, alongside sanitation facilities and hygiene
-                education.
+                SeedPower promotes healthier learning environments and thriving
+                communities by improving access to water, providing sanitation
+                facilities and promoting good hygiene practices across both school
+                campuses and their surrounding communities.
               </Text>
             </div>
             <ProgrammeImagePlaceholder
@@ -216,27 +226,20 @@ export default function OtherProgramsPage() {
               </Heading>
               <Text
                 variant="body-lg"
-                className="mb-4 text-[var(--color-text-secondary)]"
-              >
-                SeedPower is putting the project in place to provide learners
-                and the wider community with nutrition and hands-on
-                agricultural skills. It aims to help farming in the
-                communities move beyond subsistence.
-              </Text>
-              <Text
-                variant="body"
                 className="mb-6 text-[var(--color-text-secondary)]"
               >
-                Once operational, the project is planned to provide nutritious
-                food for students at both campuses and create opportunities
-                for community members to develop practical agricultural
-                skills.
+                SeedPower’s sustainable food and agriculture project continues
+                to expand and develop, with a focus on improving nutrition,
+                strengthening food security and empowering local communities.
+                The project aims to provide nutritious meals for learners at both
+                campuses while equipping community members with practical
+                agricultural skills.
               </Text>
               <Heading
                 variant="h3"
                 className="mb-3 text-[var(--color-text-primary)]"
               >
-                Planned project components
+                Food Project Components
               </Heading>
               <ul
                 className="m-0 grid list-none grid-cols-1 gap-x-8 p-0 tablet:grid-cols-2"
@@ -263,37 +266,72 @@ export default function OtherProgramsPage() {
 
       <Section
         background="white"
+        aria-labelledby="guest-house-heading"
+        id="guest-house"
+      >
+        <Container>
+          <div className="grid items-center gap-8 tablet:grid-cols-2 tablet:gap-10 desktop:gap-16">
+            <ProgrammeImagePlaceholder
+              label="Guest house construction photography placeholder"
+              className="relative aspect-[4/3] w-full rounded-[var(--radius-md)]"
+            />
+            <div>
+              <Heading
+                variant="h2"
+                id="guest-house-heading"
+                className="mb-4 text-[var(--color-text-primary)]"
+              >
+                SeedPower Guest House – A Sustainability Initiative
+              </Heading>
+              <Text
+                variant="body-lg"
+                className="mb-4 text-[var(--color-text-secondary)]"
+              >
+                SeedPower is constructing a guest house as part of its long-term
+                sustainability strategy, designed to generate a reliable source
+                of income to support teachers’ salaries and ongoing operational
+                expenses.
+              </Text>
+              <Text
+                variant="body-lg"
+                className="text-[var(--color-text-secondary)]"
+              >
+                This initiative aims to strengthen the Foundation’s financial
+                resilience, reduce its dependence on donations alone and ensure
+                the continuity of its educational and community programmes. By
+                investing in sustainable income-generating projects, SeedPower
+                seeks to secure a more financially stable future while
+                continuing to transform the lives of vulnerable children and
+                their communities.
+              </Text>
+            </div>
+          </div>
+        </Container>
+      </Section>
+
+      <Section
+        background="white"
         aria-labelledby="community-outreach-heading"
         id="community-outreach"
       >
         <Container>
           <div className="mb-8 grid items-center gap-8 tablet:grid-cols-2 tablet:gap-10 desktop:mb-10 desktop:gap-16">
             <div>
-              <p className="mb-2 font-[var(--font-body)] text-xs font-bold uppercase tracking-[0.16em] text-[var(--color-brand)]">
-                Nyakach and Oyugis
-              </p>
               <Heading
                 variant="h2"
                 id="community-outreach-heading"
                 className="mb-4 text-[var(--color-text-primary)]"
               >
-                Community Outreach
+                Community Outreach Initiatives
               </Heading>
               <Text
                 variant="body-lg"
                 className="text-[var(--color-text-secondary)]"
               >
-                SeedPower’s community outreach includes food assistance,
-                hygiene supplies, child rights advocacy, and substance-abuse
-                prevention in Nyakach and Oyugis. It works with disadvantaged
-                families, children at risk, and children with special needs.
-              </Text>
-              <Text
-                variant="body-sm"
-                className="mt-4 text-[var(--color-text-secondary)]"
-              >
-                Source material reports that 3,600 people have been reached;
-                it does not specify a timeframe.
+                Guided by Christ’s love and a commitment to compassionate
+                service, SeedPower extends its impact beyond the classroom,
+                reaching vulnerable communities both locally and in underserved
+                regions such as Turkana.
               </Text>
             </div>
             <ProgrammeImagePlaceholder
@@ -305,36 +343,49 @@ export default function OtherProgramsPage() {
             />
           </div>
 
-          <ol
-            className="m-0 list-none p-0"
-            aria-label="Community outreach activities"
+          <Text
+            variant="body-lg"
+            className="mb-5 text-[var(--color-text-secondary)]"
           >
-            {outreachActivities.map((activity, index) => (
+            Our community outreach initiatives focus on addressing immediate
+            needs while promoting long-term well-being, dignity and community
+            resilience through:
+          </Text>
+
+          <ul
+            className="m-0 grid list-none gap-x-10 p-0 tablet:grid-cols-2"
+            aria-label="Community outreach initiatives"
+          >
+            {outreachInitiatives.map((initiative) => (
               <li
-                key={activity.id}
-                className="grid gap-3 border-t border-[var(--color-border)] py-6 tablet:grid-cols-[60px_0.8fr_1.2fr] tablet:items-start tablet:gap-6 tablet:py-7"
+                key={initiative.id}
+                className="border-t border-[var(--color-border)] py-5"
               >
-                <span
-                  aria-hidden="true"
-                  className="font-[var(--font-heading)] text-sm font-bold text-[var(--color-brand)]"
-                >
-                  {String(index + 1).padStart(2, '0')}
-                </span>
                 <Heading
                   variant="h3"
-                  className="text-[var(--color-text-primary)]"
+                  className="mb-2 text-[var(--color-text-primary)]"
                 >
-                  {activity.title}
+                  {initiative.title}
                 </Heading>
                 <Text
                   variant="body"
                   className="text-[var(--color-text-secondary)]"
                 >
-                  {activity.description}
+                  {initiative.description}
                 </Text>
               </li>
             ))}
-          </ol>
+          </ul>
+
+          <Text
+            variant="body-lg"
+            className="mt-6 text-[var(--color-text-secondary)]"
+          >
+            Through these initiatives, SeedPower seeks to restore hope, improve
+            quality of life and empower communities to build a more sustainable
+            future, demonstrating God’s love through practical and meaningful
+            acts of service
+          </Text>
         </Container>
       </Section>
 

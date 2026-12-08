@@ -16,6 +16,10 @@ import { SectionJumpNav } from '@/components/layout/SectionJumpNav';
 import { Heading, Text } from '@/components/ui/Typography';
 import { ButtonLink } from '@/components/ui/ButtonLink';
 import { IMPACT_STATISTICS } from '@/lib/impactStatistics';
+import {
+  COMPLEMENTARY_PROGRAMMES_DESCRIPTION,
+  COMPLEMENTARY_PROGRAMMES_TITLE,
+} from '@/lib/programmeContent';
 
 export const metadata: Metadata = {
   title: 'Our Impact',
@@ -39,10 +43,9 @@ const impactAreas = [
     links: [{ label: 'Explore Education', href: '/what-we-do/education' }],
   },
   {
-    title: 'Other Programs',
-    description:
-      'Supporting programmes include school and community water and hygiene, the food project in development, relief food, child-rights advocacy, and substance-abuse prevention.',
-    links: [{ label: 'Explore Other Programs', href: '/what-we-do/other-programs' }],
+    title: COMPLEMENTARY_PROGRAMMES_TITLE,
+    description: COMPLEMENTARY_PROGRAMMES_DESCRIPTION,
+    links: [{ label: `Explore ${COMPLEMENTARY_PROGRAMMES_TITLE}`, href: '/what-we-do/other-programs' }],
   },
 ] as const;
 
@@ -52,7 +55,7 @@ export default function ImpactPage() {
       <ProgrammePageHero
         headingId="impact-heading"
         title="Our Impact"
-        description="Education for children, especially children with special needs, is central to SeedPower Foundation’s work. Teacher development supports inclusive learning, while other programmes serve surrounding communities."
+        description="Education for children, especially children with special needs, is central to SeedPower Foundation’s work. Teacher development supports inclusive learning, while complementary programmes serve surrounding communities."
         imageLabel="Impact photography placeholder"
         imageSrc="/images/programmes/impact-classroom-learning.jpg"
         imageAlt="Pupils take part in a classroom lesson at a SeedPower education centre."
@@ -84,7 +87,7 @@ export default function ImpactPage() {
                 Where change takes shape
               </Heading>
               <Text variant="body-lg" className="text-[var(--color-text-secondary)]">
-                Education is SeedPower’s primary work; other programmes
+                Education is SeedPower’s primary work; complementary programmes
                 support learners and surrounding communities.
               </Text>
             </div>

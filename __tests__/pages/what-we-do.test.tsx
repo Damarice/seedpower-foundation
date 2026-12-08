@@ -29,14 +29,17 @@ describe('WhatWeDoPage', () => {
     ).toBeInTheDocument();
   });
 
-  it('renders Education and Other Programs as the two programme pages', () => {
+  it('renders Education and Complementary Programmes as the two programme pages', () => {
     render(<WhatWeDoPage />);
     expect(screen.getByRole('heading', { level: 3, name: 'Education' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { level: 3, name: 'Other Programs' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 3, name: 'Complementary Programmes' })).toBeInTheDocument();
+    expect(
+      screen.getByText(/Beyond education, SeedPower strengthens the well-being of learners and their communities through Water, Sanitation and Hygiene \(WASH\) initiatives/i)
+    ).toBeInTheDocument();
     expect(screen.queryByRole('heading', { level: 3, name: 'Teacher Training' })).not.toBeInTheDocument();
   });
 
-  it('uses images for the Education and Other Programs cards', () => {
+  it('uses images for the Education and Complementary Programmes cards', () => {
     render(<WhatWeDoPage />);
     const educationImage = screen.getByRole('img', {
       name: 'Two pupils read together in a classroom.',
@@ -50,7 +53,7 @@ describe('WhatWeDoPage', () => {
     render(<WhatWeDoPage />);
     const routes = [
       [/learn more about education/i, '/what-we-do/education'],
-      [/learn more about other programs/i, '/what-we-do/other-programs'],
+      [/learn more about complementary programmes/i, '/what-we-do/other-programs'],
     ] as const;
     for (const [name, href] of routes) {
       expect(screen.getByRole('link', { name })).toHaveAttribute('href', href);

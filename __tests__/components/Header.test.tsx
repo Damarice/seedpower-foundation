@@ -49,7 +49,7 @@ describe('Header', () => {
     expect(screen.getByRole('link', { name: /contact/i })).toHaveAttribute('href', '/contact');
   });
 
-  it('shows only Education and Other Programs under What We Do', async () => {
+  it('shows only Education and Complementary Programmes under What We Do', async () => {
     await act(async () => {
       render(<Header />);
     });
@@ -63,7 +63,7 @@ describe('Header', () => {
       'href',
       '/what-we-do/education'
     );
-    expect(within(menu).getByRole('menuitem', { name: 'Other Programs' })).toHaveAttribute(
+    expect(within(menu).getByRole('menuitem', { name: 'Complementary Programmes' })).toHaveAttribute(
       'href',
       '/what-we-do/other-programs'
     );

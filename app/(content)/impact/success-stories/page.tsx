@@ -18,6 +18,7 @@ import {
   ProgrammePageHero,
 } from '@/components/sections/ProgrammePageSections';
 import { ImpactGallery } from '@/components/sections/ImpactGallery';
+import { COMPLEMENTARY_PROGRAMMES_TITLE } from '@/lib/programmeContent';
 
 export const metadata: Metadata = {
   title: 'Success Stories',
@@ -37,12 +38,12 @@ const campusWaterProjects = [
   {
     campusName: 'Oyugis Campus',
     pupilReach: '225 students',
-    communityReach: 'Over 360 community members',
+    communityReach: '360 families',
   },
   {
     campusName: 'Grinnell Family Campus · Nyakach',
     pupilReach: '185 students',
-    communityReach: '290 families',
+    communityReach: '315 families',
   },
 ] as const;
 
@@ -197,7 +198,7 @@ export default function SuccessStoriesPage() {
       <Section background="warm" aria-labelledby="water-projects-heading">
         <Container>
         <p className="mb-2 font-[var(--font-body)] text-xs font-bold uppercase tracking-[0.16em] text-[var(--color-brand)]">
-          Supporting programme · Other Programs
+          Supporting programme · {COMPLEMENTARY_PROGRAMMES_TITLE}
         </p>
           <Heading
             variant="h2"

@@ -74,13 +74,10 @@ describe('EducationPage', () => {
     expect(
       screen.getByRole('heading', { level: 2, name: 'Teacher Development' })
     ).toBeInTheDocument();
-    expect(screen.getByText(/Little Light House USA/i)).toBeInTheDocument();
-    expect(screen.getByText(/1,738 individuals reached across all 47 counties/i)).toBeInTheDocument();
-    expect(screen.getByText('Parents of children with special needs')).toBeInTheDocument();
-    expect(screen.getByText('Community-based organisations (CBOs)')).toBeInTheDocument();
-    expect(
-      screen.getByRole('heading', { name: /International Conference — January 2022/i })
-    ).toBeInTheDocument();
+    expect(screen.getAllByText(/Little Light House USA/i)).toHaveLength(2);
+    expect(screen.getByText(/trained and empowered 3,238 education and community stakeholders/i)).toBeInTheDocument();
+    expect(screen.getByText(/The training brings together key stakeholders across the inclusive education ecosystem/i)).toBeInTheDocument();
+    expect(screen.queryByText('Kisumu, Kenya')).not.toBeInTheDocument();
   });
 
   it('renders donate CTA linking to /give/donate', () => {

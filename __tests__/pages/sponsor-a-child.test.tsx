@@ -39,7 +39,7 @@ describe('SponsorAChildPage', () => {
     expect(screen.getByText(/even a small contribution helps children get an education/i)).toBeInTheDocument();
   });
 
-  it('groups the original programme areas under Education and Other Programs', () => {
+  it('groups the original programme areas under Education and Complementary Programmes', () => {
     render(<SponsorAChildPage />);
     expect(screen.getByText(/early childhood through elementary level/i)).toBeInTheDocument();
     expect(screen.getByText('Teacher training and outreach')).toBeInTheDocument();
@@ -48,7 +48,7 @@ describe('SponsorAChildPage', () => {
     expect(screen.getByText('Sustainable food systems')).toBeInTheDocument();
     expect(screen.getByText('Water and sanitation')).toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 3, name: 'Education' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { level: 3, name: 'Other Programs' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 3, name: 'Complementary Programmes' })).toBeInTheDocument();
   });
 
   it('does not present the old 375 figure as a dated or current sponsorship result', () => {
@@ -84,7 +84,7 @@ describe('SponsorAChildPage', () => {
       screen.getByRole('link', { name: 'Explore Education' })
     ).toHaveAttribute('href', '/what-we-do/education');
     expect(
-      screen.getByRole('link', { name: 'Explore Other Programs' })
+      screen.getByRole('link', { name: 'Explore Complementary Programmes' })
     ).toHaveAttribute('href', '/what-we-do/other-programs');
   });
 

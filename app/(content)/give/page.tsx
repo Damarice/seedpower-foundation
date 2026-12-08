@@ -22,7 +22,7 @@ import { ButtonLink } from '@/components/ui/ButtonLink';
 export const metadata: Metadata = {
   title: 'Give',
   description:
-    'Support SeedPower Foundation’s education work for children in Kenya. Donate or sponsor a child, with other programmes supporting learners and communities.',
+    'Support SeedPower Foundation’s education work for children in Kenya. Donate or sponsor a child, with complementary programmes supporting learners and communities.',
   alternates: { canonical: '/give' },
   openGraph: {
     title: 'Give | SeedPower Foundation',
@@ -138,7 +138,7 @@ export default function GivePage() {
               </Heading>
               <Text variant="body-sm" className="text-[var(--color-text-secondary)] flex-1">
                 SeedPower Foundation hosts fundraising events to support
-                education and other programmes. Event details will be
+                education and complementary programmes. Event details will be
                 published here when confirmed.
               </Text>
             </div>

@@ -6,6 +6,7 @@
  * /give/campaigns and /give/events are deferred until content is confirmed.
  * /impact/gallery is explicitly deferred (not in verified route map).
  */
+import { COMPLEMENTARY_PROGRAMMES_TITLE } from '@/lib/programmeContent';
 
 export interface NavItem {
   label: string;
@@ -23,7 +24,7 @@ export const NAV_ITEMS: NavItem[] = [
     href: '/what-we-do',
     children: [
       { label: 'Education', href: '/what-we-do/education' },
-      { label: 'Other Programs', href: '/what-we-do/other-programs' },
+      { label: COMPLEMENTARY_PROGRAMMES_TITLE, href: '/what-we-do/other-programs' },
     ],
   },
   {

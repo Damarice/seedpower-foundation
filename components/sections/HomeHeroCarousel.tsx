@@ -3,6 +3,7 @@
 import { useEffect, useState, type FocusEvent, type KeyboardEvent } from 'react';
 import Image from 'next/image';
 import { ButtonLink } from '@/components/ui/ButtonLink';
+import { COMPLEMENTARY_PROGRAMMES_TITLE } from '@/lib/programmeContent';
 
 interface HeroSlide {
   headline: string;
@@ -36,7 +37,7 @@ const slides: HeroSlide[] = [
     headline: 'Supporting children and communities.',
     description:
       'WASH, the food project in development, and community outreach complement our education work.',
-    cta: 'Explore Other Programs',
+    cta: `Explore ${COMPLEMENTARY_PROGRAMMES_TITLE}`,
     href: '/what-we-do/other-programs',
     imageAlt: 'Children and adults perform a cultural dance outdoors.',
     imageSrc: '/images/programmes/community-cultural-dance.jpg',

@@ -121,7 +121,7 @@ describe('MobileNav', () => {
     );
   });
 
-  it('shows only Education and Other Programs under What We Do', async () => {
+  it('shows only Education and Complementary Programmes under What We Do', async () => {
     await act(async () => {
       render(<MobileNav {...defaultProps} />);
     });
@@ -135,7 +135,7 @@ describe('MobileNav', () => {
       'href',
       '/what-we-do/education'
     );
-    expect(within(submenu!).getByRole('link', { name: 'Other Programs' })).toHaveAttribute(
+    expect(within(submenu!).getByRole('link', { name: 'Complementary Programmes' })).toHaveAttribute(
       'href',
       '/what-we-do/other-programs'
     );
