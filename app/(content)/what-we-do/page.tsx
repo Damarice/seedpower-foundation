@@ -56,7 +56,7 @@ const programmes = [
 
 export default function WhatWeDoPage() {
   return (
-    <>
+    <div className="what-we-do-page">
       {/* Page header */}
       <Section background="soft" aria-labelledby="what-we-do-heading">
         <Container variant="narrow">
@@ -110,6 +110,6 @@ export default function WhatWeDoPage() {
           </div>
         </Container>
       </Section>
-    </>
+    </div>
   );
 }

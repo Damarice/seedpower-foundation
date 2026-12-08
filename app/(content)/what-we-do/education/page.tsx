@@ -69,7 +69,7 @@ export const metadata: Metadata = {
 
 export default function EducationPage() {
   return (
-    <>
+    <div className="what-we-do-page">
       <ProgrammePageHero
         headingId="education-heading"
         title="Education"
@@ -239,6 +239,6 @@ export default function EducationPage() {
         buttonLabel="Donate Now"
         buttonHref="/give/donate"
       />
-    </>
+    </div>
   );
 }

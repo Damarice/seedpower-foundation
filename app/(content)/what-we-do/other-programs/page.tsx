@@ -91,7 +91,7 @@ const outreachInitiatives = [
 
 export default function OtherProgramsPage() {
   return (
-    <>
+    <div className="what-we-do-page">
       <ProgrammePageHero
         headingId="other-programs-heading"
         title={COMPLEMENTARY_PROGRAMMES_TITLE}
@@ -396,6 +396,6 @@ export default function OtherProgramsPage() {
         buttonLabel="Donate Now"
         buttonHref="/give/donate"
       />
-    </>
+    </div>
   );
 }

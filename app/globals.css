@@ -128,6 +128,12 @@
   }
 }
 
+@layer base {
+  body:has(.what-we-do-page) {
+    --font-heading: Georgia, 'Times New Roman', serif;
+  }
+}
+
 /* ─── Box model ─────────────────────────────────────────────────── */
 @layer base {
 *, *::before, *::after {
