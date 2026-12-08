@@ -134,8 +134,7 @@ export function MobileNav({ id, onClose, closing = false }: MobileNavProps) {
         aria-label="Navigation"
         aria-modal="true"
         className={[
-          'fixed left-0 top-0 h-screen',
-          'w-full max-w-xs',
+          'fixed left-0 top-0 flex h-dvh w-full max-w-sm flex-col',
           'bg-[var(--color-bg-page)]',
           'shadow-[var(--shadow-modal)]',
           'z-50 overflow-y-auto',
@@ -174,7 +173,7 @@ export function MobileNav({ id, onClose, closing = false }: MobileNavProps) {
         </div>
 
         {/* Nav items */}
-        <div className="px-4 py-4 space-y-1">
+        <div className="flex-1 space-y-2 overflow-y-auto px-4 py-5">
           {NAV_ITEMS.map((item) => (
             <div key={item.href}>
               {item.children ? (
@@ -269,18 +268,17 @@ export function MobileNav({ id, onClose, closing = false }: MobileNavProps) {
               )}
             </div>
           ))}
-
-          {/* Mobile Donate button */}
-          <div className="pt-4 border-t border-[var(--color-border)] mt-4">
-            <ButtonLink
-              href="/give/donate"
-              variant="primary"
-              className="w-full justify-center"
-              onClick={onClose}
-            >
-              Donate Now
-            </ButtonLink>
-          </div>
+        </div>
+        {/* Mobile Donate button */}
+        <div className="shrink-0 border-t border-[var(--color-border)] bg-[var(--color-bg-page)] px-4 py-4">
+          <ButtonLink
+            href="/give/donate"
+            variant="primary"
+            className="w-full justify-center !rounded-full !py-3 shadow-sm"
+            onClick={onClose}
+          >
+            Donate Now
+          </ButtonLink>
         </div>
       </div>
     </>

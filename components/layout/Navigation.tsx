@@ -74,12 +74,12 @@ function DropdownItem({ item }: DropdownItemProps) {
         href={item.href}
         aria-current={pathname === item.href ? 'page' : undefined}
         className={cn(
-          'px-5 py-2 text-[length:var(--text-nav)] font-medium no-underline',
-          'flex items-center transition-colors duration-[var(--transition-fast)]',
+          'min-h-11 rounded-full px-3 py-2 text-[length:var(--text-nav)] font-medium no-underline',
+          'flex items-center transition-[color,background-color] duration-[var(--transition-fast)]',
           focusRing,
           isActive
-            ? 'text-[var(--color-brand)] border-b-2 border-[var(--color-brand)]'
-            : 'text-[var(--color-text-primary)] hover:text-[var(--color-brand)]'
+            ? 'bg-[var(--color-brand-surface)] text-[var(--color-brand)]'
+            : 'text-[var(--color-text-primary)] hover:bg-[var(--color-bg-soft)] hover:text-[var(--color-brand)]'
         )}
       >
         {item.label}
@@ -103,13 +103,13 @@ function DropdownItem({ item }: DropdownItemProps) {
         aria-haspopup="menu"
         aria-controls={dropdownId}
         className={cn(
-          'px-5 py-2 text-[length:var(--text-nav)] font-medium',
+          'min-h-11 rounded-full px-3 py-2 text-[length:var(--text-nav)] font-medium',
           'flex items-center gap-1 bg-transparent border-none cursor-pointer',
-          'transition-colors duration-[var(--transition-fast)]',
+          'transition-[color,background-color] duration-[var(--transition-fast)]',
           focusRing,
           isActive
-            ? 'text-[var(--color-brand)] border-b-2 border-[var(--color-brand)]'
-            : 'text-[var(--color-text-primary)] hover:text-[var(--color-brand)]'
+            ? 'bg-[var(--color-brand-surface)] text-[var(--color-brand)]'
+            : 'text-[var(--color-text-primary)] hover:bg-[var(--color-bg-soft)] hover:text-[var(--color-brand)]'
         )}
       >
         {item.label}
@@ -176,7 +176,7 @@ function DropdownItem({ item }: DropdownItemProps) {
 
 export function Navigation() {
   return (
-    <nav className="flex items-center gap-1" aria-label="Main navigation">
+    <nav className="flex items-center gap-0.5 whitespace-nowrap" aria-label="Main navigation">
       {NAV_ITEMS.map((item) => (
         <DropdownItem key={item.href} item={item} />
       ))}

@@ -58,7 +58,7 @@ export function Footer() {
         className={[
           'mx-auto w-full max-w-[var(--container-max)]',
           'px-[var(--container-padding-mobile)] tablet:px-[var(--container-padding-tablet)]',
-          'py-10 tablet:py-12',
+          'py-14 tablet:py-16 desktop:py-20',
         ].join(' ')}
       >
         <div className="grid grid-cols-1 gap-8 tablet:grid-cols-2 tablet:gap-x-10 tablet:gap-y-9 desktop:grid-cols-[1.4fr_0.85fr_1.1fr_1.15fr] desktop:gap-8">
@@ -135,27 +135,6 @@ export function Footer() {
                 </a>
               </li>
             </ul>
-            <div className="mt-4">
-              <p className="mb-2 text-[13px] font-semibold uppercase tracking-[0.08em] text-[var(--color-text-on-dark)]">
-                Follow Us
-              </p>
-              <a
-                href="https://www.facebook.com/seedpoweredfoundation"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Follow SeedPower Foundation on Facebook (opens in a new tab)"
-                className={[
-                  'inline-flex h-11 w-11 items-center justify-center rounded-full',
-                  'border border-white/30 text-white',
-                  'transition-colors duration-[var(--transition-fast)]',
-                  'hover:border-white hover:bg-white hover:text-[var(--color-brand)]',
-                  'focus-visible:outline focus-visible:outline-[length:var(--focus-ring-width)]',
-                  'focus-visible:outline-white focus-visible:outline-offset-[var(--focus-ring-offset)]',
-                ].join(' ')}
-              >
-                <FacebookIcon />
-              </a>
-            </div>
           </address>
         </div>
       </div>
@@ -163,14 +142,35 @@ export function Footer() {
       <div className="border-t border-white/15">
         <div
           className={[
-            'mx-auto flex w-full max-w-[var(--container-max)] flex-col gap-2',
+            'mx-auto flex w-full max-w-[var(--container-max)] flex-col gap-4',
             'px-[var(--container-padding-mobile)] py-5',
             'tablet:px-[var(--container-padding-tablet)] desktop:flex-row desktop:items-center desktop:justify-between',
           ].join(' ')}
         >
-          <p className="text-[13px] leading-relaxed text-[var(--color-text-footer-secondary)]">
+          <p className="mb-0 text-[13px] leading-relaxed text-[var(--color-text-footer-secondary)]">
             © <CopyrightYear /> SeedPower Foundation. All Rights Reserved.
           </p>
+          <div className="flex items-center gap-3">
+            <p className="mb-0 text-[13px] font-semibold uppercase tracking-[0.08em] text-[var(--color-text-on-dark)]">
+              Follow Us
+            </p>
+            <a
+              href="https://www.facebook.com/seedpoweredfoundation"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Follow SeedPower Foundation on Facebook (opens in a new tab)"
+              className={[
+                'inline-flex h-11 w-11 items-center justify-center rounded-full',
+                'border border-white/30 text-white',
+                'transition-colors duration-[var(--transition-fast)]',
+                'hover:border-white hover:bg-white hover:text-[var(--color-brand)]',
+                'focus-visible:outline focus-visible:outline-[length:var(--focus-ring-width)]',
+                'focus-visible:outline-white focus-visible:outline-offset-[var(--focus-ring-offset)]',
+              ].join(' ')}
+            >
+              <FacebookIcon />
+            </a>
+          </div>
         </div>
       </div>
     </footer>

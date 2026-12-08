@@ -3,24 +3,122 @@
 @source not "../.agents";
 @source not "../docs";
 
-@keyframes hero-fade-in {
+@keyframes hero-image-enter-next {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes hero-image-enter-previous {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes hero-content-enter-next {
   from {
     opacity: 0;
+    transform: translateX(24px);
   }
   to {
     opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes hero-content-enter-previous {
+  from {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes hero-indicator-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-image-enter-next {
+    animation: hero-image-enter-next 800ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .hero-image-enter-previous {
+    animation: hero-image-enter-previous 800ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .hero-content-enter-next {
+    animation: hero-content-enter-next 520ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .hero-content-enter-previous {
+    animation: hero-content-enter-previous 520ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .hero-indicator-progress {
+    animation: hero-indicator-progress 5000ms linear both;
+    transform-origin: left center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-indicator-progress {
+    display: none;
+  }
+}
+
+@media (min-width: 48rem) and (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .home-page .home-impact-stats .impact-stat {
+    transition: flex-grow 450ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .home-page .home-impact-stats .impact-stat:hover {
+    flex-grow: 1.9;
+  }
+
+  .home-page .home-impact-stats [data-testid^='impact-counter-'] {
+    transition: transform 450ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .home-page .home-impact-stats .impact-stat:hover [data-testid^='impact-counter-'] {
+    transform: translateY(-2px) scale(1.05);
   }
 }
 
 .home-hero {
-  min-height: calc(85vh - var(--nav-height-mobile));
-  min-height: calc(85dvh - var(--nav-height-mobile));
+  min-height: max(540px, min(76vh, 760px));
+  min-height: max(540px, min(76dvh, 760px));
 }
 
-@media (min-width: 64rem) {
-  .home-hero {
-    min-height: calc(100vh - var(--nav-height-desktop));
-    min-height: calc(100dvh - var(--nav-height-desktop));
+@layer base {
+  body:has(.home-page) {
+    --color-brand: #006838;
+    --color-brand-hover: #05683a;
+    --color-brand-active: #004b2b;
+    --color-brand-surface: #eef5e8;
+    --color-brand-active-surface: #e2efd2;
+    --color-text-primary: #211f20;
+    --color-text-secondary: #535b54;
+    --color-bg-soft: #f7f8f3;
+    --color-bg-warm: #f1f3ed;
+    --color-bg-dark: #211f20;
+    --color-border: #e1e7df;
+    --color-brand-accent: #89c142;
+    --font-heading: Georgia, 'Times New Roman', serif;
   }
 }
 

@@ -59,17 +59,37 @@ export function SiteInteractions() {
 
     const targets = new Set<HTMLElement>();
     const revealDelays = new WeakMap<HTMLElement, number>();
-    main.querySelectorAll<HTMLElement>(':scope > section').forEach((target) =>
-      targets.add(target)
-    );
+    const revealDirections = new WeakMap<HTMLElement, 'up' | 'left' | 'right'>();
+    const homePage =
+      pathname === '/' ? main.querySelector<HTMLElement>('.home-page') : null;
+
+    if (homePage) {
+      homePage
+        .querySelectorAll<HTMLElement>(':scope > section:not(.home-hero)')
+        .forEach((target) => targets.add(target));
+    } else {
+      main.querySelectorAll<HTMLElement>(':scope > section').forEach((target) =>
+        targets.add(target)
+      );
+    }
 
     main.querySelectorAll<HTMLElement>('.grid').forEach((grid) => {
       Array.from(grid.children).forEach((child, index) => {
         if (!(child instanceof HTMLElement)) return;
-        if (child.matches('article, li')) {
-          revealDelays.set(child, Math.min(index * 70, 280));
-          targets.add(child);
+        const isHomepageInvolvedCard =
+          Boolean(homePage) &&
+          Boolean(grid.closest('[aria-labelledby="get-involved-heading"]'));
+        if (!child.matches('article, li') && !isHomepageInvolvedCard) return;
+
+        revealDelays.set(child, Math.min(index * 70, 280));
+        if (homePage && grid.closest('.home-page')) {
+          const lastIndex = grid.children.length - 1;
+          revealDirections.set(
+            child,
+            index === 0 ? 'left' : index === lastIndex ? 'right' : 'up'
+          );
         }
+        targets.add(child);
       });
     });
 
@@ -79,18 +99,26 @@ export function SiteInteractions() {
           if (!entry.isIntersecting) continue;
           const target = entry.target as HTMLElement;
           const delay = revealDelays.get(target) ?? 0;
-          target.animate(
+          const direction = revealDirections.get(target) ?? 'up';
+          const initialTransform =
+            direction === 'left'
+              ? 'translateX(-24px)'
+              : direction === 'right'
+                ? 'translateX(24px)'
+                : 'translateY(14px)';
+          const animation = target.animate(
             [
-              { opacity: 0, transform: 'translateY(14px)' },
-              { opacity: 1, transform: 'translateY(0)' },
+              { opacity: 0, transform: initialTransform },
+              { opacity: 1, transform: 'translate(0, 0)' },
             ],
             {
-              duration: 420,
+              duration: homePage ? 520 : 420,
               delay,
               easing: 'cubic-bezier(0.2, 0.7, 0.2, 1)',
               fill: 'both',
             }
           );
+          animation.onfinish = () => animation.cancel();
           observer.unobserve(entry.target);
         }
       },

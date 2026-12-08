@@ -9,10 +9,10 @@ export function WhatsAppContactButton() {
       rel="noopener noreferrer"
       aria-label="Chat with SeedPower Foundation on WhatsApp"
       className={[
-        'group fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] right-[calc(1rem+env(safe-area-inset-right))] z-40 flex h-14 w-14 items-center justify-center',
+        'group fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] right-[calc(1rem+env(safe-area-inset-right))] z-40 flex h-14 items-center justify-center gap-3 rounded-full px-5',
         'desktop:bottom-[calc(5rem+env(safe-area-inset-bottom))]',
-        'rounded-full bg-[#25D366] text-[#075E54]',
-        'shadow-[0_4px_14px_rgba(0,0,0,0.24)]',
+        'bg-[#25D366] text-[#075E54]',
+        'shadow-[0_8px_24px_rgba(0,0,0,0.2)]',
         'transition-[transform,box-shadow,background-color] duration-[var(--transition-std)]',
         'hover:scale-105 hover:bg-[#20BD5A] hover:shadow-[0_6px_18px_rgba(0,0,0,0.28)]',
         'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4',
@@ -21,7 +21,7 @@ export function WhatsAppContactButton() {
       ].join(' ')}
     >
       <svg
-        className="h-8 w-8"
+        className="h-6 w-6 shrink-0"
         viewBox="0 0 32 32"
         fill="none"
         aria-hidden="true"
@@ -40,12 +40,7 @@ export function WhatsAppContactButton() {
       <span
         aria-hidden="true"
         className={[
-          'pointer-events-none absolute right-[calc(100%+0.75rem)] hidden whitespace-nowrap desktop:block',
-          'rounded-md bg-[var(--color-bg-dark)] px-3 py-2',
-          'text-sm font-semibold text-white shadow-[var(--shadow-dropdown)]',
-          'opacity-0 transition-opacity duration-[var(--transition-fast)]',
-          'group-hover:opacity-100 group-focus-visible:opacity-100',
-          'motion-reduce:transition-none',
+          'whitespace-nowrap text-sm font-semibold',
         ].join(' ')}
       >
         Chat with us

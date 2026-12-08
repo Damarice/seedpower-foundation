@@ -106,17 +106,17 @@ export function ImpactStatsSection({
     <section
       ref={sectionRef}
       aria-label={ariaLabel}
-      className="bg-[var(--color-bg-warm)] py-8 tablet:py-10 desktop:py-12"
+      className="home-impact-stats bg-[var(--color-bg-warm)] py-6 tablet:py-8 desktop:py-10"
     >
       <Container>
         <div
-          className={`grid gap-y-7 tablet:gap-y-8 ${
+          className={`grid gap-y-7 px-2 py-4 tablet:gap-y-8 tablet:px-5 tablet:py-6 ${
             hasThreeStats
-              ? 'grid-cols-3 gap-x-3 tablet:gap-x-8'
+              ? 'grid-cols-3 gap-x-0 tablet:flex tablet:items-stretch'
               : 'grid-cols-2 gap-x-4 tablet:gap-x-8 desktop:grid-cols-4'
           }`}
         >
-          {stats.map((stat) => {
+          {stats.map((stat, index) => {
             const target = getTargetValue(stat.figure);
             const currentValue =
               progress === 1
@@ -130,11 +130,15 @@ export function ImpactStatsSection({
             return (
               <div
                 key={stat.label}
-                className="flex min-w-0 flex-col items-center text-center desktop:items-start desktop:text-left"
+                className={`impact-stat flex min-w-0 flex-col items-center px-1 text-center tablet:px-3 ${
+                  hasThreeStats ? 'tablet:flex-1' : ''
+                } ${
+                  index > 0 ? 'border-l border-[var(--color-border)]' : ''
+                }`}
               >
                 <p
                   data-testid={`impact-counter-${stat.figure.replace(/[^\w]/g, '')}`}
-                  className="font-[var(--font-heading)] text-[32px] font-bold leading-none tracking-tight text-[var(--color-brand)] tablet:text-[36px] desktop:text-[40px]"
+                  className="mb-0 font-[var(--font-heading)] text-[26px] font-bold leading-none tracking-tight tabular-nums text-[var(--color-brand)] tablet:text-[36px] desktop:text-[40px]"
                 >
                   <span className="sr-only">{stat.figure}</span>
                   <span aria-hidden="true">
@@ -142,7 +146,7 @@ export function ImpactStatsSection({
                     {formattedValue}
                   </span>
                 </p>
-                <p className="mt-2 max-w-[220px] font-[var(--font-body)] text-sm font-medium leading-snug text-[var(--color-text-secondary)] tablet:text-base">
+                <p className="mt-2 max-w-[220px] font-[var(--font-body)] text-[10px] font-semibold uppercase leading-snug tracking-[0.06em] text-[var(--color-text-secondary)] tablet:text-xs">
                   {stat.label}
                 </p>
               </div>

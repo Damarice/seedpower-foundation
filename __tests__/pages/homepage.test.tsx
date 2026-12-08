@@ -163,12 +163,10 @@ describe('HomePage', () => {
     expect(screen.queryByRole('main')).not.toBeInTheDocument();
   });
 
-  it('applies the bg-brand class on the Get Involved section so the white focus-ring CSS rule fires', () => {
-    // F2 / review finding #4 fix: the section must carry bg-brand so that
-    // the global `.bg-brand *:focus-visible { outline-color: #ffffff }` rule matches.
+  it('keeps the Get Involved section on the accessible light surface', () => {
     render(<HomePage />);
     const region = screen.getByRole('region', { name: /get involved/i });
-    expect(region.className).toContain('bg-brand');
+    expect(region.className).toContain('bg-[var(--color-bg-soft)]');
   });
 
   it('passes axe accessibility check', async () => {

@@ -40,6 +40,7 @@ describe('WhatsAppContactButton', () => {
     });
 
     expect(link.querySelector('svg')).toBeInTheDocument();
+    expect(screen.getByText('Chat with us')).toBeInTheDocument();
     expect(link.className).toContain('fixed');
     expect(link.className).toContain('focus-visible:outline');
     expect(link.className).toContain('motion-reduce:transition-none');

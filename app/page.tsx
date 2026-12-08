@@ -54,7 +54,7 @@ export const metadata: Metadata = {
 
 export default function HomePage() {
   return (
-    <>
+    <div className="home-page">
       <HomeHeroCarousel />
 
       {/* ══ Impact Statistics
@@ -71,25 +71,25 @@ export default function HomePage() {
         heading="What We Do"
         subheading={
           <>
-            <p className="border-b border-[var(--color-border)] pb-5 text-[length:var(--text-body-lg)] leading-relaxed text-[var(--color-text-primary)] tablet:pb-6 desktop:col-span-3 desktop:pb-7 desktop:text-[21px] desktop:leading-[1.55]">
+            <p className="text-[length:var(--text-body-lg)] leading-relaxed text-[var(--color-text-primary)] desktop:row-span-3 desktop:flex desktop:items-center desktop:border-r desktop:border-[var(--color-border)] desktop:pr-12 desktop:text-[24px] desktop:leading-[1.45]">
               Guided by the love of Christ and grounded in our belief that every
               child is created in the image of God, we are committed to nurturing
               the God-given potential of the most vulnerable children in our
               communities, especially children at risk and those with special
               needs.
             </p>
-            <p className="border-t border-[var(--color-border)] pt-5 desktop:pt-6">
+            <p className="desktop:border-t desktop:border-[var(--color-border)] desktop:pt-4">
               Through tuition-free, inclusive education and teacher development,
               we strive to ensure that every child has the opportunity to learn,
               grow and thrive, regardless of their circumstances or abilities.
             </p>
-            <p className="border-t border-[var(--color-border)] pt-5 desktop:pt-6">
+            <p className="desktop:border-t desktop:border-[var(--color-border)] desktop:pt-4">
               Our educational mission is complemented by water, sanitation and
               hygiene (WASH) initiatives, food support and community outreach,
               reflecting Christ&apos;s call to serve others with love, compassion
               and dignity.
             </p>
-            <p className="border-t border-[var(--color-border)] pt-5 desktop:pt-6">
+            <p className="desktop:border-t desktop:border-[var(--color-border)] desktop:pt-4">
               Through these efforts, we seek to restore hope, transform lives and
               empower communities, bearing witness to God&apos;s love through
               practical acts of service and ensuring that no child is left behind.
@@ -101,7 +101,7 @@ export default function HomePage() {
             title: 'Education',
             description:
               'Providing inclusive education for vulnerable children, children at risk and those with special needs through school-based support in Oyugis and Nyakach, teacher development, and the empowerment of parents and communities.',
-            className: 'bg-[var(--color-brand-surface)]',
+            className: 'bg-[var(--color-bg-page)]',
             href: '/what-we-do/education',
             imageSrc: '/images/programmes/pupils-sharing-classwork.jpg',
             imageAlt: 'Pupils present their learning materials in a classroom.',
@@ -197,6 +197,6 @@ export default function HomePage() {
           },
         ]}
       />
-    </>
+    </div>
   );
 }

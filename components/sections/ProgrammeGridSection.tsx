@@ -28,18 +28,18 @@ export function ProgrammeGridSection({
   return (
     <section
       aria-labelledby="programmes-heading"
-      className="bg-[var(--color-bg-soft)] py-10 tablet:py-14 desktop:py-16"
+      className="bg-[var(--color-bg-soft)] py-16 tablet:py-20 desktop:py-24"
     >
       <Container>
-        <div className="mb-8 tablet:mb-10 desktop:mb-12">
+        <div className="mb-12 tablet:mb-14 desktop:mb-16">
           <h2
             id="programmes-heading"
-            className="mb-6 font-[var(--font-heading)] text-[length:var(--text-h2)] font-bold leading-[var(--text-h2--lh)] text-[var(--color-text-primary)] tablet:mb-8"
+            className="mb-7 font-[var(--font-heading)] text-[length:var(--text-h2)] font-bold leading-[var(--text-h2--lh)] tracking-[-0.025em] text-[var(--color-text-primary)] tablet:mb-9"
           >
             {heading}
           </h2>
           {subheading && (
-            <div className="grid max-w-[1120px] gap-5 font-[var(--font-body)] text-[length:var(--text-body)] leading-[var(--text-body--lh)] text-[var(--color-text-secondary)] tablet:gap-6 desktop:grid-cols-3 desktop:gap-x-8">
+            <div className="grid max-w-none gap-5 font-[var(--font-body)] text-[length:var(--text-body)] leading-relaxed text-[var(--color-text-secondary)] tablet:gap-6 desktop:grid-cols-[1.05fr_0.95fr] desktop:gap-x-16 desktop:gap-y-0">
               {subheading}
             </div>
           )}
@@ -47,7 +47,7 @@ export function ProgrammeGridSection({
 
         {/* Programme grid */}
         <div
-          className="grid grid-cols-1 items-start gap-6 tablet:grid-cols-2 tablet:gap-8"
+          className="grid grid-cols-1 items-stretch gap-6 tablet:grid-cols-2 tablet:gap-8"
         >
           {programmes.map((programme) => (
             <ProgrammeCard key={programme.href} {...programme} />
@@ -56,8 +56,13 @@ export function ProgrammeGridSection({
 
         {/* Optional "View all" button */}
         {viewAllHref && (
-          <div className="mt-8 tablet:mt-10">
-            <ButtonLink href={viewAllHref} variant="ghost" size="default">
+          <div className="mt-10 flex justify-center tablet:mt-12">
+            <ButtonLink
+              href={viewAllHref}
+              variant="ghost"
+              size="default"
+              className="!rounded-full"
+            >
               View All Programmes
             </ButtonLink>
           </div>

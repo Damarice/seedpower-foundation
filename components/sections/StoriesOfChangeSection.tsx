@@ -41,17 +41,17 @@ export function StoriesOfChangeSection() {
   return (
     <section
       aria-labelledby="stories-of-change-heading"
-      className="bg-[var(--color-bg-soft)] py-12 tablet:py-16 desktop:py-20"
+      className="bg-[var(--color-bg-warm)] py-16 tablet:py-20 desktop:py-24"
     >
       <Container>
-        <div className="mb-8 flex flex-col gap-5 tablet:mb-10 tablet:flex-row tablet:items-end tablet:justify-between desktop:mb-12">
+        <div className="mb-10 flex flex-col gap-5 tablet:mb-12 tablet:flex-row tablet:items-end tablet:justify-between desktop:mb-16">
           <div className="max-w-[680px]">
             <p className="mb-3 font-[var(--font-body)] text-[12px] font-bold uppercase tracking-[0.16em] text-[var(--color-brand)]">
               REAL STORIES. LASTING CHANGE.
             </p>
             <h2
               id="stories-of-change-heading"
-              className="mb-3 font-[var(--font-heading)] text-[length:var(--text-h2)] font-bold leading-[var(--text-h2--lh)] text-[var(--color-text-primary)]"
+              className="mb-3 font-[var(--font-heading)] text-[length:var(--text-h2)] font-bold leading-[var(--text-h2--lh)] tracking-[-0.025em] text-[var(--color-text-primary)]"
             >
               Stories of Change
             </h2>
@@ -63,13 +63,13 @@ export function StoriesOfChangeSection() {
             href="/impact/success-stories"
             variant="ghost"
             size="default"
-            className="shrink-0"
+            className="shrink-0 !rounded-full"
           >
             View All Stories
           </ButtonLink>
         </div>
 
-        <div className="grid grid-cols-1 gap-5 tablet:grid-cols-2 tablet:gap-6">
+        <div className="grid grid-cols-1 items-stretch gap-6 tablet:grid-cols-2 tablet:gap-8">
           {stories.map((story) => {
             const isActive = activeStory === story.id;
 
@@ -79,14 +79,16 @@ export function StoriesOfChangeSection() {
                 tabIndex={0}
                 aria-labelledby={`${story.id}-story-title`}
                 className={[
-                  'group relative isolate min-h-[430px] overflow-hidden rounded-[var(--radius-lg)]',
+                  'group relative isolate min-h-[420px] overflow-hidden rounded-2xl',
                   'border border-[var(--color-border)] bg-[var(--color-bg-warm)]',
                   'outline-none focus-visible:outline focus-visible:outline-[length:var(--focus-ring-width)]',
                   'focus-visible:outline-[var(--focus-ring-color)] focus-visible:outline-offset-4',
                   '[@media(hover:hover)]:hover:border-[var(--color-brand)]',
                   '[@media(hover:hover)]:hover:shadow-[var(--shadow-card)]',
-                  'transition-[border-color,box-shadow] duration-[var(--transition-std)]',
+                  'transition-[transform,border-color,box-shadow] duration-[var(--transition-std)]',
                   'motion-reduce:transition-none',
+                  '[@media(hover:hover)]:hover:-translate-y-1',
+                  'desktop:aspect-[4/3] desktop:min-h-0',
                   isActive ? 'border-[var(--color-brand)] shadow-[var(--shadow-card)]' : '',
                 ].join(' ')}
               >
@@ -160,17 +162,17 @@ export function StoriesOfChangeSection() {
                     'absolute inset-x-0 bottom-0 z-10 p-6 text-white',
                     '[@media(hover:hover)]:group-hover:translate-y-0',
                     '[@media(hover:hover)]:group-focus-within:translate-y-0',
-                    isActive ? 'translate-y-0' : 'translate-y-[calc(100%-112px)]',
+                    isActive ? 'translate-y-0' : 'translate-y-[calc(100%-176px)]',
                     'transition-transform duration-[var(--transition-slow)] ease-out',
                     'motion-reduce:transition-none',
                   ].join(' ')}
                 >
-                  <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.14em] text-white/85">
+                  <p className="mb-3 inline-flex w-fit rounded-full border border-white/25 bg-white/15 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-white/95 backdrop-blur-sm">
                     {story.category}
                   </p>
                   <h3
                     id={`${story.id}-story-title`}
-                    className="mb-3 max-w-[330px] font-[var(--font-heading)] text-[22px] font-bold leading-[1.2] text-white"
+                    className="mb-3 max-w-[360px] font-[var(--font-heading)] text-[22px] font-bold leading-[1.2] text-white tablet:text-2xl"
                   >
                     {story.title}
                   </h3>
@@ -187,16 +189,30 @@ export function StoriesOfChangeSection() {
                     <p className="mb-3 text-sm leading-[1.55] text-white/95">
                       {story.description}
                     </p>
-                    <p className="mb-4 text-sm font-semibold text-white">
+                    <p className="mb-4 w-fit max-w-full rounded-xl border border-white/20 bg-black/20 px-3 py-2 text-xs font-semibold leading-relaxed tabular-nums text-white">
                       {story.impact}
                     </p>
                     <ButtonLink
                       href={story.href}
                       variant="ghost"
                       size="sm"
-                      className="!border-white !text-white hover:!bg-white/10"
+                      className="group/story-link gap-2 !rounded-full !border-white !text-white hover:!bg-white/10"
                     >
                       Explore Story
+                      <svg
+                        viewBox="0 0 20 20"
+                        fill="none"
+                        aria-hidden="true"
+                        className="h-4 w-4 transition-transform duration-[var(--transition-std)] [@media(hover:hover)]:group-hover/story-link:translate-x-1 motion-reduce:transition-none"
+                      >
+                        <path
+                          d="M3.75 10h12.5m0 0-5-5m5 5-5 5"
+                          stroke="currentColor"
+                          strokeWidth="1.7"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
                     </ButtonLink>
                   </div>
                 </div>

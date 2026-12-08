@@ -1,13 +1,13 @@
 'use client';
 
 /**
- * Header — normal-flow site navigation.
+ * Header — sticky site navigation.
  *
  * Heights: 80px mobile (h-[var(--nav-height-mobile)]),
  *          88px desktop (desktop:h-[var(--nav-height-desktop)]).
  * Background: var(--color-bg-page) (#ffffff).
  * Bottom border: 1px solid var(--color-border).
- * The header remains in normal document flow and scrolls with the page.
+ * The header stays visible while scrolling with a subtle translucent surface.
  *
  * Logo: selected official SeedPower mark in its full-colour variant.
  * Donate button: ButtonLink variant primary → /give/donate.
@@ -71,8 +71,9 @@ export function Header() {
     <>
       <header
         className={[
-          'bg-[var(--color-bg-page)]',
-          'border-b border-[var(--color-border)]',
+          'sticky top-0 z-30 border-b border-[var(--color-border)]',
+          'bg-white/90 backdrop-blur-md',
+          'shadow-[0_1px_8px_rgba(26,26,26,0.04)]',
           'h-[var(--nav-height-mobile)] desktop:h-[var(--nav-height-desktop)]',
           'flex items-center',
         ].join(' ')}
@@ -108,7 +109,12 @@ export function Header() {
           <div className="flex items-center gap-4">
             {/* Donate button — hidden on mobile, visible at tablet and above */}
             <div className="hidden tablet:block">
-              <ButtonLink href="/give/donate" variant="primary" size="sm">
+              <ButtonLink
+                href="/give/donate"
+                variant="primary"
+                size="sm"
+                className="!rounded-full !px-5 !py-2.5 !font-semibold shadow-sm"
+              >
                 Donate
               </ButtonLink>
             </div>

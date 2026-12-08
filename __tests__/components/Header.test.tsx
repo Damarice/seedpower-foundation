@@ -19,12 +19,15 @@ describe('Header', () => {
     expect(document.querySelector('header')).toBeInTheDocument();
   });
 
-  it('keeps the header in normal document flow', async () => {
+  it('keeps the header sticky with a translucent surface', async () => {
     await act(async () => {
       render(<Header />);
     });
     const header = document.querySelector('header');
-    expect(header?.className).not.toMatch(/\b(sticky|fixed)\b/);
+    expect(header?.className).toContain('sticky');
+    expect(header?.className).toContain('top-0');
+    expect(header?.className).toContain('backdrop-blur-md');
+    expect(header?.className).toContain('bg-white/90');
   });
 
   it('logo links to /', async () => {

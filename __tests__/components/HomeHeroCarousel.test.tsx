@@ -2,6 +2,26 @@ import React from 'react';
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { HomeHeroCarousel } from '@/components/sections/HomeHeroCarousel';
 
+function firePointerEvent(
+  target: HTMLElement,
+  type: 'pointerdown' | 'pointerup',
+  pointerId: number,
+  clientX: number,
+  clientY: number
+) {
+  const event = new MouseEvent(type, {
+    bubbles: true,
+    cancelable: true,
+    clientX,
+    clientY,
+  });
+  Object.defineProperties(event, {
+    pointerId: { value: pointerId },
+    pointerType: { value: 'touch' },
+  });
+  fireEvent(target, event);
+}
+
 describe('HomeHeroCarousel', () => {
   it('renders the mission headline, description, CTA, and authentic hero image', () => {
     render(<HomeHeroCarousel />);
@@ -31,8 +51,13 @@ describe('HomeHeroCarousel', () => {
 
   it('navigates through all three slides with controls and keyboard arrows', () => {
     render(<HomeHeroCarousel />);
+    const carousel = screen.getByRole('region', { name: 'Homepage highlights' });
 
     fireEvent.click(screen.getByRole('button', { name: 'Next slide' }));
+    expect(screen.getByRole('group', { name: '2 of 3' })).toHaveClass(
+      'hero-content-enter-next'
+    );
+    expect(carousel.querySelector('.hero-image-enter-next')).toBeInTheDocument();
     expect(
       screen.getByRole('heading', {
         level: 1,
@@ -78,6 +103,12 @@ describe('HomeHeroCarousel', () => {
     fireEvent.keyDown(screen.getByRole('region', { name: 'Homepage highlights' }), {
       key: 'ArrowLeft',
     });
+    expect(screen.getByRole('group', { name: '2 of 3' })).toHaveClass(
+      'hero-content-enter-previous'
+    );
+    expect(
+      carousel.querySelector('.hero-image-enter-previous')
+    ).toBeInTheDocument();
     expect(
       screen.getByRole('heading', {
         level: 1,
@@ -100,6 +131,33 @@ describe('HomeHeroCarousel', () => {
         name: 'Supporting children and communities.',
       })
     ).toBeInTheDocument();
+    expect(screen.getByRole('group', { name: '3 of 3' })).toHaveClass(
+      'hero-content-enter-previous'
+    );
+  });
+
+  it('supports horizontal swipes without hijacking vertical scrolling or controls', () => {
+    jest.useFakeTimers();
+    render(<HomeHeroCarousel />);
+    const carousel = screen.getByRole('region', { name: 'Homepage highlights' });
+
+    firePointerEvent(carousel, 'pointerdown', 1, 240, 120);
+    firePointerEvent(carousel, 'pointerup', 1, 160, 124);
+    expect(screen.getByRole('group', { name: '2 of 3' })).toBeInTheDocument();
+
+    firePointerEvent(carousel, 'pointerdown', 2, 220, 120);
+    firePointerEvent(carousel, 'pointerup', 2, 140, 220);
+    expect(screen.getByRole('group', { name: '2 of 3' })).toBeInTheDocument();
+
+    const nextButton = screen.getByRole('button', { name: 'Next slide' });
+    firePointerEvent(nextButton, 'pointerdown', 3, 240, 120);
+    firePointerEvent(nextButton, 'pointerup', 3, 140, 120);
+    expect(screen.getByRole('group', { name: '2 of 3' })).toBeInTheDocument();
+
+    firePointerEvent(carousel, 'pointerdown', 4, 140, 120);
+    firePointerEvent(carousel, 'pointerup', 4, 220, 120);
+    expect(screen.getByRole('group', { name: '1 of 3' })).toBeInTheDocument();
+    jest.useRealTimers();
   });
 
   it('provides exactly three slides and three indicators', () => {
@@ -126,6 +184,9 @@ describe('HomeHeroCarousel', () => {
         name: 'Opening doors to brighter futures.',
       })
     ).toBeInTheDocument();
+    expect(screen.getByRole('group', { name: '2 of 3' })).toHaveClass(
+      'hero-content-enter-next'
+    );
 
     act(() => jest.advanceTimersByTime(4000));
     fireEvent.click(screen.getByRole('button', { name: 'Next slide' }));
@@ -216,9 +277,14 @@ describe('HomeHeroCarousel', () => {
     render(<HomeHeroCarousel />);
 
     const pauseButton = screen.getByRole('button', { name: 'Pause carousel' });
+    const progress = screen
+      .getByRole('button', { name: 'Go to slide 1' })
+      .querySelector('.hero-indicator-progress');
+    expect(progress).toHaveStyle({ animationPlayState: 'running' });
     expect(pauseButton).toHaveAttribute('aria-pressed', 'false');
 
     fireEvent.click(pauseButton);
+    expect(progress).toHaveStyle({ animationPlayState: 'paused' });
     expect(
       screen.getByRole('button', { name: 'Play carousel' })
     ).toHaveAttribute('aria-pressed', 'true');

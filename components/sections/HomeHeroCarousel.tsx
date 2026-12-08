@@ -1,9 +1,18 @@
 'use client';
 
-import { useEffect, useState, type FocusEvent, type KeyboardEvent } from 'react';
+import {
+  useEffect,
+  useRef,
+  useState,
+  type FocusEvent,
+  type KeyboardEvent,
+  type PointerEvent as ReactPointerEvent,
+} from 'react';
 import Image from 'next/image';
 import { ButtonLink } from '@/components/ui/ButtonLink';
 import { COMPLEMENTARY_PROGRAMMES_TITLE } from '@/lib/programmeContent';
+
+type SlideDirection = 'next' | 'previous';
 
 interface HeroSlide {
   headline: string;
@@ -50,7 +59,11 @@ export function HomeHeroCarousel() {
   const [isFocused, setIsFocused] = useState(false);
   const [isPaused, setIsPaused] = useState(false);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+  const [slideDirection, setSlideDirection] = useState<SlideDirection>('next');
+  const swipeStart = useRef<{ pointerId: number; x: number; y: number } | null>(null);
   const slide = slides[activeIndex];
+  const isAutoplayActive =
+    !isHovered && !isFocused && !isPaused && !prefersReducedMotion;
 
   useEffect(() => {
     if (!window.matchMedia) return;
@@ -64,21 +77,29 @@ export function HomeHeroCarousel() {
   }, []);
 
   useEffect(() => {
-    if (isHovered || isFocused || isPaused || prefersReducedMotion) return;
+    if (!isAutoplayActive) return;
 
     const interval = window.setInterval(() => {
+      setSlideDirection('next');
       setActiveIndex((index) => (index + 1) % slides.length);
     }, 5000);
 
     return () => window.clearInterval(interval);
-  }, [activeIndex, isFocused, isHovered, isPaused, prefersReducedMotion]);
+  }, [activeIndex, isAutoplayActive]);
 
   if (!slide) {
     throw new Error(`Hero carousel slide index ${activeIndex} is out of range.`);
   }
 
-  const showSlide = (index: number) => {
-    setActiveIndex((index + slides.length) % slides.length);
+  const showSlide = (index: number, direction?: SlideDirection) => {
+    const nextIndex = (index + slides.length) % slides.length;
+    if (nextIndex === activeIndex) return;
+
+    const forwardDistance = (nextIndex - activeIndex + slides.length) % slides.length;
+    setSlideDirection(
+      direction ?? (forwardDistance <= slides.length / 2 ? 'next' : 'previous')
+    );
+    setActiveIndex(nextIndex);
   };
 
   const handleKeyDown = (event: KeyboardEvent<HTMLElement>) => {
@@ -86,11 +107,42 @@ export function HomeHeroCarousel() {
 
     if (event.key === 'ArrowLeft') {
       event.preventDefault();
-      showSlide(activeIndex - 1);
+      showSlide(activeIndex - 1, 'previous');
     } else if (event.key === 'ArrowRight') {
       event.preventDefault();
-      showSlide(activeIndex + 1);
+      showSlide(activeIndex + 1, 'next');
     }
+  };
+
+  const handlePointerDown = (event: ReactPointerEvent<HTMLElement>) => {
+    if (event.pointerType === 'mouse' && event.button !== 0) return;
+    if (event.target instanceof Element && event.target.closest('a, button')) return;
+
+    swipeStart.current = {
+      pointerId: event.pointerId,
+      x: event.clientX,
+      y: event.clientY,
+    };
+  };
+
+  const handlePointerUp = (event: ReactPointerEvent<HTMLElement>) => {
+    const start = swipeStart.current;
+    swipeStart.current = null;
+    if (!start || start.pointerId !== event.pointerId) return;
+
+    const distanceX = event.clientX - start.x;
+    const distanceY = event.clientY - start.y;
+    if (
+      !Number.isFinite(distanceX) ||
+      !Number.isFinite(distanceY) ||
+      Math.abs(distanceX) < 48 ||
+      Math.abs(distanceX) < Math.abs(distanceY) * 1.25
+    ) {
+      return;
+    }
+
+    const direction = distanceX < 0 ? 'next' : 'previous';
+    showSlide(activeIndex + (direction === 'next' ? 1 : -1), direction);
   };
 
   const handleBlur = (event: FocusEvent<HTMLElement>) => {
@@ -110,14 +162,25 @@ export function HomeHeroCarousel() {
       onMouseLeave={() => setIsHovered(false)}
       onFocusCapture={() => setIsFocused(true)}
       onBlurCapture={handleBlur}
-      className="home-hero relative isolate overflow-hidden bg-[var(--color-bg-dark)] outline-none focus-visible:outline focus-visible:outline-[length:var(--focus-ring-width)] focus-visible:outline-[color:var(--focus-ring-color)] focus-visible:outline-offset-[-4px]"
+      onPointerDown={handlePointerDown}
+      onPointerUp={handlePointerUp}
+      onPointerCancel={() => {
+        swipeStart.current = null;
+      }}
+      className="home-hero touch-pan-y relative isolate overflow-hidden bg-[var(--color-bg-dark)] outline-none focus-visible:outline focus-visible:outline-[length:var(--focus-ring-width)] focus-visible:outline-[color:var(--focus-ring-color)] focus-visible:outline-offset-[-4px]"
     >
       {slides.map((item, index) => (
         <div
           key={item.headline}
           aria-hidden="true"
-          className={`absolute inset-0 -z-20 transition-opacity duration-[600ms] ease-in-out motion-reduce:transition-none ${
-            index === activeIndex ? 'opacity-100' : 'opacity-0'
+          className={`absolute inset-0 transition-opacity duration-[600ms] ease-in-out motion-reduce:transition-none ${
+            index === activeIndex
+              ? `z-[-19] opacity-100 ${
+                  slideDirection === 'next'
+                    ? 'hero-image-enter-next'
+                    : 'hero-image-enter-previous'
+                }`
+              : 'z-[-20] opacity-0'
           }`}
         >
           <Image
@@ -139,35 +202,53 @@ export function HomeHeroCarousel() {
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-[#14200f]/78 via-[#1a2713]/58 via-45% to-transparent"
+        className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-[#211f20]/75 via-[#211f20]/65 via-65% to-transparent"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(0deg,rgba(20,32,15,0.18),transparent_36%)] desktop:bg-none"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(0deg,rgba(33,31,32,0.3),transparent_58%)]"
       />
 
-      <div className="mx-auto flex min-h-[inherit] w-full max-w-[var(--container-max)] flex-col justify-center px-[var(--container-padding-mobile)] pb-24 pt-8 tablet:px-[var(--container-padding-tablet)] tablet:pb-28">
+      <div className="mx-auto flex min-h-[inherit] w-full max-w-[var(--container-max)] flex-col justify-end px-[var(--container-padding-mobile)] pb-28 pt-12 tablet:px-[var(--container-padding-tablet)] tablet:pb-32">
         <div
           key={activeIndex}
           role="group"
           aria-roledescription="slide"
           aria-label={`${activeIndex + 1} of ${slides.length}`}
           aria-live="polite"
-          className="max-w-[620px] motion-safe:animate-[hero-fade-in_600ms_ease-out]"
+          className={`max-w-[700px] ${
+            slideDirection === 'next'
+              ? 'hero-content-enter-next'
+              : 'hero-content-enter-previous'
+          }`}
         >
-          <h1 className="mb-6 max-w-[590px] font-[var(--font-heading)] text-[34px] font-bold leading-[1.08] tracking-[-0.03em] text-white tablet:text-[44px] desktop:mb-7 desktop:text-[56px] wide:text-[64px]">
+          <h1 className="mb-5 max-w-[610px] font-[var(--font-heading)] text-[34px] font-bold leading-[1.08] tracking-[-0.025em] text-white tablet:text-[44px] desktop:mb-6 desktop:text-[56px] wide:text-[64px]">
             {slide.headline}
           </h1>
-          <p className="mb-0 max-w-[520px] font-[var(--font-body)] text-base leading-[1.7] text-white/90 tablet:text-lg">
+          <p className="mb-0 max-w-[560px] font-[var(--font-body)] text-base leading-[1.75] text-white/90 tablet:text-lg">
             {slide.description}
           </p>
-          <div className="mt-10 tablet:mt-12">
+          <div className="mt-7 tablet:mt-9">
             <ButtonLink
               href={slide.href}
               variant="primary"
-              className="!px-4 !py-3 !text-sm tablet:!px-6 tablet:!text-base"
+              className="group gap-3 !rounded-full !px-5 !py-3 !text-sm shadow-[0_8px_24px_rgba(0,0,0,0.2)] transition-[transform,box-shadow,background-color] hover:!shadow-[0_12px_28px_rgba(0,0,0,0.28)] tablet:!px-6 tablet:!text-base"
             >
               {slide.cta}
+              <svg
+                viewBox="0 0 20 20"
+                fill="none"
+                aria-hidden="true"
+                className="h-4 w-4 transition-transform duration-[var(--transition-std)] [@media(hover:hover)]:group-hover:translate-x-1 motion-reduce:transition-none"
+              >
+                <path
+                  d="M3.75 10h12.5m0 0-5-5m5 5-5 5"
+                  stroke="currentColor"
+                  strokeWidth="1.7"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
             </ButtonLink>
           </div>
         </div>
@@ -186,12 +267,23 @@ export function HomeHeroCarousel() {
               aria-label={`Go to slide ${index + 1}`}
               aria-current={index === activeIndex ? 'true' : undefined}
               onClick={() => showSlide(index)}
-              className={`h-3 rounded-full transition-[width,background-color] duration-[var(--transition-std)] motion-reduce:transition-none focus-visible:outline focus-visible:outline-[length:var(--focus-ring-width)] focus-visible:outline-white focus-visible:outline-offset-2 ${
+              className={`relative h-3 overflow-hidden rounded-full transition-[width,background-color] duration-[var(--transition-std)] motion-reduce:transition-none focus-visible:outline focus-visible:outline-[length:var(--focus-ring-width)] focus-visible:outline-white focus-visible:outline-offset-2 ${
                 index === activeIndex
                   ? 'w-8 bg-white'
                   : 'w-3 bg-white/55 hover:bg-white/85'
               }`}
-            />
+            >
+              {index === activeIndex && (
+                <span
+                  key={activeIndex}
+                  aria-hidden="true"
+                  className="hero-indicator-progress absolute inset-0 rounded-full bg-[var(--color-brand)]"
+                  style={{
+                    animationPlayState: isAutoplayActive ? 'running' : 'paused',
+                  }}
+                />
+              )}
+            </button>
           ))}
         </div>
 
@@ -216,7 +308,7 @@ export function HomeHeroCarousel() {
           <button
             type="button"
             aria-label="Previous slide"
-            onClick={() => showSlide(activeIndex - 1)}
+            onClick={() => showSlide(activeIndex - 1, 'previous')}
             className="flex h-11 w-11 items-center justify-center rounded-full border border-white/55 text-white transition-colors duration-[var(--transition-std)] hover:bg-white/15 motion-reduce:transition-none focus-visible:outline focus-visible:outline-[length:var(--focus-ring-width)] focus-visible:outline-white focus-visible:outline-offset-2"
           >
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className="h-5 w-5">
@@ -226,7 +318,7 @@ export function HomeHeroCarousel() {
           <button
             type="button"
             aria-label="Next slide"
-            onClick={() => showSlide(activeIndex + 1)}
+            onClick={() => showSlide(activeIndex + 1, 'next')}
             className="flex h-11 w-11 items-center justify-center rounded-full border border-white/55 text-white transition-colors duration-[var(--transition-std)] hover:bg-white/15 motion-reduce:transition-none focus-visible:outline focus-visible:outline-[length:var(--focus-ring-width)] focus-visible:outline-white focus-visible:outline-offset-2"
           >
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className="h-5 w-5">
