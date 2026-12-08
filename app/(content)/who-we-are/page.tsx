@@ -31,6 +31,7 @@ import { Section } from '@/components/layout/Section';
 import { Container } from '@/components/layout/Container';
 import { SectionJumpNav } from '@/components/layout/SectionJumpNav';
 import { Heading, Text } from '@/components/ui/Typography';
+import { AdvisoryBoardCarousel } from '@/components/sections/AdvisoryBoardCarousel';
 
 export const metadata: Metadata = {
   title: 'Who We Are',
@@ -233,15 +234,15 @@ function PhotoPlaceholder({
 
 export default function WhoWeArePage() {
   return (
-    <>
+    <div className="who-we-are-page">
       <Section
         background="dark"
         aria-labelledby="who-we-are-heading"
-        className="relative isolate flex min-h-[360px] items-center overflow-hidden py-12 tablet:min-h-[400px] tablet:py-16 desktop:min-h-[440px] desktop:py-20"
+        className="relative isolate flex min-h-[440px] items-center overflow-hidden py-12 tablet:min-h-[500px] tablet:py-16 desktop:min-h-[560px] desktop:py-20"
       >
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-10 bg-[linear-gradient(90deg,rgba(20,32,15,0.8)_0%,rgba(20,32,15,0.6)_52%,rgba(20,32,15,0.34)_100%)]"
+          className="pointer-events-none absolute inset-0 z-10 bg-[linear-gradient(90deg,rgba(20,32,15,0.42)_0%,rgba(20,32,15,0.2)_55%,rgba(20,32,15,0.08)_100%)]"
         />
         <PhotoPlaceholder
           label="SeedPower community activities photography placeholder"
@@ -252,15 +253,18 @@ export default function WhoWeArePage() {
           position="bottom-right"
         />
         <Container>
-          <div className="relative z-20 max-w-[650px]">
+          <div className="relative z-20 w-full max-w-[620px] rounded-2xl border border-white/60 bg-white/95 p-6 text-[var(--color-text-primary)] shadow-[0_24px_70px_rgba(20,32,15,0.22)] backdrop-blur-md tablet:p-8 desktop:p-10">
             <Heading
               variant="hero"
               id="who-we-are-heading"
-              className="mb-4 text-white"
+              className="mb-4 text-[var(--color-brand)]"
             >
               Who We Are
             </Heading>
-            <Text variant="body-lg" className="max-w-[560px] text-white/90">
+            <Text
+              variant="body-lg"
+              className="max-w-[560px] text-[var(--color-text-secondary)]"
+            >
               Education for vulnerable children, especially children with
               special needs, is central to our work with young people and
               communities.
@@ -283,8 +287,8 @@ export default function WhoWeArePage() {
               { id: 'board-heading', label: 'Advisory Board' },
             ]}
           />
-          <div className="mb-8 tablet:mb-10">
-            <div className="mb-5">
+          <div className="grid items-center gap-8 desktop:grid-cols-[0.82fr_1.18fr] desktop:gap-12 wide:gap-16">
+            <div className="mb-2 desktop:mb-0">
               <p className="mb-2 font-[var(--font-body)] text-xs font-bold uppercase tracking-[0.16em] text-[var(--color-brand)]">
                 Our beginnings
               </p>
@@ -295,53 +299,53 @@ export default function WhoWeArePage() {
               >
                 Our Founders
               </Heading>
-            </div>
-            <Text
-              variant="body-lg"
-              className="max-w-[850px] leading-relaxed text-[var(--color-text-secondary)]"
-            >
-              Beldon Okeyo and Peter Opinya bring more than 13 years of
-              experience working with vulnerable communities. After working
-              with different communities and training and benchmarking with
-              educational institutions in Africa and the USA, they were
-              inspired to start SeedPower in Kenya in 2018. Their shared
-              childhood experiences led them to give back by helping
-              vulnerable communities realise their potential and become
-              agents of transformation; SeedPower was established in
-              September 2018 and registered in 2019.
-            </Text>
-          </div>
-
-          <div className="grid gap-5 tablet:grid-cols-2 tablet:gap-6 desktop:gap-7">
-            {founders.map((founder) => (
-              <article
-                key={founder.id}
-                className="min-w-0"
+              <Text
+                variant="body-lg"
+                className="mt-5 max-w-[850px] leading-relaxed text-[var(--color-text-secondary)]"
               >
-                <PhotoPlaceholder
-                  label={founder.imageAlt}
-                  className="relative aspect-[4/3] w-full"
-                  imageSrc={founder.imageSrc}
-                  imageAlt={founder.imageAlt}
-                  imageSizes="(max-width: 767px) 100vw, 50vw"
-                  imagePosition="top"
-                />
-                <div className="pt-4">
-                  <Heading
-                    variant="h3"
-                    className="mb-2 text-[var(--color-brand)]"
-                  >
-                    {founder.name}
-                  </Heading>
-                  <Text
-                    variant="body-sm"
-                    className="font-semibold text-[var(--color-text-secondary)]"
-                  >
-                    {founder.role}
-                  </Text>
-                </div>
-              </article>
-            ))}
+                Beldon Okeyo and Peter Opinya bring more than 13 years of
+                experience working with vulnerable communities. After working
+                with different communities and training and benchmarking with
+                educational institutions in Africa and the USA, they were
+                inspired to start SeedPower in Kenya in 2018. Their shared
+                childhood experiences led them to give back by helping
+                vulnerable communities realise their potential and become
+                agents of transformation; SeedPower was established in
+                September 2018 and registered in 2019.
+              </Text>
+            </div>
+
+            <div className="grid gap-5 tablet:grid-cols-2 tablet:gap-6 desktop:gap-5">
+              {founders.map((founder) => (
+                <article
+                  key={founder.id}
+                  className="group min-w-0 overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-page)] p-3 shadow-[0_8px_24px_rgba(33,31,32,0.06)] transition-[transform,box-shadow] duration-[var(--transition-std)] [@media(hover:hover)]:hover:-translate-y-1 [@media(hover:hover)]:hover:shadow-[0_16px_40px_rgba(33,31,32,0.12)] motion-reduce:transition-none"
+                >
+                  <PhotoPlaceholder
+                    label={founder.imageAlt}
+                    className="relative aspect-[4/5] w-full rounded-xl"
+                    imageSrc={founder.imageSrc}
+                    imageAlt={founder.imageAlt}
+                    imageSizes="(max-width: 767px) 100vw, 50vw"
+                    imagePosition="top"
+                  />
+                  <div className="px-2 pb-2 pt-4">
+                    <Heading
+                      variant="h3"
+                      className="mb-2 text-[var(--color-brand)]"
+                    >
+                      {founder.name}
+                    </Heading>
+                    <Text
+                      variant="body-sm"
+                      className="font-semibold text-[var(--color-text-secondary)]"
+                    >
+                      {founder.role}
+                    </Text>
+                  </div>
+                </article>
+              ))}
+            </div>
           </div>
         </Container>
       </Section>
@@ -353,37 +357,43 @@ export default function WhoWeArePage() {
       >
         <Container>
           <div className="grid gap-x-12 gap-y-8 desktop:grid-cols-2 desktop:gap-y-10">
-            <article className="border-t border-[var(--color-border)] pt-5">
+            <article className="group rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-page)] p-6 shadow-[0_8px_24px_rgba(33,31,32,0.05)] transition-[transform,box-shadow,border-color] duration-[var(--transition-std)] [@media(hover:hover)]:hover:-translate-y-1 [@media(hover:hover)]:hover:border-[var(--color-brand)] [@media(hover:hover)]:hover:shadow-[0_16px_40px_rgba(33,31,32,0.1)] motion-reduce:transition-none tablet:p-8 desktop:p-10">
               <Heading
                 variant="h2"
                 id="mission-heading"
-                className="mb-3 text-[var(--color-brand)]"
+                className="mb-4 text-[var(--color-brand)]"
               >
                 Our Mission
               </Heading>
-              <Text variant="body-lg" className="text-[var(--color-text-primary)]">
+              <Text
+                variant="body-lg"
+                className="text-[var(--color-text-secondary)]"
+              >
                 Education for vulnerable children and children with special
                 needs is central to our work. We empower vulnerable
                 communities through education, resources and skills for future
                 self-reliance and poverty eradication.
               </Text>
             </article>
-            <article className="border-t border-[var(--color-border)] pt-5">
+            <article className="group rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-page)] p-6 shadow-[0_8px_24px_rgba(33,31,32,0.05)] transition-[transform,box-shadow,border-color] duration-[var(--transition-std)] [@media(hover:hover)]:hover:-translate-y-1 [@media(hover:hover)]:hover:border-[var(--color-brand)] [@media(hover:hover)]:hover:shadow-[0_16px_40px_rgba(33,31,32,0.1)] motion-reduce:transition-none tablet:p-8 desktop:p-10">
               <Heading
                 variant="h2"
                 id="vision-heading"
-                className="mb-3 text-[var(--color-brand)]"
+                className="mb-4 text-[var(--color-brand)]"
               >
                 Our Vision
               </Heading>
-              <Text variant="body-lg" className="text-[var(--color-text-primary)]">
+              <Text
+                variant="body-lg"
+                className="text-[var(--color-text-secondary)]"
+              >
                 A society where vulnerable children and their families are
                 empowered and have equitable access to sustainable livelihoods
                 to eradicate poverty.
               </Text>
             </article>
           </div>
-          <div className="mt-10 overflow-hidden border border-[var(--color-border)] desktop:mt-12">
+          <div className="mt-10 overflow-hidden rounded-3xl border border-[var(--color-border)] shadow-[0_20px_55px_rgba(33,31,32,0.1)] desktop:mt-12">
             <div className="grid desktop:grid-cols-[0.72fr_1.28fr]">
               <div className="bg-brand p-6 text-white tablet:p-8 desktop:p-10">
                 <p className="mb-3 font-[var(--font-body)] text-xs font-bold uppercase tracking-[0.16em] text-white/75">
@@ -423,14 +433,17 @@ export default function WhoWeArePage() {
                 >
                   We do this by
                 </Text>
-                <ul className="m-0 grid list-none gap-x-8 gap-y-3 p-0 tablet:grid-cols-2">
+                <ul className="m-0 grid list-none gap-x-4 gap-y-3 p-0 tablet:grid-cols-2 desktop:gap-x-6">
                   {[
                     'Education access for vulnerable children, those with special needs and those at risk.',
                     'Reducing malnutrition among students in food programs at learning centers.',
                     'Clean water, sanitation and hygiene education in schools and the community.',
                     'Youth programmes that build skills for self-reliance and help eradicate poverty.',
                   ].map((objective) => (
-                    <li key={objective} className="flex items-start gap-3">
+                    <li
+                      key={objective}
+                      className="group flex items-start gap-3 rounded-xl bg-[var(--color-bg-soft)] p-4 transition-[background-color,transform] duration-[var(--transition-std)] [@media(hover:hover)]:hover:translate-x-1 [@media(hover:hover)]:hover:bg-[var(--color-brand-surface)] motion-reduce:transition-none"
+                    >
                       <span
                         aria-hidden="true"
                         className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-brand)]"
@@ -469,17 +482,31 @@ export default function WhoWeArePage() {
             </Heading>
           </div>
           <ul
-            className="m-0 grid list-none grid-cols-1 gap-x-10 gap-y-2 p-0 tablet:grid-cols-2 desktop:grid-cols-3"
+            className="m-0 grid list-none grid-cols-1 gap-4 p-0 tablet:grid-cols-2 desktop:grid-cols-3"
             aria-label="Core values"
           >
             {coreValues.map((value) => (
               <li
                 key={value.id}
-                className="py-3"
+                className="group rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-page)] p-5 shadow-[0_8px_24px_rgba(33,31,32,0.04)] transition-[transform,box-shadow,border-color] duration-[var(--transition-std)] [@media(hover:hover)]:hover:-translate-y-1 [@media(hover:hover)]:hover:border-[var(--color-brand)] [@media(hover:hover)]:hover:shadow-[0_16px_40px_rgba(33,31,32,0.1)] motion-reduce:transition-none tablet:p-6"
               >
+                <span
+                  aria-hidden="true"
+                  className="mb-5 flex h-11 w-11 items-center justify-center rounded-full bg-[var(--color-brand-surface)] text-[var(--color-brand)] transition-[background-color,color,transform] duration-[var(--transition-std)] [@media(hover:hover)]:group-hover:scale-105 [@media(hover:hover)]:group-hover:bg-[var(--color-brand)] [@media(hover:hover)]:group-hover:text-white motion-reduce:transition-none"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    className="h-5 w-5"
+                  >
+                    <path d="m12 2.75 2.35 6.9 6.9 2.35-6.9 2.35-2.35 6.9-2.35-6.9-6.9-2.35 6.9-2.35L12 2.75Z" />
+                  </svg>
+                </span>
                 <Heading
                   variant="h3"
-                  className="mb-1 text-[var(--color-text-primary)]"
+                  className="mb-2 text-[var(--color-text-primary)]"
                 >
                   {value.name}
                 </Heading>
@@ -493,26 +520,28 @@ export default function WhoWeArePage() {
       </Section>
 
       <Section
-        background="soft"
+        background="white"
         aria-labelledby="board-heading"
         className="py-12 tablet:py-16 desktop:py-20"
       >
         <Container>
-          <div className="mb-8 tablet:mb-10">
-            <p className="mb-2 font-[var(--font-body)] text-xs font-bold uppercase tracking-[0.16em] text-[var(--color-brand)]">
-              Organisation
-            </p>
-            <Heading
-              variant="h2"
-              id="board-heading"
-              className="mb-3 text-[var(--color-text-primary)]"
+          <div className="mb-8 grid gap-5 tablet:mb-10 desktop:grid-cols-[0.82fr_1.18fr] desktop:items-end desktop:gap-12">
+            <div>
+              <p className="mb-2 font-[var(--font-body)] text-xs font-bold uppercase tracking-[0.16em] text-[var(--color-brand)]">
+                Organisation
+              </p>
+              <Heading
+                variant="h2"
+                id="board-heading"
+                className="text-[var(--color-text-primary)]"
+              >
+                Advisory Board
+              </Heading>
+            </div>
+            <Text
+              variant="body"
+              className="max-w-[850px] text-[var(--color-text-secondary)]"
             >
-              Advisory Board
-            </Heading>
-          </div>
-
-          <div className="mb-8 max-w-[1050px] tablet:mb-10">
-            <Text variant="body" className="text-[var(--color-text-secondary)]">
               The Board promotes, supports and enhances SeedPower&apos;s vision
               and mission, seeking opportunities to grow and sustain its work.
               Its committed members come from different walks of life and bring
@@ -522,20 +551,20 @@ export default function WhoWeArePage() {
             </Text>
           </div>
 
-          <div className="grid grid-cols-2 gap-x-5 gap-y-8 tablet:grid-cols-4 tablet:gap-x-4 desktop:gap-x-6 desktop:gap-y-10">
+          <AdvisoryBoardCarousel>
             {boardMembers.map((member) => (
               <article
                 key={member.id}
-                className="min-w-0"
+                className="group min-w-0 overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-page)] shadow-[0_8px_24px_rgba(33,31,32,0.06)] transition-[transform,box-shadow] duration-[var(--transition-std)] [@media(hover:hover)]:hover:-translate-y-1 [@media(hover:hover)]:hover:shadow-[0_16px_40px_rgba(33,31,32,0.12)] motion-reduce:transition-none"
               >
                 <PhotoPlaceholder
                   label={member.imageAlt}
-                  className="relative aspect-[4/5] w-full"
+                  className="relative aspect-[4/5] w-full rounded-none"
                   imageSrc={member.imageSrc}
                   imageAlt={member.imageAlt}
-                  imageSizes="(max-width: 767px) 50vw, (max-width: 1279px) 20vw, 16vw"
+                  imageSizes="(max-width: 767px) 84vw, (max-width: 1279px) 32vw, 23vw"
                 />
-                <div>
+                <div className="p-4 tablet:p-5">
                   <Heading
                     variant="h3"
                     className="mb-1 text-[var(--color-text-primary)]"
@@ -551,7 +580,7 @@ export default function WhoWeArePage() {
                 </div>
               </article>
             ))}
-          </div>
+          </AdvisoryBoardCarousel>
         </Container>
       </Section>
 
@@ -595,6 +624,6 @@ export default function WhoWeArePage() {
           </div>
         </Container>
       </Section>
-    </>
+    </div>
   );
 }
