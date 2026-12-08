@@ -85,6 +85,12 @@ interface ProgrammePageHeroProps {
   headingId: string;
   title: string;
   description: string;
+  panel?: boolean;
+  eyebrow?: string;
+  action?: {
+    href: string;
+    label: string;
+  };
   imageLabel: string;
   imageSrc?: string;
   imageAlt?: string;
@@ -97,6 +103,9 @@ export function ProgrammePageHero({
   headingId,
   title,
   description,
+  panel = false,
+  eyebrow,
+  action,
   imageLabel,
   imageSrc,
   imageAlt,
@@ -108,7 +117,12 @@ export function ProgrammePageHero({
     <Section
       background="brand"
       aria-labelledby={headingId}
-      className="relative isolate flex min-h-[360px] items-center overflow-hidden py-12 tablet:min-h-[420px] tablet:py-16 desktop:min-h-[460px] desktop:py-20"
+      className={cn(
+        'relative isolate flex items-center overflow-hidden',
+        panel
+          ? 'min-h-[420px] py-10 tablet:min-h-[480px] tablet:py-14 desktop:min-h-[530px] desktop:py-16'
+          : 'min-h-[360px] py-12 tablet:min-h-[420px] tablet:py-16 desktop:min-h-[460px] desktop:py-20'
+      )}
     >
       <ProgrammeImagePlaceholder
         label={imageLabel}
@@ -122,20 +136,61 @@ export function ProgrammePageHero({
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-10 bg-[linear-gradient(90deg,rgba(45,80,22,0.82)_0%,rgba(45,80,22,0.62)_55%,rgba(45,80,22,0.24)_100%)]"
+        className={cn(
+          'pointer-events-none absolute inset-0 z-10',
+          panel
+            ? 'bg-[linear-gradient(90deg,rgba(20,32,15,0.34)_0%,rgba(20,32,15,0.16)_55%,rgba(20,32,15,0.08)_100%)]'
+            : 'bg-[linear-gradient(90deg,rgba(45,80,22,0.82)_0%,rgba(45,80,22,0.62)_55%,rgba(45,80,22,0.24)_100%)]'
+        )}
       />
       <Container>
-        <div className="relative z-20 max-w-[680px]">
+        <div
+          className={cn(
+            'relative z-20 max-w-[680px]',
+            panel &&
+              'w-full max-w-[620px] rounded-2xl border border-white/60 bg-white/95 p-6 text-[var(--color-text-primary)] shadow-[0_24px_70px_rgba(20,32,15,0.22)] backdrop-blur-md tablet:p-8 desktop:p-10'
+          )}
+        >
+          {eyebrow && (
+            <p className="mb-2 font-[var(--font-body)] text-xs font-bold uppercase tracking-[0.16em] text-[var(--color-brand)]">
+              {eyebrow}
+            </p>
+          )}
           <Heading
             variant="hero"
             id={headingId}
-            className="mb-4 text-white"
+            className={cn(
+              'mb-4',
+              panel ? 'text-[var(--color-brand)]' : 'text-white'
+            )}
           >
             {title}
           </Heading>
-          <Text variant="body-lg" className="max-w-[620px] text-white/90">
+          <Text
+            variant="body-lg"
+            className={cn(
+              'max-w-[620px]',
+              panel
+                ? 'text-[var(--color-text-secondary)]'
+                : 'text-white/90'
+            )}
+          >
             {description}
           </Text>
+          {action && (
+            <ButtonLink
+              href={action.href}
+              variant={panel ? 'primary' : 'ghost'}
+              className={cn(
+                'mt-6',
+                panel
+                  ? '!rounded-full'
+                  : 'border-white text-white hover:bg-white/10 hover:text-white'
+              )}
+            >
+              {action.label}
+            </ButtonLink>
+          )}
         </div>
       </Container>
     </Section>

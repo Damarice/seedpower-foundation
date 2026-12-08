@@ -29,6 +29,18 @@ describe('WhatWeDoPage', () => {
     ).toBeInTheDocument();
   });
 
+  it('renders a photo-led hero with a link to Education', () => {
+    render(<WhatWeDoPage />);
+    expect(
+      screen.getByRole('img', {
+        name: 'SeedPower students and community members gather at a school campus.',
+      })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('link', { name: 'Explore Education' })
+    ).toHaveAttribute('href', '/what-we-do/education');
+  });
+
   it('renders Education and Complementary Programmes as the two programme pages', () => {
     render(<WhatWeDoPage />);
     expect(screen.getByRole('heading', { level: 3, name: 'Education' })).toBeInTheDocument();

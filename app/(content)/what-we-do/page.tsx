@@ -16,6 +16,10 @@ import { Container } from '@/components/layout/Container';
 import { Heading, Text } from '@/components/ui/Typography';
 import { ProgrammeCard } from '@/components/composite/ProgrammeCard';
 import {
+  ProgrammeImagePlaceholder,
+  ProgrammePageHero,
+} from '@/components/sections/ProgrammePageSections';
+import {
   COMPLEMENTARY_PROGRAMMES_DESCRIPTION,
   COMPLEMENTARY_PROGRAMMES_TITLE,
 } from '@/lib/programmeContent';
@@ -57,52 +61,55 @@ const programmes = [
 export default function WhatWeDoPage() {
   return (
     <div className="what-we-do-page">
-      {/* Page header */}
-      <Section background="soft" aria-labelledby="what-we-do-heading">
-        <Container variant="narrow">
-          <Heading
-            variant="h1"
-            id="what-we-do-heading"
-            className="text-[var(--color-text-primary)] mb-4"
-          >
-            What We Do
-          </Heading>
-          <Text variant="body-lg" className="text-[var(--color-text-primary)]">
-            We work with children and schools to strengthen access to
-            inclusive learning, particularly for children with special needs.
-            Teacher development is part of this Education work. WASH, the Food
-            Project and community outreach complement it.
-          </Text>
-          <Text
-            variant="body"
-            className="mt-4 text-[var(--color-text-primary)]"
-          >
-            SeedPower’s wider work aims to improve livelihoods for children,
-            caregivers and vulnerable communities through environmentally
-            sound, quality-focused interventions that promote positive
-            change.
-          </Text>
-        </Container>
-      </Section>
+      <ProgrammePageHero
+        headingId="what-we-do-heading"
+        title="What We Do"
+        panel
+        eyebrow="Our Programmes"
+        description="We work with children and schools to strengthen access to inclusive learning, particularly for children with special needs. Teacher development is part of this Education work. WASH, the Food Project and community outreach complement it."
+        action={{ href: '/what-we-do/education', label: 'Explore Education' }}
+        imageLabel="SeedPower education and community programmes"
+        imageSrc="/images/programmes/school-community-gathering.jpg"
+        imageAlt="SeedPower students and community members gather at a school campus."
+      />
 
-      {/* Programme grid */}
-      <Section background="white" aria-labelledby="programmes-heading">
+      <Section background="soft" aria-labelledby="programmes-heading">
         <Container>
-          <Heading
-            variant="h2"
-            id="programmes-heading"
-            className="text-[var(--color-text-primary)] mb-2"
-          >
-            Our Programmes
-          </Heading>
-          <Text
-            variant="body-lg"
-            className="text-[var(--color-text-secondary)] mb-6 tablet:mb-8 max-w-[760px]"
-          >
-            SeedPower provides education for vulnerable children, children
-            with special needs, and those at risk, alongside supporting
-            programmes for learners and surrounding communities.
-          </Text>
+          <div className="mb-10 grid items-center gap-8 desktop:mb-14 desktop:grid-cols-2 desktop:gap-14">
+            <ProgrammeImagePlaceholder
+              label="Pupil taking part in a classroom learning activity"
+              imageSrc="/images/programmes/classroom-learning-activity.jpg"
+              imageAlt="A pupil focuses on a classroom learning activity."
+              imageSizes="(max-width: 767px) 100vw, 50vw"
+              className="relative aspect-[4/3] w-full rounded-[var(--radius-md)]"
+            />
+            <div>
+              <Heading
+                variant="h2"
+                id="programmes-heading"
+                className="mb-4 text-[var(--color-text-primary)]"
+              >
+                Our Programmes
+              </Heading>
+              <Text
+                variant="body-lg"
+                className="mb-4 text-[var(--color-text-secondary)]"
+              >
+                SeedPower’s wider work aims to improve livelihoods for children,
+                caregivers and vulnerable communities through environmentally
+                sound, quality-focused interventions that promote positive
+                change.
+              </Text>
+              <Text
+                variant="body-lg"
+                className="text-[var(--color-text-secondary)]"
+              >
+                SeedPower provides education for vulnerable children, children
+                with special needs, and those at risk, alongside supporting
+                programmes for learners and surrounding communities.
+              </Text>
+            </div>
+          </div>
           <div className="grid grid-cols-1 items-start gap-6 tablet:grid-cols-2 tablet:gap-8">
             {programmes.map((programme) => (
               <ProgrammeCard key={programme.href} {...programme} />
