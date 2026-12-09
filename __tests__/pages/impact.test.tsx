@@ -31,14 +31,12 @@ describe('ImpactPage', () => {
     ).toBeInTheDocument();
   });
 
-  it('links the hero to the impact areas', () => {
+  it('renders the hero without a call to action', () => {
     render(<ImpactPage />);
     expect(screen.queryByText('Impact', { exact: true })).not.toBeInTheDocument();
     expect(
-      within(screen.getByRole('region', { name: 'Our Impact' })).getByRole('link', {
-        name: 'Explore Impact Areas',
-      })
-    ).toHaveAttribute('href', '#impact-areas-heading');
+      within(screen.getByRole('region', { name: 'Our Impact' })).queryByRole('link')
+    ).not.toBeInTheDocument();
   });
 
   it('renders the verified impact statistics without adding programme totals', () => {

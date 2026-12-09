@@ -17,6 +17,7 @@ import { Section } from '@/components/layout/Section';
 import { Container } from '@/components/layout/Container';
 import { SectionJumpNav } from '@/components/layout/SectionJumpNav';
 import { Heading, Text } from '@/components/ui/Typography';
+import { CampusSwitcher } from '@/components/sections/CampusSwitcher';
 import {
   ProgrammeImagePlaceholder,
   ProgrammePageCta,
@@ -31,7 +32,6 @@ const campuses = [
     pupils: '225 students',
     location: 'Oyugis community, Kenya',
     imageLoading: 'eager',
-    imageLabel: 'Oyugis education campus photography placeholder',
     imageSrc: '/images/programmes/oyugis-campus-students-new.jpg',
     imageAlt: 'Pupils gather outside SeedPower School at the Oyugis Campus.',
     description:
@@ -45,7 +45,6 @@ const campuses = [
     pupils: '185 students',
     location: 'Nyakach community, Kenya',
     imageLoading: 'lazy',
-    imageLabel: 'Nyakach education campus photography placeholder',
     imageSrc: '/images/programmes/grinnell-family-campus-students.jpg',
     imageAlt: 'Pupils gather outside the Grinnell Family Campus in Nyakach.',
     description:
@@ -74,7 +73,6 @@ export default function EducationPage() {
         headingId="education-heading"
         title="Education"
         description="SeedPower’s Oyugis and Nyakach campuses provide education for vulnerable children, children at risk, and children with special needs."
-        action={{ href: '#campuses-heading', label: 'Our Campuses' }}
         imageLabel="SeedPower education campuses photography placeholder"
         imageSrc="/images/programmes/education-school-gathering.jpg"
         imageLoading="eager"
@@ -111,72 +109,7 @@ export default function EducationPage() {
             </div>
           </div>
 
-          <div className="grid gap-8 desktop:gap-12">
-            {campuses.map((campus) => {
-              const imageOnRight = campus.id === 'nyakach';
-
-              return (
-                <article
-                  key={campus.id}
-                  className="grid items-center gap-6 border-t border-[var(--color-border)] pt-8 first:border-t-0 first:pt-0 desktop:grid-cols-2 desktop:gap-14"
-                >
-                  <ProgrammeImagePlaceholder
-                    label={campus.imageLabel}
-                    imageSrc={campus.imageSrc}
-                    imageAlt={campus.imageAlt}
-                    imageSizes="(max-width: 767px) 100vw, 50vw"
-                    imageLoading={campus.imageLoading}
-                    className={`relative aspect-[4/3] w-full rounded-[var(--radius-md)] ${imageOnRight ? 'desktop:order-2' : ''}`}
-                  />
-                  <div className={imageOnRight ? 'desktop:order-1' : ''}>
-                    <Heading
-                      variant="h3"
-                      className="mb-1 text-[var(--color-brand)]"
-                    >
-                      {campus.name}
-                    </Heading>
-                    {'subtitle' in campus && (
-                      <p className="mb-3 font-[var(--font-body)] text-sm text-[var(--color-text-secondary)]">
-                        {campus.subtitle}
-                      </p>
-                    )}
-                    <dl className="mb-5 grid grid-cols-2 gap-x-4 gap-y-3 border-y border-[var(--color-border)] py-4 tablet:grid-cols-3">
-                      <div>
-                        <dt className="font-[var(--font-body)] text-xs font-semibold uppercase tracking-wide text-[var(--color-text-secondary)]">
-                          Established
-                        </dt>
-                        <dd className="font-[var(--font-body)] text-sm text-[var(--color-text-primary)]">
-                          {campus.established}
-                        </dd>
-                      </div>
-                      <div>
-                        <dt className="font-[var(--font-body)] text-xs font-semibold uppercase tracking-wide text-[var(--color-text-secondary)]">
-                          Pupils
-                        </dt>
-                        <dd className="font-[var(--font-body)] text-sm text-[var(--color-text-primary)]">
-                          {campus.pupils}
-                        </dd>
-                      </div>
-                      <div className="col-span-2 tablet:col-span-1">
-                        <dt className="font-[var(--font-body)] text-xs font-semibold uppercase tracking-wide text-[var(--color-text-secondary)]">
-                          Location
-                        </dt>
-                        <dd className="font-[var(--font-body)] text-sm text-[var(--color-text-primary)]">
-                          {campus.location}
-                        </dd>
-                      </div>
-                    </dl>
-                    <Text
-                      variant="body"
-                      className="text-[var(--color-text-secondary)]"
-                    >
-                      {campus.description}
-                    </Text>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
+          <CampusSwitcher campuses={campuses} />
         </Container>
       </Section>
 

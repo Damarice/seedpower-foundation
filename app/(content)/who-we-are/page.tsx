@@ -242,7 +242,11 @@ export default function WhoWeArePage() {
       >
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-10 bg-[linear-gradient(90deg,rgba(45,80,22,0.82)_0%,rgba(45,80,22,0.62)_55%,rgba(45,80,22,0.24)_100%)]"
+          className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-r from-[#211f20]/75 via-[#211f20]/65 via-65% to-transparent"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-10 bg-[linear-gradient(0deg,rgba(33,31,32,0.3),transparent_58%)]"
         />
         <PhotoPlaceholder
           label="SeedPower community activities photography placeholder"

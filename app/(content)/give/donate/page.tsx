@@ -70,7 +70,11 @@ export default function DonatePage() {
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-10 bg-[linear-gradient(90deg,rgba(45,80,22,0.82)_0%,rgba(45,80,22,0.62)_55%,rgba(45,80,22,0.24)_100%)]"
+          className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-r from-[#211f20]/75 via-[#211f20]/65 via-65% to-transparent"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-10 bg-[linear-gradient(0deg,rgba(33,31,32,0.3),transparent_58%)]"
         />
         <Container>
           <div className="relative z-20 max-w-[680px]">
@@ -84,13 +88,6 @@ export default function DonatePage() {
             <Text variant="body-lg" className="max-w-[620px] text-white/90">
               A cheerful giver will change the world in a special way.
             </Text>
-            <ExternalLink
-              href="https://btgii.app.neoncrm.com/forms/seedpower"
-              className="mt-6 inline-flex min-h-[var(--touch-target-min)] items-center justify-center rounded-full border border-white px-6 py-3 text-base font-semibold text-white no-underline transition-colors duration-[var(--transition-std)] hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-[var(--focus-ring-offset)]"
-              aria-label="Donate to SeedPower Foundation via our secure giving platform (opens in new tab)"
-            >
-              Donate Now
-            </ExternalLink>
           </div>
         </Container>
       </Section>
@@ -141,6 +138,27 @@ export default function DonatePage() {
                   Donations are processed securely through SeedPower Foundation&apos;s
                   online giving platform. Click below to make your contribution.
                 </Text>
+                <ExternalLink
+                  href="https://btgii.app.neoncrm.com/forms/seedpower"
+                  className="mt-4 inline-flex min-h-[var(--touch-target-min)] items-center justify-center gap-3 rounded-full bg-[var(--color-brand)] px-6 py-3 text-base font-semibold text-white no-underline shadow-[var(--shadow-card)] transition-colors duration-[var(--transition-std)] hover:bg-[var(--color-brand-hover)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--color-brand)] focus-visible:outline-offset-[var(--focus-ring-offset)]"
+                  aria-label="Donate to SeedPower Foundation via our secure giving platform (opens in new tab)"
+                >
+                  Donate Now
+                  <svg
+                    aria-hidden="true"
+                    className="h-4 w-4"
+                    viewBox="0 0 16 16"
+                    fill="none"
+                  >
+                    <path
+                      d="M5 3h8v8M13 3 6.5 9.5M11 9v4H3V5h4"
+                      stroke="currentColor"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth="1.5"
+                    />
+                  </svg>
+                </ExternalLink>
               </div>
             </div>
           </div>

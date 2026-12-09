@@ -54,12 +54,10 @@ describe('VolunteerPage', () => {
     }
   });
 
-  it('offers a hero jump link and photographs for both volunteer areas', () => {
+  it('renders the hero without an action and photographs for both volunteer areas', () => {
     render(<VolunteerPage />);
     const hero = screen.getByRole('region', { name: 'Volunteer' });
-    expect(
-      within(hero).getByRole('link', { name: 'Ways to Volunteer' })
-    ).toHaveAttribute('href', '#volunteer-areas-heading');
+    expect(within(hero).queryByRole('link')).not.toBeInTheDocument();
     expect(
       screen.getByRole('img', {
         name: 'A teacher supports pupils with classroom learning materials.',

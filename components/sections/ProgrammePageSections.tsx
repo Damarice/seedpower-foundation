@@ -85,10 +85,6 @@ interface ProgrammePageHeroProps {
   headingId: string;
   title: string;
   description: string;
-  action?: {
-    href: string;
-    label: string;
-  };
   imageLabel: string;
   imageSrc?: string;
   imageAlt?: string;
@@ -101,7 +97,6 @@ export function ProgrammePageHero({
   headingId,
   title,
   description,
-  action,
   imageLabel,
   imageSrc,
   imageAlt,
@@ -127,7 +122,11 @@ export function ProgrammePageHero({
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-10 bg-[linear-gradient(90deg,rgba(45,80,22,0.82)_0%,rgba(45,80,22,0.62)_55%,rgba(45,80,22,0.24)_100%)]"
+        className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-r from-[#211f20]/75 via-[#211f20]/65 via-65% to-transparent"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-10 bg-[linear-gradient(0deg,rgba(33,31,32,0.3),transparent_58%)]"
       />
       <Container>
         <div className="relative z-20 max-w-[680px]">
@@ -144,15 +143,6 @@ export function ProgrammePageHero({
           >
             {description}
           </Text>
-          {action && (
-            <ButtonLink
-              href={action.href}
-              variant="ghost"
-              className="mt-6 border-white text-white hover:bg-white/10 hover:text-white"
-            >
-              {action.label}
-            </ButtonLink>
-          )}
         </div>
       </Container>
     </Section>

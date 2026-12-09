@@ -58,7 +58,6 @@ export default function ContactPage() {
         headingId="contact-heading"
         title="Contact"
         description="We would love to hear from you. Send us a message using the form below, or connect with us on WhatsApp or Facebook."
-        action={{ href: '#enquiry-form-heading', label: 'Send an Enquiry' }}
         imageLabel="SeedPower community outreach photography"
         imageSrc="/images/programmes/community-outreach-workshop.jpg"
         imageAlt="Community members take part in an outreach meeting."
@@ -142,17 +141,27 @@ export default function ContactPage() {
 
       <Section background="warm" aria-labelledby="enquiry-form-heading">
         <Container>
-          <div className="grid gap-5 tablet:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] tablet:gap-10">
-            <Heading
-              variant="h2"
-              id="enquiry-form-heading"
-              className="text-[var(--color-text-primary)]"
-            >
-              Send an Enquiry
-            </Heading>
-            <div className="max-w-[760px]">
-              <ContactForm />
+          <div className="grid items-start gap-8 desktop:grid-cols-[minmax(240px,0.72fr)_minmax(0,1.28fr)] desktop:gap-16">
+            <div className="max-w-[440px] desktop:pt-4">
+              <p className="mb-3 font-[var(--font-body)] text-xs font-bold uppercase tracking-[0.16em] text-[var(--color-brand)]">
+                Contact form
+              </p>
+              <Heading
+                variant="h2"
+                id="enquiry-form-heading"
+                className="mb-4 text-[var(--color-text-primary)]"
+              >
+                Send an Enquiry
+              </Heading>
+              <Text
+                variant="body-lg"
+                className="text-[var(--color-text-secondary)]"
+              >
+                Tell us a little about your question or how you would like to
+                connect with SeedPower Foundation.
+              </Text>
             </div>
+            <ContactForm />
           </div>
         </Container>
       </Section>

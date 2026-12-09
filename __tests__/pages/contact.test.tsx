@@ -19,7 +19,7 @@ describe('ContactPage', () => {
     expect(h1s[0]).toHaveTextContent('Contact');
   });
 
-  it('renders a photo-led hero action that jumps to the enquiry form', () => {
+  it('renders a photo-led hero without a call to action', () => {
     render(<ContactPage />);
     const hero = screen.getByRole('region', { name: 'Contact' });
     expect(
@@ -27,9 +27,7 @@ describe('ContactPage', () => {
         name: 'Community members take part in an outreach meeting.',
       })
     ).toBeInTheDocument();
-    expect(
-      within(hero).getByRole('link', { name: 'Send an Enquiry' })
-    ).toHaveAttribute('href', '#enquiry-form-heading');
+    expect(within(hero).queryByRole('link')).not.toBeInTheDocument();
   });
 
   it('renders WhatsApp link with exact confirmed URL', () => {

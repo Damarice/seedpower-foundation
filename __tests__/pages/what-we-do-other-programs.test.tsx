@@ -37,8 +37,8 @@ describe('OtherProgramsPage', () => {
     expect(
       within(
         screen.getByRole('region', { name: 'Complementary Programmes' })
-      ).getByRole('link', { name: 'Explore WASH' })
-    ).toHaveAttribute('href', '#wash');
+      ).queryByRole('link')
+    ).not.toBeInTheDocument();
   });
 
   it('describes the guest house as a sustainability initiative', () => {

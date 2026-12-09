@@ -55,10 +55,6 @@ export default function VolunteerPage() {
         headingId="volunteer-page-heading"
         title="Volunteer"
         description="Share your time in children’s learning and teacher development, or contribute to community outreach and the Sustainable Food Project."
-        action={{
-          href: '#volunteer-areas-heading',
-          label: 'Ways to Volunteer',
-        }}
         imageLabel="Volunteer photography placeholder"
         imageSrc="/images/programmes/volunteer-outreach-session.jpg"
         imageAlt="Participants meet during a school-based outreach activity."

@@ -8,6 +8,7 @@ export interface ImpactGalleryItem {
   caption: string;
   imageSrc: string;
   imageAlt: string;
+  category: string;
 }
 
 interface ImpactGalleryProps {
@@ -18,7 +19,13 @@ export function ImpactGallery({ items }: ImpactGalleryProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const [isClosing, setIsClosing] = useState(false);
+  const [activeCategory, setActiveCategory] = useState('All');
   const touchStartXRef = useRef<number | null>(null);
+  const categories = Array.from(new Set(items.map((item) => item.category)));
+  const filteredItems =
+    activeCategory === 'All'
+      ? items
+      : items.filter((item) => item.category === activeCategory);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -34,18 +41,26 @@ export function ImpactGallery({ items }: ImpactGalleryProps) {
 
   if (items.length === 0) return null;
 
-  const activeItem = activeIndex === null ? null : items[activeIndex];
+  const activeItem =
+    activeIndex === null ? null : filteredItems[activeIndex];
 
   const showPrevious = () => {
     setActiveIndex((current) =>
-      current === null ? 0 : (current - 1 + items.length) % items.length
+      current === null
+        ? 0
+        : (current - 1 + filteredItems.length) % filteredItems.length
     );
   };
 
   const showNext = () => {
     setActiveIndex((current) =>
-      current === null ? 0 : (current + 1) % items.length
+      current === null ? 0 : (current + 1) % filteredItems.length
     );
+  };
+
+  const changeCategory = (category: string) => {
+    setActiveCategory(category);
+    setActiveIndex(null);
   };
 
   const closeViewer = () => {
@@ -76,12 +91,46 @@ export function ImpactGallery({ items }: ImpactGalleryProps) {
 
   return (
     <>
+      <div className="mb-6 flex flex-col gap-4 tablet:flex-row tablet:items-center tablet:justify-between">
+        <div
+          role="group"
+          aria-label="Filter photos by programme area"
+          className="flex flex-wrap gap-2"
+        >
+          {['All', ...categories].map((category) => {
+            const isActive = activeCategory === category;
+
+            return (
+              <button
+                key={category}
+                type="button"
+                aria-pressed={isActive}
+                onClick={() => changeCategory(category)}
+                className={[
+                  'inline-flex min-h-11 items-center rounded-full border px-4',
+                  'font-[var(--font-body)] text-sm font-semibold transition-colors',
+                  'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand)]',
+                  isActive
+                    ? 'border-[var(--color-brand)] bg-[var(--color-brand)] text-white'
+                    : 'border-[var(--color-border)] bg-white text-[var(--color-brand)] hover:bg-[var(--color-brand-surface)]',
+                ].join(' ')}
+              >
+                {category === 'All' ? 'All photos' : category}
+              </button>
+            );
+          })}
+        </div>
+        <p aria-live="polite" className="mb-0 text-sm text-[var(--color-text-secondary)]">
+          {filteredItems.length} {filteredItems.length === 1 ? 'photo' : 'photos'}
+        </p>
+      </div>
+
       <div
         role="group"
         aria-label="Impact photo gallery"
         className="grid grid-cols-2 gap-x-4 gap-y-6 tablet:grid-cols-3 desktop:grid-cols-4"
       >
-        {items.map((item, index) => (
+        {filteredItems.map((item, index) => (
           <figure key={item.label} className="m-0">
             <button
               type="button"
@@ -194,7 +243,7 @@ export function ImpactGallery({ items }: ImpactGalleryProps) {
               </button>
             </div>
             <p aria-live="polite" className="mt-4 text-center text-sm text-white/90">
-              {activeItem.caption} · {activeIndex + 1} of {items.length}
+              {activeItem.caption} · {activeIndex + 1} of {filteredItems.length}
             </p>
           </div>
         )}

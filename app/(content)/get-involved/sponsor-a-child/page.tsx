@@ -47,10 +47,6 @@ export default function SponsorAChildPage() {
         headingId="sponsor-heading"
         title="Sponsor a Child"
         description="Support a child’s access to education through SeedPower Foundation’s sponsorship programme."
-        action={{
-          href: '#programme-areas-heading',
-          label: 'Explore Programme Areas',
-        }}
         imageLabel="SeedPower education photography placeholder"
         imageSrc="/images/programmes/sponsored-students-classroom.jpg"
         imageAlt="Pupils present their learning materials in a classroom."

@@ -19,7 +19,7 @@ describe('GivePage', () => {
     expect(h1s[0]).toHaveTextContent('Give');
   });
 
-  it('renders a photo-led hero with a direct donation action', () => {
+  it('renders a photo-led hero without a call to action', () => {
     render(<GivePage />);
     const hero = screen.getByRole('region', { name: 'Give' });
     expect(
@@ -27,12 +27,7 @@ describe('GivePage', () => {
         name: 'A teacher supports pupils with classroom learning materials.',
       })
     ).toBeInTheDocument();
-    expect(
-      within(hero).getByRole('link', { name: 'Donate Now' })
-    ).toHaveAttribute(
-      'href',
-      '/give/donate'
-    );
+    expect(within(hero).queryByRole('link')).not.toBeInTheDocument();
   });
 
   it('links to /give/donate', () => {

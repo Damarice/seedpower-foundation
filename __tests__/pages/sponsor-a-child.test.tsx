@@ -39,11 +39,11 @@ describe('SponsorAChildPage', () => {
     expect(screen.getByText(/even a small contribution helps children get an education/i)).toBeInTheDocument();
   });
 
-  it('renders programme area photographs and a hero jump link', () => {
+  it('renders programme area photographs without a hero call to action', () => {
     render(<SponsorAChildPage />);
     expect(
-      screen.getByRole('link', { name: 'Explore Programme Areas' })
-    ).toHaveAttribute('href', '#programme-areas-heading');
+      screen.getByRole('region', { name: 'Sponsor a Child' }).querySelector('a')
+    ).toBeNull();
     expect(
       screen.getByRole('img', { name: 'Two pupils read together in a classroom.' })
     ).toBeInTheDocument();

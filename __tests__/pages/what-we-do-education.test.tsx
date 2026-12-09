@@ -1,5 +1,5 @@
 import React from 'react';
-import { render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import EducationPage from '@/app/(content)/what-we-do/education/page';
 
@@ -32,17 +32,43 @@ describe('EducationPage', () => {
     expect(heroImage).toBeInTheDocument();
     expect(heroImage).toHaveAttribute('loading', 'eager');
     expect(
-      within(screen.getByRole('region', { name: 'Education' })).getByRole('link', {
-        name: 'Our Campuses',
-      })
-    ).toHaveAttribute('href', '#campuses-heading');
+      within(screen.getByRole('region', { name: 'Education' })).queryByRole('link')
+    ).not.toBeInTheDocument();
   });
 
-  it('renders both campus H3 headings', () => {
+  it('renders both campuses in an accessible tab interface', () => {
     render(<EducationPage />);
-    expect(screen.getByRole('heading', { level: 3, name: 'Oyugis Campus' })).toBeInTheDocument();
-    // Nyakach heading contains "Nyakach Campus" with subtitle
-    expect(screen.getByText(/Nyakach Campus/)).toBeInTheDocument();
+    expect(screen.getByRole('tab', { name: 'Oyugis Campus' })).toHaveAttribute(
+      'aria-selected',
+      'true'
+    );
+    expect(screen.getByRole('tab', { name: 'Nyakach Campus' })).toHaveAttribute(
+      'aria-selected',
+      'false'
+    );
+    expect(
+      screen.getByRole('tabpanel', { name: 'Oyugis Campus' })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { level: 3, name: 'Nyakach Campus', hidden: true })
+    ).toBeInTheDocument();
+  });
+
+  it('switches campus details by click and supports arrow-key navigation', () => {
+    render(<EducationPage />);
+
+    const nyakachTab = screen.getByRole('tab', { name: 'Nyakach Campus' });
+    fireEvent.click(nyakachTab);
+    expect(nyakachTab).toHaveAttribute('aria-selected', 'true');
+    expect(
+      screen.getByRole('tabpanel', { name: 'Nyakach Campus' })
+    ).toBeInTheDocument();
+
+    fireEvent.keyDown(nyakachTab, { key: 'ArrowLeft' });
+    expect(screen.getByRole('tab', { name: 'Oyugis Campus' })).toHaveAttribute(
+      'aria-selected',
+      'true'
+    );
   });
 
   it('renders verified Oyugis figures', () => {
@@ -71,7 +97,10 @@ describe('EducationPage', () => {
     expect(oyugisImage).toBeInTheDocument();
     expect(oyugisImage).toHaveAttribute('loading', 'eager');
     expect(
-      screen.getByRole('img', { name: 'Pupils gather outside the Grinnell Family Campus in Nyakach.' })
+      screen.getByRole('img', {
+        name: 'Pupils gather outside the Grinnell Family Campus in Nyakach.',
+        hidden: true,
+      })
     ).toBeInTheDocument();
   });
 
@@ -118,7 +147,11 @@ describe('EducationPage', () => {
     // a11y-content F-4: subtitle moved outside the <h3> so the heading's
     // accessible name is the campus name only.
     expect(
-      screen.getByRole('heading', { level: 3, name: 'Nyakach Campus' })
+      screen.getByRole('heading', {
+        level: 3,
+        name: 'Nyakach Campus',
+        hidden: true,
+      })
     ).toBeInTheDocument();
     expect(screen.getByText('Grinnell Family Campus')).toBeInTheDocument();
   });

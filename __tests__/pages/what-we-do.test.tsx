@@ -29,22 +29,16 @@ describe('WhatWeDoPage', () => {
     ).toBeInTheDocument();
   });
 
-  it('renders a photo-led hero with a link to Education', () => {
+  it('renders a photo-led hero without a hero call to action', () => {
     render(<WhatWeDoPage />);
-    expect(
-      within(screen.getByRole('region', { name: 'What We Do' })).queryByText(
-        'Our Programmes',
-        { exact: true }
-      )
-    ).not.toBeInTheDocument();
+    const hero = within(screen.getByRole('region', { name: 'What We Do' }));
+    expect(hero.queryByText('Our Programmes', { exact: true })).not.toBeInTheDocument();
+    expect(hero.queryByRole('link')).not.toBeInTheDocument();
     expect(
       screen.getByRole('img', {
         name: 'SeedPower students and community members gather at a school campus.',
       })
     ).toBeInTheDocument();
-    expect(
-      screen.getByRole('link', { name: 'Explore Education' })
-    ).toHaveAttribute('href', '/what-we-do/education');
   });
 
   it('renders Education and Complementary Programmes as the two programme pages', () => {

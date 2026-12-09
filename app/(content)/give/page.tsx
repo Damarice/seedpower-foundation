@@ -44,7 +44,6 @@ export default function GivePage() {
         headingId="give-heading"
         title="Give"
         description="Education for vulnerable children is SeedPower Foundation’s primary work. Your generosity supports children’s learning and the programmes that serve their families and communities."
-        action={{ href: '/give/donate', label: 'Donate Now' }}
         imageLabel="Giving supports SeedPower education"
         imageSrc="/images/programmes/inclusive-classroom-support.jpg"
         imageAlt="A teacher supports pupils with classroom learning materials."

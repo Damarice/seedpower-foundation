@@ -26,7 +26,7 @@ describe('DonatePage', () => {
     ).toBeInTheDocument();
   });
 
-  it('uses the verified outreach image in the photo-led hero', () => {
+  it('uses the verified outreach image in a hero without a call to action', () => {
     render(<DonatePage />);
     const hero = screen.getByRole('region', { name: 'Donate' });
     expect(
@@ -34,12 +34,7 @@ describe('DonatePage', () => {
         name: 'Community members receive relief food during an outreach.',
       })
     ).toBeInTheDocument();
-    expect(
-      within(hero).getByRole('link', { name: /donate to seedpower foundation/i })
-    ).toHaveAttribute(
-      'href',
-      'https://btgii.app.neoncrm.com/forms/seedpower'
-    );
+    expect(within(hero).queryByRole('link')).not.toBeInTheDocument();
   });
 
   it('renders the verified donation impact messaging', () => {
@@ -69,15 +64,13 @@ describe('DonatePage', () => {
 
   it('renders the primary NeonCRM donation link with the exact confirmed URL', () => {
     render(<DonatePage />);
-    const donateRegion = screen.getByRole('region', { name: 'Donate' });
-    const neonLinks = within(donateRegion)
-      .getAllByRole('link')
-      .filter(
-        (el) =>
-          el.getAttribute('href') ===
-          'https://btgii.app.neoncrm.com/forms/seedpower'
-      );
-    expect(neonLinks.length).toBeGreaterThanOrEqual(1);
+    const neonLink = screen.getByRole('link', {
+      name: /donate to seedpower foundation via our secure giving platform/i,
+    });
+    expect(neonLink).toHaveAttribute(
+      'href',
+      'https://btgii.app.neoncrm.com/forms/seedpower'
+    );
   });
 
   it('NeonCRM link opens in a new tab with noopener noreferrer', () => {

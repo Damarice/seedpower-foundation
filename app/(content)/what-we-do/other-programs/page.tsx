@@ -96,7 +96,6 @@ export default function OtherProgramsPage() {
         headingId="other-programs-heading"
         title={COMPLEMENTARY_PROGRAMMES_TITLE}
         description="WASH, community outreach, and sustainable projects support healthier learning and a more resilient future."
-        action={{ href: '#wash', label: 'Explore WASH' }}
         imageLabel="Supporting programmes photography placeholder"
         imageSrc="/images/programmes/community-outreach-workshop.jpg"
         imageAlt="Community members take part in an outreach workshop."

@@ -61,7 +61,6 @@ export default function ImpactPage() {
         headingId="impact-heading"
         title="Our Impact"
         description="Education for children, especially children with special needs, is central to SeedPower Foundation’s work. Teacher development supports inclusive learning, while complementary programmes serve surrounding communities."
-        action={{ href: '#impact-areas-heading', label: 'Explore Impact Areas' }}
         imageLabel="Impact photography placeholder"
         imageSrc="/images/programmes/impact-classroom-learning.jpg"
         imageAlt="Pupils take part in a classroom lesson at a SeedPower education centre."
