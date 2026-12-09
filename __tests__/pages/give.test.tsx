@@ -1,5 +1,5 @@
 import React from 'react';
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import GivePage from '@/app/(content)/give/page';
 
@@ -17,6 +17,22 @@ describe('GivePage', () => {
     const h1s = screen.getAllByRole('heading', { level: 1 });
     expect(h1s).toHaveLength(1);
     expect(h1s[0]).toHaveTextContent('Give');
+  });
+
+  it('renders a photo-led hero with a direct donation action', () => {
+    render(<GivePage />);
+    const hero = screen.getByRole('region', { name: 'Give' });
+    expect(
+      within(hero).getByRole('img', {
+        name: 'A teacher supports pupils with classroom learning materials.',
+      })
+    ).toBeInTheDocument();
+    expect(
+      within(hero).getByRole('link', { name: 'Donate Now' })
+    ).toHaveAttribute(
+      'href',
+      '/give/donate'
+    );
   });
 
   it('links to /give/donate', () => {

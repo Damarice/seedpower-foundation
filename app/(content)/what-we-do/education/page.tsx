@@ -74,6 +74,7 @@ export default function EducationPage() {
         headingId="education-heading"
         title="Education"
         description="SeedPower’s Oyugis and Nyakach campuses provide education for vulnerable children, children at risk, and children with special needs."
+        action={{ href: '#campuses-heading', label: 'Our Campuses' }}
         imageLabel="SeedPower education campuses photography placeholder"
         imageSrc="/images/programmes/education-school-gathering.jpg"
         imageLoading="eager"
@@ -88,7 +89,7 @@ export default function EducationPage() {
               { id: 'teacher-development-heading', label: 'Teacher Development' },
             ]}
           />
-          <div className="mb-8 flex flex-col gap-6 tablet:mb-10 tablet:flex-row tablet:items-end tablet:justify-between">
+          <div className="mb-8 grid gap-6 tablet:mb-10 tablet:grid-cols-[1fr_auto] tablet:items-end">
             <Heading
               variant="h2"
               id="campuses-heading"
@@ -98,22 +99,26 @@ export default function EducationPage() {
             </Heading>
             <div className="grid grid-cols-2 gap-3 font-[var(--font-body)] text-[var(--color-text-secondary)] tablet:min-w-[360px] tablet:gap-4">
               <p className="mb-0 rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-bg-page)] px-4 py-3">
-                <strong className="mr-2 font-[var(--font-heading)] text-3xl leading-none text-[var(--color-brand)]">225</strong>
-                {' '}Oyugis students
+                <strong className="block font-[var(--font-heading)] text-3xl leading-none text-[var(--color-brand)] tablet:text-4xl">225</strong>
+                {' '}
+                <span className="text-sm">Oyugis students</span>
               </p>
               <p className="mb-0 rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-bg-page)] px-4 py-3">
-                <strong className="mr-2 font-[var(--font-heading)] text-3xl leading-none text-[var(--color-brand)]">185</strong>
-                {' '}Nyakach students
+                <strong className="block font-[var(--font-heading)] text-3xl leading-none text-[var(--color-brand)] tablet:text-4xl">185</strong>
+                {' '}
+                <span className="text-sm">Nyakach students</span>
               </p>
             </div>
           </div>
 
-          <div className="grid gap-6 desktop:grid-cols-2 desktop:gap-8">
+          <div className="grid gap-8 desktop:gap-12">
             {campuses.map((campus) => {
+              const imageOnRight = campus.id === 'nyakach';
+
               return (
                 <article
                   key={campus.id}
-                  className="overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-bg-page)] shadow-[var(--shadow-card)]"
+                  className="grid items-center gap-6 border-t border-[var(--color-border)] pt-8 first:border-t-0 first:pt-0 desktop:grid-cols-2 desktop:gap-14"
                 >
                   <ProgrammeImagePlaceholder
                     label={campus.imageLabel}
@@ -121,9 +126,9 @@ export default function EducationPage() {
                     imageAlt={campus.imageAlt}
                     imageSizes="(max-width: 767px) 100vw, 50vw"
                     imageLoading={campus.imageLoading}
-                    className="relative aspect-[16/10] w-full rounded-none"
+                    className={`relative aspect-[4/3] w-full rounded-[var(--radius-md)] ${imageOnRight ? 'desktop:order-2' : ''}`}
                   />
-                  <div className="p-5 tablet:p-6 desktop:p-7">
+                  <div className={imageOnRight ? 'desktop:order-1' : ''}>
                     <Heading
                       variant="h3"
                       className="mb-1 text-[var(--color-brand)]"
@@ -135,7 +140,7 @@ export default function EducationPage() {
                         {campus.subtitle}
                       </p>
                     )}
-                    <dl className="mb-5 grid grid-cols-2 gap-x-4 gap-y-3 border-y border-[var(--color-border)] py-4 desktop:grid-cols-3">
+                    <dl className="mb-5 grid grid-cols-2 gap-x-4 gap-y-3 border-y border-[var(--color-border)] py-4 tablet:grid-cols-3">
                       <div>
                         <dt className="font-[var(--font-body)] text-xs font-semibold uppercase tracking-wide text-[var(--color-text-secondary)]">
                           Established
@@ -152,7 +157,7 @@ export default function EducationPage() {
                           {campus.pupils}
                         </dd>
                       </div>
-                      <div className="col-span-2 desktop:col-span-1">
+                      <div className="col-span-2 tablet:col-span-1">
                         <dt className="font-[var(--font-body)] text-xs font-semibold uppercase tracking-wide text-[var(--color-text-secondary)]">
                           Location
                         </dt>
@@ -181,7 +186,14 @@ export default function EducationPage() {
         id="teacher-development"
       >
         <Container>
-          <div className="mb-10 grid gap-5 tablet:mb-12 desktop:grid-cols-[0.8fr_1.2fr] desktop:items-end desktop:gap-16">
+          <div className="mb-10 grid items-center gap-8 tablet:mb-12 desktop:grid-cols-2 desktop:gap-14">
+            <ProgrammeImagePlaceholder
+              label="Teacher development workshop"
+              imageSrc="/images/programmes/teacher-development-workshop.jpg"
+              imageAlt="Teachers participate in a teacher development workshop."
+              imageSizes="(max-width: 767px) 100vw, 50vw"
+              className="relative aspect-[4/3] w-full rounded-[var(--radius-md)]"
+            />
             <div>
               <p className="mb-2 font-[var(--font-body)] text-xs font-bold uppercase tracking-[0.16em] text-[var(--color-brand)]">
                 Inclusive education
@@ -189,17 +201,20 @@ export default function EducationPage() {
               <Heading
                 variant="h2"
                 id="teacher-development-heading"
-                className="text-[var(--color-text-primary)]"
+                className="mb-4 text-[var(--color-text-primary)]"
               >
                 Teacher Development
               </Heading>
+              <Text
+                variant="body-lg"
+                className="text-[var(--color-text-secondary)]"
+              >
+                In partnership with Little Light House USA and other like-minded
+                organizations, SeedPower equips teachers and community stakeholders
+                with the knowledge and practical skills needed to deliver inclusive,
+                holistic education that nurtures the unique potential of every child.
+              </Text>
             </div>
-            <Text variant="body-lg" className="max-w-[760px] text-[var(--color-text-secondary)]">
-              In partnership with Little Light House USA and other like-minded
-              organizations, SeedPower equips teachers and community stakeholders
-              with the knowledge and practical skills needed to deliver inclusive,
-              holistic education that nurtures the unique potential of every child.
-            </Text>
           </div>
 
           <div className="grid gap-5 desktop:grid-cols-2 desktop:gap-6">
@@ -212,11 +227,14 @@ export default function EducationPage() {
               </Heading>
               <Text variant="body-lg" className="text-[var(--color-text-secondary)]">
                 Through its partnership with Little Light House USA, SeedPower has
-                trained and empowered 3,238 education and community stakeholders
-                across all 47 counties in Kenya and beyond into East Africa. These
-                initiatives strengthen inclusive education practices, build
-                professional capacity and foster supportive learning environments
-                where every child can thrive.
+                trained and empowered{' '}
+                <strong className="font-[var(--font-heading)] text-2xl text-[var(--color-brand)]">
+                  3,238
+                </strong>{' '}
+                education and community stakeholders across all 47 counties in
+                Kenya and beyond into East Africa. These initiatives strengthen
+                inclusive education practices, build professional capacity and
+                foster supportive learning environments where every child can thrive.
               </Text>
             </div>
             <div className="flex items-center rounded-[var(--radius-lg)] border-l-4 border-[var(--color-brand)] bg-[var(--color-brand-surface)] p-6 tablet:p-8">

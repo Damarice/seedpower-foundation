@@ -7,6 +7,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ImpactStatsSection } from '@/components/sections/ImpactStatsSection';
 import {
+  ProgrammeImagePlaceholder,
   ProgrammePageCta,
   ProgrammePageHero,
 } from '@/components/sections/ProgrammePageSections';
@@ -40,11 +41,15 @@ const impactAreas = [
     title: 'Education',
     description:
       'Education centres in Oyugis and Nyakach serve vulnerable children, children at risk, and children with special needs. Teacher development with Little Light House USA supports inclusive education with teachers, parents, social workers, community leaders and community organisations.',
+    imageSrc: '/images/programmes/programme-education-card.jpg',
+    imageAlt: 'Two pupils read together in a classroom.',
     links: [{ label: 'Explore Education', href: '/what-we-do/education' }],
   },
   {
     title: COMPLEMENTARY_PROGRAMMES_TITLE,
     description: COMPLEMENTARY_PROGRAMMES_DESCRIPTION,
+    imageSrc: '/images/programmes/school-water-point.jpg',
+    imageAlt: 'Pupils collect water at a school water point.',
     links: [{ label: `Explore ${COMPLEMENTARY_PROGRAMMES_TITLE}`, href: '/what-we-do/other-programs' }],
   },
 ] as const;
@@ -56,6 +61,7 @@ export default function ImpactPage() {
         headingId="impact-heading"
         title="Our Impact"
         description="Education for children, especially children with special needs, is central to SeedPower Foundation’s work. Teacher development supports inclusive learning, while complementary programmes serve surrounding communities."
+        action={{ href: '#impact-areas-heading', label: 'Explore Impact Areas' }}
         imageLabel="Impact photography placeholder"
         imageSrc="/images/programmes/impact-classroom-learning.jpg"
         imageAlt="Pupils take part in a classroom lesson at a SeedPower education centre."
@@ -66,7 +72,7 @@ export default function ImpactPage() {
         stats={IMPACT_STATISTICS}
       />
 
-      <Section background="white" aria-labelledby="impact-areas-heading">
+      <Section background="soft" aria-labelledby="impact-areas-heading">
         <Container>
           <SectionJumpNav
             items={[
@@ -101,35 +107,40 @@ export default function ImpactPage() {
             </ButtonLink>
           </div>
 
-          <ul className="m-0 grid list-none grid-cols-1 gap-x-8 gap-y-10 p-0 tablet:grid-cols-2 desktop:grid-cols-3">
+          <ul className="m-0 grid list-none grid-cols-1 gap-6 p-0 tablet:grid-cols-2 tablet:gap-8">
             {impactAreas.map((area) => (
               <li
                 key={area.title}
-                className={`border-t border-[var(--color-border)] pt-5 ${
-                  area.title === 'Education'
-                    ? 'tablet:col-span-2 desktop:col-span-2'
-                    : ''
-                }`}
+                className="flex h-full flex-col overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-bg-page)] shadow-[var(--shadow-card)]"
               >
-                <Heading
-                  variant="h3"
-                  className="mb-3 text-[var(--color-text-primary)]"
-                >
-                  {area.title}
-                </Heading>
-                <Text variant="body" className="text-[var(--color-text-secondary)]">
-                  {area.description}
-                </Text>
-                <div className="mt-4 flex flex-col items-start gap-1">
-                  {area.links.map((link) => (
-                    <Link
-                      key={link.href}
-                      href={link.href}
-                      className="inline-flex min-h-11 items-center text-sm font-semibold text-[var(--color-brand)] underline decoration-[var(--color-brand)] underline-offset-4 transition-colors hover:text-[var(--color-brand-hover)] focus-visible:outline focus-visible:outline-[length:var(--focus-ring-width)] focus-visible:outline-[color:var(--focus-ring-color)] focus-visible:[outline-style:var(--focus-ring-style)] focus-visible:outline-offset-[var(--focus-ring-offset)]"
-                    >
-                      {link.label}
-                    </Link>
-                  ))}
+                <ProgrammeImagePlaceholder
+                  label={`${area.title} impact`}
+                  imageSrc={area.imageSrc}
+                  imageAlt={area.imageAlt}
+                  imageSizes="(max-width: 767px) 100vw, 50vw"
+                  className="relative aspect-[16/10] w-full"
+                />
+                <div className="flex flex-1 flex-col items-start p-5 tablet:p-7">
+                  <Heading
+                    variant="h3"
+                    className="mb-3 text-[var(--color-text-primary)]"
+                  >
+                    {area.title}
+                  </Heading>
+                  <Text variant="body" className="text-[var(--color-text-secondary)]">
+                    {area.description}
+                  </Text>
+                  <div className="mt-auto flex flex-col items-start gap-1 pt-4">
+                    {area.links.map((link) => (
+                      <Link
+                        key={link.href}
+                        href={link.href}
+                        className="inline-flex min-h-11 items-center text-sm font-semibold text-[var(--color-brand)] underline decoration-[var(--color-brand)] underline-offset-4 transition-colors hover:text-[var(--color-brand-hover)] focus-visible:outline focus-visible:outline-[length:var(--focus-ring-width)] focus-visible:outline-[color:var(--focus-ring-color)] focus-visible:[outline-style:var(--focus-ring-style)] focus-visible:outline-offset-[var(--focus-ring-offset)]"
+                      >
+                        {link.label}
+                      </Link>
+                    ))}
+                  </div>
                 </div>
               </li>
             ))}

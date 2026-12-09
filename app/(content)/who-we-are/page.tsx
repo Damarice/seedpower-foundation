@@ -242,7 +242,7 @@ export default function WhoWeArePage() {
       >
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-10 bg-[linear-gradient(90deg,rgba(20,32,15,0.42)_0%,rgba(20,32,15,0.2)_55%,rgba(20,32,15,0.08)_100%)]"
+          className="pointer-events-none absolute inset-0 z-10 bg-[linear-gradient(90deg,rgba(45,80,22,0.82)_0%,rgba(45,80,22,0.62)_55%,rgba(45,80,22,0.24)_100%)]"
         />
         <PhotoPlaceholder
           label="SeedPower community activities photography placeholder"
@@ -253,17 +253,17 @@ export default function WhoWeArePage() {
           position="bottom-right"
         />
         <Container>
-          <div className="relative z-20 w-full max-w-[620px] rounded-2xl border border-white/60 bg-white/95 p-6 text-[var(--color-text-primary)] shadow-[0_24px_70px_rgba(20,32,15,0.22)] backdrop-blur-md tablet:p-8 desktop:p-10">
+          <div className="relative z-20 max-w-[620px]">
             <Heading
               variant="hero"
               id="who-we-are-heading"
-              className="mb-4 text-[var(--color-brand)]"
+              className="mb-4 text-white"
             >
               Who We Are
             </Heading>
             <Text
               variant="body-lg"
-              className="max-w-[560px] text-[var(--color-text-secondary)]"
+              className="max-w-[560px] text-white/90"
             >
               Education for vulnerable children, especially children with
               special needs, is central to our work with young people and

@@ -197,9 +197,9 @@ export default function SuccessStoriesPage() {
 
       <Section background="warm" aria-labelledby="water-projects-heading">
         <Container>
-        <p className="mb-2 font-[var(--font-body)] text-xs font-bold uppercase tracking-[0.16em] text-[var(--color-brand)]">
-          Supporting programme · {COMPLEMENTARY_PROGRAMMES_TITLE}
-        </p>
+          <p className="mb-2 font-[var(--font-body)] text-xs font-bold uppercase tracking-[0.16em] text-[var(--color-brand)]">
+            Supporting programme · {COMPLEMENTARY_PROGRAMMES_TITLE}
+          </p>
           <Heading
             variant="h2"
             id="water-projects-heading"

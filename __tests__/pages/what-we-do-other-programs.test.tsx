@@ -1,5 +1,5 @@
 import React from 'react';
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import OtherProgramsPage from '@/app/(content)/what-we-do/other-programs/page';
 
@@ -15,6 +15,7 @@ describe('OtherProgramsPage', () => {
     expect(
       screen.getByRole('heading', { level: 1, name: 'Complementary Programmes' })
     ).toBeInTheDocument();
+    expect(screen.queryByText('What We Do', { exact: true })).not.toBeInTheDocument();
     expect(
       screen.getByText(/WASH, community outreach, and sustainable projects support healthier learning and a more resilient future/i)
     ).toBeInTheDocument();
@@ -33,6 +34,11 @@ describe('OtherProgramsPage', () => {
     expect(
       screen.getByRole('heading', { level: 2, name: 'Community Outreach Initiatives' })
     ).toBeInTheDocument();
+    expect(
+      within(
+        screen.getByRole('region', { name: 'Complementary Programmes' })
+      ).getByRole('link', { name: 'Explore WASH' })
+    ).toHaveAttribute('href', '#wash');
   });
 
   it('describes the guest house as a sustainability initiative', () => {

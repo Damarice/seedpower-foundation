@@ -1,5 +1,5 @@
 import React from 'react';
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import ContactPage, { metadata } from '@/app/(content)/contact/page';
 
@@ -17,6 +17,19 @@ describe('ContactPage', () => {
     const h1s = screen.getAllByRole('heading', { level: 1 });
     expect(h1s).toHaveLength(1);
     expect(h1s[0]).toHaveTextContent('Contact');
+  });
+
+  it('renders a photo-led hero action that jumps to the enquiry form', () => {
+    render(<ContactPage />);
+    const hero = screen.getByRole('region', { name: 'Contact' });
+    expect(
+      within(hero).getByRole('img', {
+        name: 'Community members take part in an outreach meeting.',
+      })
+    ).toBeInTheDocument();
+    expect(
+      within(hero).getByRole('link', { name: 'Send an Enquiry' })
+    ).toHaveAttribute('href', '#enquiry-form-heading');
   });
 
   it('renders WhatsApp link with exact confirmed URL', () => {

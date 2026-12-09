@@ -36,11 +36,15 @@ const volunteerAreas = [
     title: 'Education',
     description:
       'Help children learn at SeedPower’s campuses and contribute to teacher professional development and training.',
+    imageSrc: '/images/programmes/inclusive-classroom-support.jpg',
+    imageAlt: 'A teacher supports pupils with classroom learning materials.',
   },
   {
     title: COMPLEMENTARY_PROGRAMMES_TITLE,
     description:
       'Join SeedPower’s community and family outreach or volunteer at the Sustainable Food Project.',
+    imageSrc: '/images/programmes/community-outreach-workshop.jpg',
+    imageAlt: 'Community members take part in an outreach meeting.',
   },
 ] as const;
 
@@ -51,6 +55,10 @@ export default function VolunteerPage() {
         headingId="volunteer-page-heading"
         title="Volunteer"
         description="Share your time in children’s learning and teacher development, or contribute to community outreach and the Sustainable Food Project."
+        action={{
+          href: '#volunteer-areas-heading',
+          label: 'Ways to Volunteer',
+        }}
         imageLabel="Volunteer photography placeholder"
         imageSrc="/images/programmes/volunteer-outreach-session.jpg"
         imageAlt="Participants meet during a school-based outreach activity."
@@ -79,31 +87,43 @@ export default function VolunteerPage() {
           </div>
 
           <ol
-            className="m-0 list-none p-0"
+            className="m-0 grid list-none gap-6 p-0 tablet:grid-cols-2 tablet:gap-8"
             aria-label="Volunteering areas"
           >
             {volunteerAreas.map((area, index) => (
               <li
                 key={area.title}
-                className="grid gap-3 border-t border-[var(--color-border)] py-5 tablet:grid-cols-[0.8fr_1.2fr] tablet:items-center tablet:gap-10"
+                className="overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-bg-page)] shadow-[var(--shadow-card)]"
               >
-                <div className="flex items-start gap-4 tablet:gap-6">
-                  <span
-                    aria-hidden="true"
-                    className="pt-1 font-[var(--font-heading)] text-sm font-bold tracking-[0.12em] text-[var(--color-brand)]"
+                <ProgrammeImagePlaceholder
+                  label={`${area.title} volunteer photography`}
+                  imageSrc={area.imageSrc}
+                  imageAlt={area.imageAlt}
+                  imageSizes="(max-width: 767px) 100vw, 50vw"
+                  className="relative aspect-[16/10] w-full"
+                />
+                <div className="p-5 tablet:p-6">
+                  <div className="mb-3 flex items-center gap-3">
+                    <span
+                      aria-hidden="true"
+                      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--color-brand-surface)] font-[var(--font-heading)] text-sm font-bold text-[var(--color-brand)]"
+                    >
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
+                    <Heading
+                      variant="h3"
+                      className="mb-0 text-[var(--color-text-primary)]"
+                    >
+                      {area.title}
+                    </Heading>
+                  </div>
+                  <Text
+                    variant="body"
+                    className="text-[var(--color-text-secondary)]"
                   >
-                    {String(index + 1).padStart(2, '0')}
-                  </span>
-                  <Heading
-                    variant="h3"
-                    className="text-[var(--color-text-primary)]"
-                  >
-                    {area.title}
-                  </Heading>
+                    {area.description}
+                  </Text>
                 </div>
-                <Text variant="body" className="text-[var(--color-text-secondary)]">
-                  {area.description}
-                </Text>
               </li>
             ))}
           </ol>

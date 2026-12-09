@@ -2,7 +2,7 @@
  * Tests for the Impact Overview page — /impact
  */
 import React from 'react';
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import ImpactPage from '@/app/(content)/impact/page';
 
@@ -29,6 +29,16 @@ describe('ImpactPage', () => {
         name: 'Pupils take part in a classroom lesson at a SeedPower education centre.',
       })
     ).toBeInTheDocument();
+  });
+
+  it('links the hero to the impact areas', () => {
+    render(<ImpactPage />);
+    expect(screen.queryByText('Impact', { exact: true })).not.toBeInTheDocument();
+    expect(
+      within(screen.getByRole('region', { name: 'Our Impact' })).getByRole('link', {
+        name: 'Explore Impact Areas',
+      })
+    ).toHaveAttribute('href', '#impact-areas-heading');
   });
 
   it('renders the verified impact statistics without adding programme totals', () => {
@@ -67,6 +77,12 @@ describe('ImpactPage', () => {
     expect(
       screen.getByRole('link', { name: 'Explore Complementary Programmes' })
     ).toHaveAttribute('href', '/what-we-do/other-programs');
+    expect(
+      screen.getByRole('img', { name: 'Two pupils read together in a classroom.' })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('img', { name: 'Pupils collect water at a school water point.' })
+    ).toBeInTheDocument();
   });
 
   it('links to /impact/success-stories', () => {

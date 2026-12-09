@@ -39,6 +39,19 @@ describe('SponsorAChildPage', () => {
     expect(screen.getByText(/even a small contribution helps children get an education/i)).toBeInTheDocument();
   });
 
+  it('renders programme area photographs and a hero jump link', () => {
+    render(<SponsorAChildPage />);
+    expect(
+      screen.getByRole('link', { name: 'Explore Programme Areas' })
+    ).toHaveAttribute('href', '#programme-areas-heading');
+    expect(
+      screen.getByRole('img', { name: 'Two pupils read together in a classroom.' })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('img', { name: 'Pupils collect water at a school water point.' })
+    ).toBeInTheDocument();
+  });
+
   it('groups the original programme areas under Education and Complementary Programmes', () => {
     render(<SponsorAChildPage />);
     expect(screen.getByText(/early childhood through elementary level/i)).toBeInTheDocument();

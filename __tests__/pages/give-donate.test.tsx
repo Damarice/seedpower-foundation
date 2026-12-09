@@ -26,6 +26,22 @@ describe('DonatePage', () => {
     ).toBeInTheDocument();
   });
 
+  it('uses the verified outreach image in the photo-led hero', () => {
+    render(<DonatePage />);
+    const hero = screen.getByRole('region', { name: 'Donate' });
+    expect(
+      within(hero).getByRole('img', {
+        name: 'Community members receive relief food during an outreach.',
+      })
+    ).toBeInTheDocument();
+    expect(
+      within(hero).getByRole('link', { name: /donate to seedpower foundation/i })
+    ).toHaveAttribute(
+      'href',
+      'https://btgii.app.neoncrm.com/forms/seedpower'
+    );
+  });
+
   it('renders the verified donation impact messaging', () => {
     render(<DonatePage />);
     expect(

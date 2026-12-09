@@ -1,5 +1,5 @@
 import React from 'react';
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import WhatWeDoPage from '@/app/(content)/what-we-do/page';
 
@@ -31,6 +31,12 @@ describe('WhatWeDoPage', () => {
 
   it('renders a photo-led hero with a link to Education', () => {
     render(<WhatWeDoPage />);
+    expect(
+      within(screen.getByRole('region', { name: 'What We Do' })).queryByText(
+        'Our Programmes',
+        { exact: true }
+      )
+    ).not.toBeInTheDocument();
     expect(
       screen.getByRole('img', {
         name: 'SeedPower students and community members gather at a school campus.',

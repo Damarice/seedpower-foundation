@@ -35,6 +35,7 @@ import { SectionJumpNav } from '@/components/layout/SectionJumpNav';
 import { Heading, Text } from '@/components/ui/Typography';
 import { ExternalLink } from '@/components/primitives/ExternalLink';
 import { ContactForm } from '@/components/forms/ContactForm';
+import { ProgrammePageHero } from '@/components/sections/ProgrammePageSections';
 
 export const metadata: Metadata = {
   title: 'Contact',
@@ -53,27 +54,15 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <>
-      <Section
-        background="brand"
-        aria-labelledby="contact-heading"
-        className="py-10 tablet:py-12 desktop:py-14"
-      >
-        <Container variant="wide">
-          <div className="grid gap-4 tablet:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] tablet:items-end tablet:gap-10">
-            <Heading
-              variant="hero"
-              id="contact-heading"
-              className="text-white"
-            >
-              Contact
-            </Heading>
-            <Text variant="body-lg" className="max-w-[680px] text-white/90">
-              We would love to hear from you. Send us a message using the form
-              below, or connect with us on WhatsApp or Facebook.
-            </Text>
-          </div>
-        </Container>
-      </Section>
+      <ProgrammePageHero
+        headingId="contact-heading"
+        title="Contact"
+        description="We would love to hear from you. Send us a message using the form below, or connect with us on WhatsApp or Facebook."
+        action={{ href: '#enquiry-form-heading', label: 'Send an Enquiry' }}
+        imageLabel="SeedPower community outreach photography"
+        imageSrc="/images/programmes/community-outreach-workshop.jpg"
+        imageAlt="Community members take part in an outreach meeting."
+      />
 
       <Section background="white" aria-labelledby="contact-channels-heading">
         <Container>

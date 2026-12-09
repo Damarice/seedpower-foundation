@@ -64,8 +64,6 @@ export default function WhatWeDoPage() {
       <ProgrammePageHero
         headingId="what-we-do-heading"
         title="What We Do"
-        panel
-        eyebrow="Our Programmes"
         description="We work with children and schools to strengthen access to inclusive learning, particularly for children with special needs. Teacher development is part of this Education work. WASH, the Food Project and community outreach complement it."
         action={{ href: '/what-we-do/education', label: 'Explore Education' }}
         imageLabel="SeedPower education and community programmes"

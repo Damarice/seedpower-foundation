@@ -11,7 +11,7 @@
  *   - axe accessibility check
  */
 import React from 'react';
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import VolunteerPage from '@/app/(content)/get-involved/volunteer/page';
 
@@ -52,6 +52,24 @@ describe('VolunteerPage', () => {
         screen.getByRole('heading', { level: 3, name: area })
       ).toBeInTheDocument();
     }
+  });
+
+  it('offers a hero jump link and photographs for both volunteer areas', () => {
+    render(<VolunteerPage />);
+    const hero = screen.getByRole('region', { name: 'Volunteer' });
+    expect(
+      within(hero).getByRole('link', { name: 'Ways to Volunteer' })
+    ).toHaveAttribute('href', '#volunteer-areas-heading');
+    expect(
+      screen.getByRole('img', {
+        name: 'A teacher supports pupils with classroom learning materials.',
+      })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('img', {
+        name: 'Community members take part in an outreach meeting.',
+      })
+    ).toBeInTheDocument();
   });
 
   it('renders two volunteering areas in an accessible list', () => {

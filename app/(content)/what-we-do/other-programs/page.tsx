@@ -96,12 +96,13 @@ export default function OtherProgramsPage() {
         headingId="other-programs-heading"
         title={COMPLEMENTARY_PROGRAMMES_TITLE}
         description="WASH, community outreach, and sustainable projects support healthier learning and a more resilient future."
+        action={{ href: '#wash', label: 'Explore WASH' }}
         imageLabel="Supporting programmes photography placeholder"
         imageSrc="/images/programmes/community-outreach-workshop.jpg"
         imageAlt="Community members take part in an outreach workshop."
       />
 
-      <Section background="white" aria-labelledby="wash-heading" id="wash">
+      <Section background="soft" aria-labelledby="wash-heading" id="wash">
         <Container>
           <SectionJumpNav
             items={[
@@ -142,11 +143,11 @@ export default function OtherProgramsPage() {
             />
           </div>
 
-          <ul className="m-0 list-none p-0">
+          <ul className="m-0 grid list-none gap-4 p-0">
             {campusWater.map((campus) => (
               <li
                 key={campus.id}
-                className="grid gap-6 border-t border-[var(--color-border)] py-7 tablet:grid-cols-[0.8fr_1.2fr] tablet:items-center tablet:gap-10 tablet:py-9"
+                className="grid gap-5 rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-bg-page)] p-5 tablet:grid-cols-[0.8fr_1.2fr] tablet:items-center tablet:gap-10 tablet:p-7"
               >
                 <div>
                   <Heading
@@ -162,16 +163,16 @@ export default function OtherProgramsPage() {
                     {campus.description}
                   </Text>
                 </div>
-                <dl className="m-0 grid grid-cols-2 gap-5">
+                <dl className="m-0 grid grid-cols-2 gap-3">
                   {campus.measures.map((measure) => (
                     <div
                       key={measure.label}
-                      className="border-l-2 border-[var(--color-brand)] pl-4"
+                      className="rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-bg-soft)] p-4"
                     >
-                      <dt className="mb-1 font-[var(--font-body)] text-sm text-[var(--color-text-secondary)]">
+                      <dt className="mb-2 font-[var(--font-body)] text-xs font-semibold uppercase tracking-wide text-[var(--color-text-secondary)]">
                         {measure.label}
                       </dt>
-                      <dd className="m-0 font-[var(--font-heading)] text-3xl font-bold text-[var(--color-text-primary)]">
+                      <dd className="m-0 font-[var(--font-heading)] text-3xl font-bold leading-none text-[var(--color-brand)] tablet:text-4xl">
                         {measure.value}
                       </dd>
                     </div>
@@ -181,10 +182,10 @@ export default function OtherProgramsPage() {
             ))}
           </ul>
 
-          <div className="mt-4 grid gap-4 border-t border-[var(--color-border)] pt-6 tablet:grid-cols-[0.8fr_1.2fr] tablet:gap-10">
+          <div className="mt-8 grid gap-4 rounded-[var(--radius-md)] border-l-4 border-[var(--color-brand)] bg-[var(--color-brand-surface)] p-5 tablet:grid-cols-[0.8fr_1.2fr] tablet:items-center tablet:gap-10 tablet:p-7">
             <Heading
               variant="h3"
-              className="text-[var(--color-text-primary)]"
+              className="mb-0 text-[var(--color-text-primary)]"
             >
               Hygiene education
             </Heading>
@@ -200,7 +201,7 @@ export default function OtherProgramsPage() {
       </Section>
 
       <Section
-        background="warm"
+        background="white"
         aria-labelledby="food-project-heading"
         id="food-project"
       >
@@ -265,7 +266,7 @@ export default function OtherProgramsPage() {
       </Section>
 
       <Section
-        background="white"
+        background="warm"
         aria-labelledby="guest-house-heading"
         id="guest-house"
       >
@@ -273,9 +274,9 @@ export default function OtherProgramsPage() {
           <div className="grid items-center gap-8 tablet:grid-cols-2 tablet:gap-10 desktop:gap-16">
             <ProgrammeImagePlaceholder
               label="Guest house construction photography placeholder"
-              className="relative aspect-[4/3] w-full rounded-[var(--radius-md)]"
+              className="relative aspect-[4/3] w-full rounded-[var(--radius-md)] desktop:order-2"
             />
-            <div>
+            <div className="desktop:order-1">
               <Heading
                 variant="h2"
                 id="guest-house-heading"
@@ -316,7 +317,14 @@ export default function OtherProgramsPage() {
       >
         <Container>
           <div className="mb-8 grid items-center gap-8 tablet:grid-cols-2 tablet:gap-10 desktop:mb-10 desktop:gap-16">
-            <div>
+            <ProgrammeImagePlaceholder
+              label="Community outreach photography placeholder"
+              imageSrc="/images/programmes/outreach-food-distribution.jpg"
+              imageAlt="A community member receives food during an outreach."
+              imageSizes="(max-width: 767px) 100vw, 50vw"
+              className="relative aspect-[4/3] w-full rounded-[var(--radius-md)] desktop:order-1"
+            />
+            <div className="desktop:order-2">
               <Heading
                 variant="h2"
                 id="community-outreach-heading"
@@ -334,13 +342,6 @@ export default function OtherProgramsPage() {
                 regions such as Turkana.
               </Text>
             </div>
-            <ProgrammeImagePlaceholder
-              label="Community outreach photography placeholder"
-              imageSrc="/images/programmes/outreach-food-distribution.jpg"
-              imageAlt="A community member receives food during an outreach."
-              imageSizes="(max-width: 767px) 100vw, 50vw"
-              className="relative aspect-[4/3] w-full rounded-[var(--radius-md)]"
-            />
           </div>
 
           <Text
@@ -353,13 +354,13 @@ export default function OtherProgramsPage() {
           </Text>
 
           <ul
-            className="m-0 grid list-none gap-x-10 p-0 tablet:grid-cols-2"
+            className="m-0 grid list-none gap-4 p-0 tablet:grid-cols-2"
             aria-label="Community outreach initiatives"
           >
             {outreachInitiatives.map((initiative) => (
               <li
                 key={initiative.id}
-                className="border-t border-[var(--color-border)] py-5"
+                className="rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-bg-soft)] p-5"
               >
                 <Heading
                   variant="h3"

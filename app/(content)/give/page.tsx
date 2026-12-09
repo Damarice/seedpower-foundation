@@ -18,6 +18,10 @@ import { Container } from '@/components/layout/Container';
 import { SectionJumpNav } from '@/components/layout/SectionJumpNav';
 import { Heading, Text } from '@/components/ui/Typography';
 import { ButtonLink } from '@/components/ui/ButtonLink';
+import {
+  ProgrammeImagePlaceholder,
+  ProgrammePageHero,
+} from '@/components/sections/ProgrammePageSections';
 
 export const metadata: Metadata = {
   title: 'Give',
@@ -36,23 +40,15 @@ export const metadata: Metadata = {
 export default function GivePage() {
   return (
     <>
-      {/* Page header */}
-      <Section background="soft" aria-labelledby="give-heading">
-        <Container variant="narrow">
-          <Heading
-            variant="h1"
-            id="give-heading"
-            className="text-[var(--color-text-primary)] mb-4"
-          >
-            Give
-          </Heading>
-          <Text variant="body-lg" className="text-[var(--color-text-primary)]">
-            Education for vulnerable children is SeedPower Foundation’s
-            primary work. Your generosity supports children’s learning and
-            the programmes that serve their families and communities.
-          </Text>
-        </Container>
-      </Section>
+      <ProgrammePageHero
+        headingId="give-heading"
+        title="Give"
+        description="Education for vulnerable children is SeedPower Foundation’s primary work. Your generosity supports children’s learning and the programmes that serve their families and communities."
+        action={{ href: '/give/donate', label: 'Donate Now' }}
+        imageLabel="Giving supports SeedPower education"
+        imageSrc="/images/programmes/inclusive-classroom-support.jpg"
+        imageAlt="A teacher supports pupils with classroom learning materials."
+      />
 
       {/* Giving pathways */}
       <Section background="white" aria-labelledby="pathways-heading">
@@ -77,72 +73,68 @@ export default function GivePage() {
             Choose the giving pathway that works best for you.
           </Text>
 
-          {/* Three pathway cards in a horizontal grid at desktop */}
-          <div className="grid grid-cols-1 tablet:grid-cols-2 desktop:grid-cols-3 gap-6 tablet:gap-8">
+          <div className="grid grid-cols-1 items-stretch gap-6 tablet:grid-cols-2 tablet:gap-8 desktop:grid-cols-3">
+            <article className="flex flex-col overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-bg-page)] shadow-[var(--shadow-card)]">
+              <ProgrammeImagePlaceholder
+                label="Community members receive relief food during an outreach"
+                imageSrc="/images/programmes/community-food-assistance.jpg"
+                imageAlt="Community members receive relief food during an outreach."
+                imageSizes="(max-width: 767px) 100vw, (max-width: 1279px) 50vw, 33vw"
+                className="relative aspect-[16/10] w-full"
+              />
+              <div className="flex flex-1 flex-col items-start p-6">
+                <Heading variant="h3" className="mb-3 text-[var(--color-brand)]">
+                  Donate
+                </Heading>
+                <Text variant="body" className="mb-5 flex-1 text-[var(--color-text-primary)]">
+                  Make a one-time or recurring donation to support education
+                  for children and the programmes that complement this work.
+                  Every amount counts.
+                </Text>
+                <ButtonLink href="/give/donate" variant="primary" size="default">
+                  Donate Now
+                </ButtonLink>
+              </div>
+            </article>
 
-            {/* Donate */}
-            <div
-              className="group p-6 bg-[var(--color-bg-soft)] border border-transparent rounded-[var(--radius-md)]
-                         flex flex-col gap-4 transition-[transform,box-shadow,border-color] duration-[var(--transition-std)]
-                         [@media(hover:hover)]:hover:-translate-y-0.5 [@media(hover:hover)]:hover:shadow-[var(--shadow-card)]
-                         [@media(hover:hover)]:hover:border-[var(--color-brand)]/20 motion-reduce:transition-none"
-            >
-              <Heading variant="h3" className="text-[var(--color-brand)]">
-                Donate
-              </Heading>
-              <Text variant="body" className="text-[var(--color-text-primary)] flex-1">
-                Make a one-time or recurring donation to support education
-                for children and the programmes that complement this work.
-                Every amount counts.
-              </Text>
-              <ButtonLink href="/give/donate" variant="primary" size="default">
-                Donate Now
-              </ButtonLink>
-            </div>
+            <article className="flex flex-col overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-bg-page)] shadow-[var(--shadow-card)]">
+              <ProgrammeImagePlaceholder
+                label="Pupils presenting their learning materials in a classroom"
+                imageSrc="/images/programmes/sponsored-students-classroom.jpg"
+                imageAlt="Pupils present their learning materials in a classroom."
+                imageSizes="(max-width: 767px) 100vw, (max-width: 1279px) 50vw, 33vw"
+                className="relative aspect-[16/10] w-full"
+              />
+              <div className="flex flex-1 flex-col items-start p-6">
+                <Heading variant="h3" className="mb-3 text-[var(--color-brand)]">
+                  Sponsor a Child
+                </Heading>
+                <Text variant="body" className="mb-5 flex-1 text-[var(--color-text-primary)]">
+                  Support a child&apos;s access to education at one of
+                  SeedPower Foundation&apos;s campuses through the child
+                  sponsorship programme.
+                </Text>
+                <ButtonLink
+                  href="/get-involved/sponsor-a-child"
+                  variant="ghost"
+                  size="default"
+                  aria-label="Learn more about Sponsor a Child"
+                >
+                  Learn More
+                </ButtonLink>
+              </div>
+            </article>
 
-            {/* Sponsor a Child */}
-            <div
-              className="group p-6 bg-[var(--color-bg-soft)] border border-transparent rounded-[var(--radius-md)]
-                         flex flex-col gap-4 transition-[transform,box-shadow,border-color] duration-[var(--transition-std)]
-                         [@media(hover:hover)]:hover:-translate-y-0.5 [@media(hover:hover)]:hover:shadow-[var(--shadow-card)]
-                         [@media(hover:hover)]:hover:border-[var(--color-brand)]/20 motion-reduce:transition-none"
-            >
-              <Heading variant="h3" className="text-[var(--color-brand)]">
-                Sponsor a Child
-              </Heading>
-              <Text variant="body" className="text-[var(--color-text-primary)] flex-1">
-                Support a child&apos;s access to education at one of
-                SeedPower Foundation&apos;s campuses through the child
-                sponsorship programme.
-              </Text>
-              <ButtonLink
-                href="/get-involved/sponsor-a-child"
-                variant="ghost"
-                size="default"
-                aria-label="Learn more about Sponsor a Child"
-              >
-                Learn More
-              </ButtonLink>
-            </div>
-
-            {/* Events — conditional, not yet available */}
-            <div
-              className="p-5 border border-[var(--color-border)]
-                         rounded-[var(--radius-md)] flex flex-col gap-3"
-            >
-              <Heading
-                variant="h3"
-                className="text-[var(--color-text-secondary)]"
-              >
+            <article className="flex flex-col rounded-[var(--radius-lg)] border border-dashed border-[var(--color-border)] bg-[var(--color-bg-soft)] p-6">
+              <Heading variant="h3" className="mb-3 text-[var(--color-text-secondary)]">
                 Events
               </Heading>
-              <Text variant="body-sm" className="text-[var(--color-text-secondary)] flex-1">
+              <Text variant="body-sm" className="text-[var(--color-text-secondary)]">
                 SeedPower Foundation hosts fundraising events to support
                 education and complementary programmes. Event details will be
                 published here when confirmed.
               </Text>
-            </div>
-
+            </article>
           </div>
         </Container>
       </Section>

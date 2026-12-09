@@ -30,6 +30,7 @@ import { SectionJumpNav } from '@/components/layout/SectionJumpNav';
 import { Heading, Text } from '@/components/ui/Typography';
 import { ExternalLink } from '@/components/primitives/ExternalLink';
 import { ButtonLink } from '@/components/ui/ButtonLink';
+import { ProgrammeImagePlaceholder } from '@/components/sections/ProgrammePageSections';
 
 export const metadata: Metadata = {
   title: 'Donate',
@@ -58,32 +59,34 @@ export default function DonatePage() {
       <Section
         background="brand"
         aria-labelledby="donate-heading"
-        className="py-10 tablet:py-12 desktop:py-14"
+        className="relative isolate flex min-h-[360px] items-center overflow-hidden py-12 tablet:min-h-[420px] tablet:py-16 desktop:min-h-[460px] desktop:py-20"
       >
+        <ProgrammeImagePlaceholder
+          label="Donation support for SeedPower communities"
+          imageSrc="/images/programmes/community-food-assistance.jpg"
+          imageAlt="Community members receive relief food during an outreach."
+          imageLoading="eager"
+          className="absolute inset-0 z-0 rounded-none"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-10 bg-[linear-gradient(90deg,rgba(45,80,22,0.82)_0%,rgba(45,80,22,0.62)_55%,rgba(45,80,22,0.24)_100%)]"
+        />
         <Container>
-          <div className="flex flex-col items-start gap-6 tablet:flex-row tablet:items-center tablet:justify-between tablet:gap-10">
-            <div className="max-w-[680px]">
-              <Heading
-                variant="hero"
-                id="donate-heading"
-                className="mb-3 text-white"
-              >
-                Donate
-              </Heading>
-              <Text variant="body-lg" className="max-w-[620px] text-white/90">
-                A cheerful giver will change the world in a special way.
-              </Text>
-            </div>
+          <div className="relative z-20 max-w-[680px]">
+            <Heading
+              variant="hero"
+              id="donate-heading"
+              className="mb-4 text-white"
+            >
+              Donate
+            </Heading>
+            <Text variant="body-lg" className="max-w-[620px] text-white/90">
+              A cheerful giver will change the world in a special way.
+            </Text>
             <ExternalLink
               href="https://btgii.app.neoncrm.com/forms/seedpower"
-              className={[
-                'inline-flex min-h-[var(--touch-target-min)] shrink-0 items-center justify-center',
-                'rounded-[var(--radius-sm)] bg-white px-6 py-3 text-base font-semibold text-[var(--color-brand)]',
-                'no-underline transition-colors duration-[var(--transition-std)]',
-                'hover:bg-white/90 active:bg-white/80',
-                'focus-visible:outline focus-visible:outline-2 focus-visible:outline-white',
-                'focus-visible:outline-offset-[var(--focus-ring-offset)]',
-              ].join(' ')}
+              className="mt-6 inline-flex min-h-[var(--touch-target-min)] items-center justify-center rounded-full border border-white px-6 py-3 text-base font-semibold text-white no-underline transition-colors duration-[var(--transition-std)] hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-[var(--focus-ring-offset)]"
               aria-label="Donate to SeedPower Foundation via our secure giving platform (opens in new tab)"
             >
               Donate Now

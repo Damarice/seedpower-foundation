@@ -1,5 +1,5 @@
 import React from 'react';
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import EducationPage from '@/app/(content)/what-we-do/education/page';
 
@@ -21,6 +21,7 @@ describe('EducationPage', () => {
 
   it('renders the programme hero with its education photograph', () => {
     render(<EducationPage />);
+    expect(screen.queryByText('What We Do', { exact: true })).not.toBeInTheDocument();
     expect(
       screen.getByText(/SeedPower’s Oyugis and Nyakach campuses provide education/i)
     ).toBeInTheDocument();
@@ -30,6 +31,11 @@ describe('EducationPage', () => {
     });
     expect(heroImage).toBeInTheDocument();
     expect(heroImage).toHaveAttribute('loading', 'eager');
+    expect(
+      within(screen.getByRole('region', { name: 'Education' })).getByRole('link', {
+        name: 'Our Campuses',
+      })
+    ).toHaveAttribute('href', '#campuses-heading');
   });
 
   it('renders both campus H3 headings', () => {
@@ -69,13 +75,30 @@ describe('EducationPage', () => {
     ).toBeInTheDocument();
   });
 
+  it('renders a teacher development photograph', () => {
+    render(<EducationPage />);
+    expect(
+      screen.getByRole('img', {
+        name: 'Teachers participate in a teacher development workshop.',
+      })
+    ).toBeInTheDocument();
+  });
+
   it('includes teacher development within the Education page', () => {
     render(<EducationPage />);
     expect(
       screen.getByRole('heading', { level: 2, name: 'Teacher Development' })
     ).toBeInTheDocument();
     expect(screen.getAllByText(/Little Light House USA/i)).toHaveLength(2);
-    expect(screen.getByText(/trained and empowered 3,238 education and community stakeholders/i)).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        (_, element) =>
+          element?.tagName === 'P' &&
+          element.textContent?.includes(
+            'trained and empowered 3,238 education and community stakeholders'
+          ) === true
+      )
+    ).toBeInTheDocument();
     expect(screen.getByText(/The training brings together key stakeholders across the inclusive education ecosystem/i)).toBeInTheDocument();
     expect(screen.queryByText('Kisumu, Kenya')).not.toBeInTheDocument();
   });

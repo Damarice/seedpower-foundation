@@ -47,6 +47,10 @@ export default function SponsorAChildPage() {
         headingId="sponsor-heading"
         title="Sponsor a Child"
         description="Support a child’s access to education through SeedPower Foundation’s sponsorship programme."
+        action={{
+          href: '#programme-areas-heading',
+          label: 'Explore Programme Areas',
+        }}
         imageLabel="SeedPower education photography placeholder"
         imageSrc="/images/programmes/sponsored-students-classroom.jpg"
         imageAlt="Pupils present their learning materials in a classroom."
@@ -100,48 +104,74 @@ export default function SponsorAChildPage() {
               Complementary programmes support learners and their communities.
             </Text>
           </div>
-          <div className="grid gap-8 desktop:grid-cols-3 desktop:gap-10">
-            <article className="border-t border-[var(--color-border)] pt-5 desktop:col-span-2">
-              <Heading
-                variant="h3"
-                className="mb-3 text-[var(--color-brand)]"
-              >
-                Education
-              </Heading>
-              <ul className="m-0 list-none p-0">
-                {educationAreas.map((area) => (
-                  <li
-                    key={area}
-                    className="border-t border-[var(--color-border)] py-4 font-[var(--font-body)] text-[length:var(--text-body)] leading-[var(--text-body--lh)] text-[var(--color-text-secondary)]"
-                  >
-                    {area}
-                  </li>
-                ))}
-              </ul>
-              <ButtonLink href="/what-we-do/education" variant="ghost" size="sm">
-                Explore Education
-              </ButtonLink>
+          <div className="grid gap-6 tablet:grid-cols-2 desktop:gap-8">
+            <article className="overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-bg-page)] shadow-[var(--shadow-card)]">
+              <ProgrammeImagePlaceholder
+                label="Education programme photography"
+                imageSrc="/images/programmes/programme-education-card.jpg"
+                imageAlt="Two pupils read together in a classroom."
+                imageSizes="(max-width: 767px) 100vw, 50vw"
+                className="relative aspect-[16/10] w-full"
+              />
+              <div className="p-5 tablet:p-7">
+                <Heading
+                  variant="h3"
+                  className="mb-3 text-[var(--color-brand)]"
+                >
+                  Education
+                </Heading>
+                <ul className="m-0 mb-5 list-none p-0">
+                  {educationAreas.map((area) => (
+                    <li
+                      key={area}
+                      className="border-t border-[var(--color-border)] py-4 font-[var(--font-body)] text-[length:var(--text-body)] leading-[var(--text-body--lh)] text-[var(--color-text-secondary)]"
+                    >
+                      {area}
+                    </li>
+                  ))}
+                </ul>
+                <ButtonLink
+                  href="/what-we-do/education"
+                  variant="ghost"
+                  size="sm"
+                >
+                  Explore Education
+                </ButtonLink>
+              </div>
             </article>
-            <article className="border-t border-[var(--color-border)] pt-5">
-              <Heading
-                variant="h3"
-                className="mb-3 text-[var(--color-text-primary)]"
-              >
-                {COMPLEMENTARY_PROGRAMMES_TITLE}
-              </Heading>
-              <ul className="m-0 list-none p-0">
-                {otherProgramAreas.map((area) => (
-                  <li
-                    key={area}
-                    className="border-t border-[var(--color-border)] py-4 font-[var(--font-body)] text-[length:var(--text-body)] leading-[var(--text-body--lh)] text-[var(--color-text-secondary)]"
-                  >
-                    {area}
-                  </li>
-                ))}
-              </ul>
-              <ButtonLink href="/what-we-do/other-programs" variant="ghost" size="sm">
-                Explore {COMPLEMENTARY_PROGRAMMES_TITLE}
-              </ButtonLink>
+            <article className="overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-bg-page)] shadow-[var(--shadow-card)]">
+              <ProgrammeImagePlaceholder
+                label="Complementary programmes photography"
+                imageSrc="/images/programmes/school-water-point.jpg"
+                imageAlt="Pupils collect water at a school water point."
+                imageSizes="(max-width: 767px) 100vw, 50vw"
+                className="relative aspect-[16/10] w-full"
+              />
+              <div className="p-5 tablet:p-7">
+                <Heading
+                  variant="h3"
+                  className="mb-3 text-[var(--color-text-primary)]"
+                >
+                  {COMPLEMENTARY_PROGRAMMES_TITLE}
+                </Heading>
+                <ul className="m-0 mb-5 list-none p-0">
+                  {otherProgramAreas.map((area) => (
+                    <li
+                      key={area}
+                      className="border-t border-[var(--color-border)] py-4 font-[var(--font-body)] text-[length:var(--text-body)] leading-[var(--text-body--lh)] text-[var(--color-text-secondary)]"
+                    >
+                      {area}
+                    </li>
+                  ))}
+                </ul>
+                <ButtonLink
+                  href="/what-we-do/other-programs"
+                  variant="ghost"
+                  size="sm"
+                >
+                  Explore {COMPLEMENTARY_PROGRAMMES_TITLE}
+                </ButtonLink>
+              </div>
             </article>
           </div>
         </Container>
