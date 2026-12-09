@@ -13,7 +13,7 @@
  *   - axe accessibility check.
  */
 import React from 'react';
-import { render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import HomePage from '@/app/page';
 
@@ -108,9 +108,10 @@ describe('HomePage', () => {
     ).toBeInTheDocument();
   });
 
-  it('renders both verified story headlines', () => {
+  it('slides between both verified story headlines', () => {
     render(<HomePage />);
     expect(screen.getByRole('heading', { level: 3, name: 'Growing Across Two Campuses' })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Next story' }));
     expect(screen.getByRole('heading', { level: 3, name: 'Bringing Clean Water Closer' })).toBeInTheDocument();
   });
 
@@ -122,11 +123,15 @@ describe('HomePage', () => {
 
   it('uses the existing programme and success stories routes', () => {
     render(<HomePage />);
-    expect(screen.getAllByRole('link', { name: 'Explore Story' })).toHaveLength(2);
-    expect(screen.getAllByRole('link', { name: 'Explore Story' }).map((link) => link.getAttribute('href'))).toEqual([
-      '/what-we-do/education',
-      '/what-we-do/other-programs#wash',
-    ]);
+    expect(screen.getByRole('link', { name: 'Explore Story' })).toHaveAttribute(
+      'href',
+      '/what-we-do/education'
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Next story' }));
+    expect(screen.getByRole('link', { name: 'Explore Story' })).toHaveAttribute(
+      'href',
+      '/what-we-do/other-programs#wash'
+    );
     expect(screen.getByRole('link', { name: 'View All Stories' })).toHaveAttribute('href', '/impact/success-stories');
   });
 
