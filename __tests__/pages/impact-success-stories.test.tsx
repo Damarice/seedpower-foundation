@@ -54,6 +54,9 @@ describe('SuccessStoriesPage', () => {
 
   it('renders documented programme outcomes without unverified timeframes', () => {
     render(<SuccessStoriesPage />);
+    expect(screen.getByText('679')).toBeInTheDocument();
+    expect(screen.getByText(/offered free dental check-ups to 360 SeedPower students and community members/i)).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 3, name: 'Drumright Medical Team' })).toBeInTheDocument();
     expect(screen.getByText('1,738')).toBeInTheDocument();
     expect(screen.getByText('500+')).toBeInTheDocument();
     expect(screen.getByText('100')).toBeInTheDocument();

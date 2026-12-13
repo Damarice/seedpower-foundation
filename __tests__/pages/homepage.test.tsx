@@ -49,6 +49,8 @@ describe('HomePage', () => {
     expect(within(impact).getByText('Oyugis Campus Students')).toBeInTheDocument();
     expect(within(impact).getByText('185', { selector: '.sr-only' })).toBeInTheDocument();
     expect(within(impact).getByText('GF Campus, Nyakach Students')).toBeInTheDocument();
+    expect(within(impact).getByText('679', { selector: '.sr-only' })).toBeInTheDocument();
+    expect(within(impact).getByText('Drumright Medical Team in Partnership with Kisumu County and Homabay County')).toBeInTheDocument();
     expect(within(impact).queryByText('Educators Trained')).not.toBeInTheDocument();
     expect(within(impact).getByText('2018', { selector: '.sr-only' })).toBeInTheDocument();
     expect(within(impact).queryByText(/women/i)).not.toBeInTheDocument();

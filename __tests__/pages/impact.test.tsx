@@ -43,6 +43,7 @@ describe('ImpactPage', () => {
     render(<ImpactPage />);
     expect(screen.getByTestId('impact-counter-225')).toHaveTextContent('225');
     expect(screen.getByTestId('impact-counter-185')).toHaveTextContent('185');
+    expect(screen.getByTestId('impact-counter-679')).toHaveTextContent('679');
     expect(screen.getByTestId('impact-counter-2018')).toHaveTextContent('2018');
     expect(screen.queryByTestId('impact-counter-1738')).not.toBeInTheDocument();
     expect(
@@ -50,6 +51,9 @@ describe('ImpactPage', () => {
     ).toBeInTheDocument();
     expect(
       screen.getByText('GF Campus, Nyakach Students')
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText('Drumright Medical Team in Partnership with Kisumu County and Homabay County')
     ).toBeInTheDocument();
     expect(
       screen.getByText('Year Founded')

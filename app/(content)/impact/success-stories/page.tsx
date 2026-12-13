@@ -49,6 +49,13 @@ const campusWaterProjects = [
 
 const milestones = [
   {
+    figure: '679',
+    label: 'patients served',
+    title: 'Drumright Medical Team',
+    description:
+      'A team of eight from Drumright, in partnership with Kisumu County and Homabay County, provided free dental and medical care to 679 patients in the communities of Oyugis and Nyakach. The team offered free dental check-ups to 360 SeedPower students and community members, taught dental hygiene, performed tooth extractions, and provided dental hygiene supplies to support lasting oral health.',
+  },
+  {
     figure: '1,738',
     label: 'individuals reached',
     title: 'Education: Teacher Development',

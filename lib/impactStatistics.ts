@@ -10,6 +10,10 @@ export const IMPACT_STATISTICS: ImpactCardProps[] = [
     label: 'GF Campus, Nyakach Students',
   },
   {
+    figure: '679',
+    label: 'Drumright Medical Team in Partnership with Kisumu County and Homabay County',
+  },
+  {
     figure: '2018',
     label: 'Year Founded',
   },
