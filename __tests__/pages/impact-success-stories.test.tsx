@@ -59,11 +59,14 @@ describe('SuccessStoriesPage', () => {
     expect(screen.getByRole('heading', { level: 3, name: 'Drumright Medical Team' })).toBeInTheDocument();
     expect(screen.getByText('1,738')).toBeInTheDocument();
     expect(screen.getByText('500+')).toBeInTheDocument();
-    expect(screen.getByText('100')).toBeInTheDocument();
-    expect(screen.getByText('1,800')).toBeInTheDocument();
-    expect(screen.getByText('59')).toBeInTheDocument();
+    expect(screen.getByText('728')).toBeInTheDocument();
+    expect(screen.getByText('4,880')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 3, name: 'Relief food in Turkana, Oyugis and Nyakach' })).toBeInTheDocument();
+    expect(screen.getByText(/Disadvantaged and vulnerable families were reached with relief food/i)).toBeInTheDocument();
+    expect(screen.getByText('923')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 3, name: 'Leadership seminars and workshops' })).toBeInTheDocument();
+    expect(screen.getByText(/923 school administrators, church leaders, and community leaders/i)).toBeInTheDocument();
     expect(screen.queryByText(/teenage girls|sanitary and hygiene supplies|1,200/i)).not.toBeInTheDocument();
-    expect(screen.getByText(/July 2022/i)).toBeInTheDocument();
     expect(
       screen.getByRole('heading', { level: 3, name: 'Education: Teacher Development' })
     ).toBeInTheDocument();

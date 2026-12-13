@@ -53,6 +53,29 @@ const donationTiers = [
   { amount: '$480', description: 'Send a child to school for a year.' },
 ] as const;
 
+const fundraisingProjects = [
+  {
+    title: 'Text Book Drive',
+    description:
+      'Help supply a SeedPower student with three course books. Every gift of $25 helps a student receive the textbooks needed to learn effectively.',
+  },
+  {
+    title: 'Teacher Health Cover',
+    description:
+      'Provide one month of medical insurance for a teacher at $63 per month.',
+  },
+  {
+    title: 'Staff Salaries',
+    description:
+      'Support staff at the two SeedPower Education campuses: 18 teachers at $400 per month and 5 teacher assistants at $200 per month.',
+  },
+  {
+    title: 'SeedPower School - Grinnell Family Campus, Nyakach',
+    description:
+      'Help build a safe, bright classroom for Grade 6 learners. The $6,870 project will provide construction, desks and chairs, a blackboard, books, doors, and windows.',
+  },
+] as const;
+
 export default function DonatePage() {
   return (
     <>
@@ -98,6 +121,7 @@ export default function DonatePage() {
             items={[
               { id: 'why-donate-heading', label: 'Why Give' },
               { id: 'impact-tiers-heading', label: 'Your Gift in Action' },
+              { id: 'fundraising-projects-heading', label: 'Projects to Fund' },
               { id: 'other-ways-donate-heading', label: 'Other Ways to Help' },
             ]}
           />
@@ -201,6 +225,54 @@ export default function DonatePage() {
                 >
                   {tier.description}
                 </Text>
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </Section>
+
+      <Section background="white" aria-labelledby="fundraising-projects-heading">
+        <Container>
+          <div className="mb-8 max-w-[760px]">
+            <Heading
+              variant="h2"
+              id="fundraising-projects-heading"
+              className="mb-3 text-[var(--color-text-primary)]"
+            >
+              Projects to Fund
+            </Heading>
+            <Text
+              variant="body-lg"
+              className="text-[var(--color-text-secondary)]"
+            >
+              Choose a project to support through SeedPower Foundation&apos;s secure giving platform.
+            </Text>
+          </div>
+          <ul className="m-0 grid list-none grid-cols-1 gap-5 p-0 tablet:grid-cols-2 desktop:gap-6">
+            {fundraisingProjects.map((project) => (
+              <li
+                key={project.title}
+                className="flex flex-col rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-bg-page)] p-5 shadow-[var(--shadow-card)] tablet:p-6"
+              >
+                <Heading
+                  variant="h3"
+                  className="mb-3 text-[var(--color-brand)]"
+                >
+                  {project.title}
+                </Heading>
+                <Text
+                  variant="body"
+                  className="mb-5 flex-1 text-[var(--color-text-secondary)]"
+                >
+                  {project.description}
+                </Text>
+                <ExternalLink
+                  href="https://btgii.app.neoncrm.com/forms/seedpower"
+                  className="inline-flex min-h-[var(--touch-target-min)] items-center justify-center rounded-full bg-[var(--color-brand)] px-5 py-3 text-sm font-semibold text-white no-underline shadow-[var(--shadow-card)] transition-colors duration-[var(--transition-std)] hover:bg-[var(--color-brand-hover)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--color-brand)] focus-visible:outline-offset-[var(--focus-ring-offset)]"
+                  aria-label={`Donate to ${project.title} (opens in new tab)`}
+                >
+                  Donate
+                </ExternalLink>
               </li>
             ))}
           </ul>

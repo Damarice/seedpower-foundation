@@ -70,25 +70,25 @@ const milestones = [
       'SeedPower reports that its special needs education training extended to Rwanda in 2023.',
   },
   {
-    figure: '100',
+    figure: '728',
     label: 'people impacted',
     title: 'Eye tests and reading glasses',
     description:
       'Students and other community members received eye tests, with glasses provided for reading.',
   },
   {
-    figure: '1,800',
+    figure: '4,880',
     label: 'families reached',
-    title: 'Relief food in Oyugis and Nyakach',
+    title: 'Relief food in Turkana, Oyugis and Nyakach',
     description:
-      'Disadvantaged families were reached with relief food during and after the COVID period.',
+      'Disadvantaged and vulnerable families were reached with relief food in Turkana, Oyugis and Nyakach communities.',
   },
   {
-    figure: '59',
-    label: 'people trained',
-    title: 'Leadership seminar',
+    figure: '923',
+    label: 'leaders trained',
+    title: 'Leadership seminars and workshops',
     description:
-      'Community church leaders and pastors attended leadership training in July 2022.',
+      'Together, this program has reached 923 school administrators, church leaders, and community leaders.',
   },
 ] as const;
 

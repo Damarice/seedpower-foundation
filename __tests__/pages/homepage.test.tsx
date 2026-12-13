@@ -142,14 +142,14 @@ describe('HomePage', () => {
   it('renders all three Get Involved CTA links', () => {
     render(<HomePage />);
     expect(
-      screen.getByRole('link', { name: /give now/i })
+      screen.getByRole('link', { name: /fundraise\/donate/i })
     ).toHaveAttribute('href', '/give/donate');
+    expect(
+      screen.getByRole('link', { name: /^pray$/i })
+    ).toHaveAttribute('href', '/get-involved/pray');
     expect(
       screen.getByRole('link', { name: /get involved/i })
     ).toHaveAttribute('href', '/get-involved/volunteer');
-    expect(
-      screen.getByRole('link', { name: /sponsor/i })
-    ).toHaveAttribute('href', '/get-involved/sponsor-a-child');
   });
 
   it('renders the impact statistics section with accessible label', () => {

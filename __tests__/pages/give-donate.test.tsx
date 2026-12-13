@@ -56,6 +56,21 @@ describe('DonatePage', () => {
     expect(screen.getByText(/send a child to school for a year/i)).toBeInTheDocument();
   });
 
+  it('renders fundraising projects without the Turkana project', () => {
+    render(<DonatePage />);
+    expect(screen.getByRole('heading', { level: 2, name: 'Projects to Fund' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 3, name: 'Text Book Drive' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 3, name: 'Teacher Health Cover' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 3, name: 'Staff Salaries' })).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', {
+        level: 3,
+        name: 'SeedPower School - Grinnell Family Campus, Nyakach',
+      })
+    ).toBeInTheDocument();
+    expect(screen.queryByText('Support Turkana')).not.toBeInTheDocument();
+  });
+
   it('mentions monthly giving option', () => {
     render(<DonatePage />);
     const monthlyEls = screen.getAllByText(/monthly/i);
