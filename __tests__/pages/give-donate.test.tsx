@@ -117,13 +117,16 @@ describe('DonatePage', () => {
     expect(screen.queryByText(/^\$100$/)).not.toBeInTheDocument();
   });
 
-  it('renders secondary CTAs to sponsor and volunteer', () => {
+  it('renders the three Get Involved choices', () => {
     render(<DonatePage />);
     expect(
-      screen.getByRole('link', { name: /sponsor a child/i })
-    ).toHaveAttribute('href', '/get-involved/sponsor-a-child');
+      screen.getByRole('region', { name: /get involved/i })
+    ).toBeInTheDocument();
     expect(
-      screen.getByRole('link', { name: /volunteer/i })
+      screen.getByRole('link', { name: /^pray$/i })
+    ).toHaveAttribute('href', '/get-involved/pray');
+    expect(
+      screen.getAllByRole('link', { name: /^volunteer$/i })[0]
     ).toHaveAttribute('href', '/get-involved/volunteer');
   });
 

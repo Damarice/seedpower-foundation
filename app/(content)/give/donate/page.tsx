@@ -29,8 +29,8 @@ import { Container } from '@/components/layout/Container';
 import { SectionJumpNav } from '@/components/layout/SectionJumpNav';
 import { Heading, Text } from '@/components/ui/Typography';
 import { ExternalLink } from '@/components/primitives/ExternalLink';
-import { ButtonLink } from '@/components/ui/ButtonLink';
 import { ProgrammeImagePlaceholder } from '@/components/sections/ProgrammePageSections';
+import { GetInvolvedChoices } from '@/components/sections/GetInvolvedCTA';
 
 export const metadata: Metadata = {
   title: 'Donate',
@@ -279,44 +279,7 @@ export default function DonatePage() {
         </Container>
       </Section>
 
-      <Section background="soft" aria-labelledby="other-ways-donate-heading">
-        <Container>
-          <div className="grid gap-6 tablet:grid-cols-[minmax(0,1fr)_auto] tablet:items-center tablet:gap-10">
-            <div className="max-w-[640px]">
-              <Heading
-                variant="h2"
-                id="other-ways-donate-heading"
-                className="mb-3 text-[var(--color-text-primary)]"
-              >
-                Other Ways to Help
-              </Heading>
-              <Text
-                variant="body-lg"
-                className="text-[var(--color-text-secondary)]"
-              >
-                There are more ways to make a difference for children and
-                communities in Kenya.
-              </Text>
-            </div>
-            <div className="flex flex-col gap-3 tablet:flex-row tablet:flex-wrap">
-              <ButtonLink
-                href="/get-involved/sponsor-a-child"
-                variant="ghost"
-                size="default"
-              >
-                Sponsor a Child
-              </ButtonLink>
-              <ButtonLink
-                href="/get-involved/volunteer"
-                variant="ghost"
-                size="default"
-              >
-                Volunteer
-              </ButtonLink>
-            </div>
-          </div>
-        </Container>
-      </Section>
+      <GetInvolvedChoices />
     </>
   );
 }

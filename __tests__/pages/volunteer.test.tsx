@@ -101,20 +101,21 @@ describe('VolunteerPage', () => {
     ).toBeInTheDocument();
   });
 
-  it('renders the confirmed tagline', () => {
+  it('renders the Get Involved heading', () => {
     render(<VolunteerPage />);
     expect(
       screen.getByRole('heading', {
-        name: /together we can change the world/i,
+        name: /get involved/i,
       })
     ).toBeInTheDocument();
   });
 
-  it('renders "Become a Volunteer" link pointing to /contact', () => {
+  it('renders the three Get Involved choices', () => {
     render(<VolunteerPage />);
-    const cta = screen.getByRole('link', { name: /become a volunteer/i });
-    expect(cta).toBeInTheDocument();
-    expect(cta).toHaveAttribute('href', '/contact');
+    expect(screen.getByRole('region', { name: /get involved/i })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /^donate$/i })).toHaveAttribute('href', '/give/donate');
+    expect(screen.getByRole('link', { name: /^pray$/i })).toHaveAttribute('href', '/get-involved/pray');
+    expect(screen.getAllByRole('link', { name: /^volunteer$/i })[0]).toHaveAttribute('href', '/get-involved/volunteer');
   });
 
   it('does not render any statistics or invented figures', () => {

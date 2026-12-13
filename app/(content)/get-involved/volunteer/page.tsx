@@ -9,11 +9,11 @@ import { Section } from '@/components/layout/Section';
 import { SectionJumpNav } from '@/components/layout/SectionJumpNav';
 import {
   ProgrammeImagePlaceholder,
-  ProgrammePageCta,
   ProgrammePageHero,
 } from '@/components/sections/ProgrammePageSections';
 import { Heading, Text } from '@/components/ui/Typography';
 import { COMPLEMENTARY_PROGRAMMES_TITLE } from '@/lib/programmeContent';
+import { GetInvolvedChoices } from '@/components/sections/GetInvolvedCTA';
 
 export const metadata: Metadata = {
   title: 'Volunteer',
@@ -160,13 +160,7 @@ export default function VolunteerPage() {
         </Container>
       </Section>
 
-      <ProgrammePageCta
-        headingId="volunteer-cta-heading"
-        heading="Together We Can Change The World!"
-        description="Share your time and skills at SeedPower. Contact us to ask about volunteering."
-        buttonLabel="Become a Volunteer"
-        buttonHref="/contact"
-      />
+      <GetInvolvedChoices />
     </>
   );
 }

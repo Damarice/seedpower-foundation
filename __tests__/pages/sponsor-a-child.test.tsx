@@ -85,11 +85,11 @@ describe('SponsorAChildPage', () => {
 
   it('retains the existing Donate and Volunteer destinations', () => {
     render(<SponsorAChildPage />);
-    expect(screen.getByRole('link', { name: 'Donate' })).toHaveAttribute(
+    expect(screen.getAllByRole('link', { name: 'Donate' })[0]).toHaveAttribute(
       'href',
       '/give/donate'
     );
-    expect(screen.getByRole('link', { name: 'Volunteer' })).toHaveAttribute(
+    expect(screen.getAllByRole('link', { name: 'Volunteer' })[0]).toHaveAttribute(
       'href',
       '/get-involved/volunteer'
     );

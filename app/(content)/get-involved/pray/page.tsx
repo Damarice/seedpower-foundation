@@ -6,10 +6,10 @@ import { Container } from '@/components/layout/Container';
 import { Section } from '@/components/layout/Section';
 import { SectionJumpNav } from '@/components/layout/SectionJumpNav';
 import {
-  ProgrammePageCta,
   ProgrammePageHero,
 } from '@/components/sections/ProgrammePageSections';
 import { Heading, Text } from '@/components/ui/Typography';
+import { GetInvolvedChoices } from '@/components/sections/GetInvolvedCTA';
 
 export const metadata: Metadata = {
   title: 'Pray',
@@ -131,13 +131,7 @@ export default function PrayPage() {
         </Container>
       </Section>
 
-      <ProgrammePageCta
-        headingId="pray-cta-heading"
-        heading="Pray with Us"
-        description="Thank you for lifting SeedPower, our learners, staff, partners, and communities before God."
-        buttonLabel="Contact SeedPower"
-        buttonHref="/contact"
-      />
+      <GetInvolvedChoices />
     </>
   );
 }

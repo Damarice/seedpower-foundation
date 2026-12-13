@@ -124,11 +124,11 @@ export default function HomePage() {
       <GetInvolvedCTA
         columns={[
           {
-            title: 'Fundraise/Donate',
+            title: 'Donate',
             description:
               'Your support provides education and resources to children and families in Kenya.',
             href: '/give/donate',
-            buttonText: 'Fundraise/Donate',
+            buttonText: 'Donate',
             icon: (
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -176,7 +176,7 @@ export default function HomePage() {
             description:
               'Support children’s learning and teacher development, or contribute to community programmes in Kenya.',
             href: '/get-involved/volunteer',
-            buttonText: 'Get Involved',
+            buttonText: 'Volunteer',
             icon: (
               <svg
                 xmlns="http://www.w3.org/2000/svg"
