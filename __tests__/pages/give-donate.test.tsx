@@ -19,6 +19,18 @@ describe('DonatePage', () => {
     expect(h1s[0]).toHaveTextContent('Fundraise on Special Projects');
   });
 
+  it('shows a classroom image below the Fundraise for SeedPower heading', () => {
+    render(<DonatePage />);
+    expect(
+      screen.getByRole('heading', { level: 2, name: 'Fundraise for SeedPower' })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('img', {
+        name: 'A teacher supports pupils with classroom learning materials.',
+      })
+    ).toBeInTheDocument();
+  });
+
   it('uses the verified outreach image in a hero without a call to action', () => {
     render(<DonatePage />);
     const hero = screen.getByRole('region', { name: 'Fundraise on Special Projects' });

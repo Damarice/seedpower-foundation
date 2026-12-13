@@ -106,13 +106,22 @@ export default function DonatePage() {
       <Section background="white" aria-labelledby="fundraise-introduction-heading">
         <Container>
           <div className="grid gap-5 tablet:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] tablet:gap-10 desktop:gap-16">
-            <Heading
-              variant="h2"
-              id="fundraise-introduction-heading"
-              className="text-[var(--color-brand)]"
-            >
-              Fundraise for SeedPower
-            </Heading>
+            <div>
+              <Heading
+                variant="h2"
+                id="fundraise-introduction-heading"
+                className="mb-5 text-[var(--color-brand)]"
+              >
+                Fundraise for SeedPower
+              </Heading>
+              <ProgrammeImagePlaceholder
+                label="SeedPower classroom fundraising photography"
+                imageSrc="/images/programmes/inclusive-classroom-support.jpg"
+                imageAlt="A teacher supports pupils with classroom learning materials."
+                imageSizes="(max-width: 767px) 100vw, 40vw"
+                className="relative aspect-[4/3] w-full rounded-[var(--radius-md)]"
+              />
+            </div>
             <div className="max-w-[760px] space-y-4">
               <Text variant="body-lg" className="text-[var(--color-text-primary)]">
                 We want you to enjoy your event and make memories while you
