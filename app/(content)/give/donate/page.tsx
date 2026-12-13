@@ -25,6 +25,7 @@ import { Container } from '@/components/layout/Container';
 import { Heading, Text } from '@/components/ui/Typography';
 import { ExternalLink } from '@/components/primitives/ExternalLink';
 import { ProgrammeImagePlaceholder } from '@/components/sections/ProgrammePageSections';
+import { ButtonLink } from '@/components/ui/ButtonLink';
 
 export const metadata: Metadata = {
   title: 'Fundraise/Donate',
@@ -43,53 +44,25 @@ export const metadata: Metadata = {
 const fundraisingProjects = [
   {
     title: 'Text Book Drive',
-    category: 'Learning Resources',
     description:
-      'Help supply a student at SeedPower with three course books. We have over 375 students at our SeedPower school campuses. Each student needs three textbooks for their studies. Every gift of $25 will help supply another student with what is needed to learn effectively.',
+      'Help supply a student at SeedPower with 3 course books.\n\nWe have over 375 students at our SeedPower school campuses. Each student needs three textbooks for their studies. Every gift of $25 will help supply another student with what is needed to learn effectively.',
   },
   {
-    title: 'Teacher Health Cover',
-    category: 'Staff Wellbeing',
+    title: 'Teacher health cover',
     description:
-      'Provide one month of medical insurance for a teacher at $63 per month.',
+      'Buy a one month of medical insurance at $63 for a teacher per month.',
   },
   {
     title: 'Staff Salaries',
-    category: 'School Operations',
     description:
-      'We are raising funds to help pay our teachers and assistant teachers in the two campuses of SeedPower Education Center. 19 teachers earn $400 per month, and 6 teacher assistants earn $200 per month.',
+      'We are raising funds to help pay our teachers and assistant teachers in the two campuses of SeedPower Education center.\n\n19 Teachers salary @ $400 per month\n6 Teacher assistants @ $200 per month',
   },
   {
-    title: 'SeedPower School - Grinnell Family Campus, Nyakach',
-    category: 'Campus Development',
+    title: 'SeedPower School – Grinnell Family Campus, Nyakach',
     description:
-      'Help build a safe, bright classroom for Grade 6 learners. The $6,870 project will provide construction, desks and chairs, a blackboard, books, doors, and windows.',
+      'Our Grade 6 learners need a makeshift classroom — a safe, bright space where they can learn, grow, and dream. We are raising $6,870 USD to build and fully furnish a new classroom.\n\nYour gift will provide:\n• Construction of the classroom\n• Desks and Chairs\n• Blackboard\n• Books\n• Doors and Windows',
   },
 ] as const;
-
-function ProjectIcon({ index }: { index: number }) {
-  const paths = [
-    'M3.75 5.25h16.5v13.5H3.75zM7.5 8.25h9M7.5 12h9M7.5 15.75h5.25',
-    'M12 21a9 9 0 100-18 9 9 0 000 18zm0-13v4l3 2',
-    'M4.5 20.25h15M6.75 20.25V9.75h10.5v10.5M9 9.75V6h6v3.75M9 13.5h6M9 17.25h6',
-    'M3 21h18M5.25 21V8.25L12 3l6.75 5.25V21M9 21v-6h6v6',
-  ];
-
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className="h-7 w-7"
-    >
-      <path d={paths[index]} />
-    </svg>
-  );
-}
 
 export default function DonatePage() {
   return (
@@ -143,26 +116,40 @@ export default function DonatePage() {
                 Fundraise for SeedPower
               </Heading>
               <ProgrammeImagePlaceholder
-                label="SeedPower classroom fundraising photography"
-                imageSrc="/images/programmes/inclusive-classroom-support.jpg"
-                imageAlt="A teacher supports pupils with classroom learning materials."
+                label="Fundraise on Special Projects image"
+                imageSrc="/images/programmes/fundraise-special-projects.jpg"
+                imageAlt="SeedPower Foundation fundraising campaign photograph."
                 imageSizes="(max-width: 767px) 100vw, 40vw"
                 className="relative aspect-[4/3] w-full rounded-[var(--radius-md)]"
               />
             </div>
             <div className="max-w-[760px] space-y-4">
               <Text variant="body-lg" className="text-[var(--color-text-primary)]">
+                We are here to help you put the &lsquo;fun&rsquo; into fundraising.
                 We want you to enjoy your event and make memories while you
-                campaign to help vulnerable children at risk and their families
-                eradicate poverty.
+                campaign to help these vulnerable, children at risk and their
+                families eradicate poverty.
               </Text>
               <Text variant="body" className="text-[var(--color-text-secondary)]">
-                Every single penny you raise for SeedPower counts. Your fundraiser
-                supports our projects and raises awareness of the work we do.
+                Every single penny you raise for SeedPower counts: not only will
+                your fundraiser support our projects, it&apos;ll also raise awareness
+                of the work we do.
               </Text>
               <Text variant="body" className="text-[var(--color-text-secondary)]">
-                However you choose to raise money for SeedPower, we are here to
-                support you every step of the way.
+                However you choose to raise money for SeedPower, we will be with
+                you every step of the way. Don&apos;t forget to drop us an email at{' '}
+                <a
+                  href="mailto:seedpowerfoundation@gmail.com"
+                  className="font-semibold text-[var(--color-brand)] underline underline-offset-4"
+                >
+                  seedpowerfoundation@gmail.com
+                </a>{' '}
+                if you have any questions or would like more ideas of things you
+                could do, we are more than happy to help!
+              </Text>
+              <Text variant="body" className="text-[var(--color-text-secondary)]">
+                Find out more about SeedPower. Kindly help us raise funds in the
+                following areas of needs at SeedPower
               </Text>
               <div className="border-t border-[var(--color-border)] pt-5">
                 <Heading
@@ -227,47 +214,58 @@ export default function DonatePage() {
             </Text>
           </div>
           <ul className="m-0 grid list-none grid-cols-1 gap-5 p-0 tablet:grid-cols-2 desktop:gap-6">
-            {fundraisingProjects.map((project, index) => (
+            {fundraisingProjects.map((project) => (
               <li
                 key={project.title}
-                className="group relative flex min-h-[330px] flex-col overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-page)] shadow-[0_8px_28px_rgba(33,31,32,0.06)] transition-[transform,box-shadow,border-color] duration-[var(--transition-std)] [@media(hover:hover)]:hover:-translate-y-2 [@media(hover:hover)]:hover:border-[var(--color-brand)]/50 [@media(hover:hover)]:hover:shadow-[0_18px_44px_rgba(45,80,22,0.14)] motion-reduce:transition-none"
+                className="flex flex-col rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-bg-page)] p-5 shadow-[var(--shadow-card)] tablet:p-6"
               >
-                <div className="h-1.5 w-full bg-[linear-gradient(90deg,var(--color-brand),#d9a441)]" />
-                <div className="flex flex-1 flex-col p-6 tablet:p-7">
-                  <div className="mb-5 flex items-start justify-between gap-4">
-                    <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[var(--color-brand-surface)] text-[var(--color-brand)] transition-[transform,background-color,color] duration-[var(--transition-std)] [@media(hover:hover)]:group-hover:rotate-3 [@media(hover:hover)]:group-hover:scale-105 [@media(hover:hover)]:group-hover:bg-[var(--color-brand)] [@media(hover:hover)]:group-hover:text-white motion-reduce:transition-none">
-                      <ProjectIcon index={index} />
-                    </div>
-                    <span className="rounded-full border border-[var(--color-border)] bg-[var(--color-bg-soft)] px-3 py-1.5 font-[var(--font-body)] text-[11px] font-bold uppercase tracking-[0.08em] text-[var(--color-text-secondary)]">
-                      {project.category}
-                    </span>
-                  </div>
-                  <Heading
-                    variant="h3"
-                    className="mb-3 text-[var(--color-text-primary)]"
-                  >
-                    {project.title}
-                  </Heading>
-                  <Text
-                    variant="body"
-                    className="mb-6 flex-1 text-[var(--color-text-secondary)]"
-                  >
-                    {project.description}
-                  </Text>
-                  <ExternalLink
-                    href="https://btgii.app.neoncrm.com/forms/seedpower"
-                    className="group/button inline-flex min-h-[var(--touch-target-min)] items-center justify-between gap-4 rounded-full bg-[var(--color-brand)] px-5 py-3 text-sm font-bold text-white no-underline shadow-[0_6px_18px_rgba(45,80,22,0.18)] transition-[transform,background-color,box-shadow] duration-[var(--transition-std)] [@media(hover:hover)]:hover:-translate-y-0.5 [@media(hover:hover)]:hover:bg-[var(--color-brand-hover)] [@media(hover:hover)]:hover:shadow-[0_10px_24px_rgba(45,80,22,0.24)] active:translate-y-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--color-brand)] focus-visible:outline-offset-4"
-                    aria-label={`Donate to ${project.title} (opens in new tab)`}
-                  >
-                    <span>Support this project</span>
-                    <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white/15 transition-transform duration-[var(--transition-std)] [@media(hover:hover)]:group-hover/button:translate-x-1" aria-hidden="true">
-                      →
-                    </span>
-                  </ExternalLink>
-                </div>
+                <Heading
+                  variant="h3"
+                  className="mb-3 text-[var(--color-brand)]"
+                >
+                  {project.title}
+                </Heading>
+                <Text
+                  variant="body"
+                  className="mb-5 flex-1 whitespace-pre-line text-[var(--color-text-secondary)]"
+                >
+                  {project.description}
+                </Text>
+                <ExternalLink
+                  href="https://btgii.app.neoncrm.com/forms/seedpower"
+                  className="inline-flex min-h-[var(--touch-target-min)] items-center justify-center rounded-full bg-[var(--color-brand)] px-5 py-3 text-sm font-semibold text-white no-underline shadow-[var(--shadow-card)] transition-colors duration-[var(--transition-std)] hover:bg-[var(--color-brand-hover)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--color-brand)] focus-visible:outline-offset-[var(--focus-ring-offset)]"
+                  aria-label={`Donate to ${project.title} (opens in new tab)`}
+                >
+                  Donate
+                </ExternalLink>
               </li>
             ))}
           </ul>
+        </Container>
+      </Section>
+
+      <Section background="brand" aria-labelledby="fundraise-together-heading">
+        <Container>
+          <div className="flex flex-col items-center text-center">
+            <Heading
+              variant="h2"
+              id="fundraise-together-heading"
+              className="mb-3 text-white"
+            >
+              Together we can change the world
+            </Heading>
+            <Text variant="body-lg" className="mb-6 text-white/90">
+              Exploring Potential
+            </Text>
+            <ButtonLink
+              href="/contact"
+              variant="ghost"
+              size="default"
+              className="border-white text-white hover:bg-white/10"
+            >
+              Join Today
+            </ButtonLink>
+          </div>
         </Container>
       </Section>
 

@@ -19,14 +19,14 @@ describe('DonatePage', () => {
     expect(h1s[0]).toHaveTextContent('Fundraise on Special Projects');
   });
 
-  it('shows a classroom image below the Fundraise for SeedPower heading', () => {
+  it('shows the original Fundraise image below the Fundraise for SeedPower heading', () => {
     render(<DonatePage />);
     expect(
       screen.getByRole('heading', { level: 2, name: 'Fundraise for SeedPower' })
     ).toBeInTheDocument();
     expect(
       screen.getByRole('img', {
-        name: 'A teacher supports pupils with classroom learning materials.',
+        name: 'SeedPower Foundation fundraising campaign photograph.',
       })
     ).toBeInTheDocument();
   });
@@ -44,18 +44,23 @@ describe('DonatePage', () => {
 
   it('renders fundraising projects without the Turkana project', () => {
     render(<DonatePage />);
+    expect(screen.getByText(/Every single penny you raise for SeedPower counts/i)).toBeInTheDocument();
+    expect(screen.getByText(/Find out more about SeedPower/i)).toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 2, name: 'Projects to Fund' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 3, name: 'Text Book Drive' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { level: 3, name: 'Teacher Health Cover' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 3, name: 'Teacher health cover' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 3, name: 'Staff Salaries' })).toBeInTheDocument();
-    expect(screen.getByText(/19 teachers earn \$400 per month, and 6 teacher assistants earn \$200 per month/i)).toBeInTheDocument();
+    expect(screen.getByText(/19 Teachers salary @ \$400 per month/i)).toBeInTheDocument();
+    expect(screen.getByText(/6 Teacher assistants @ \$200 per month/i)).toBeInTheDocument();
     expect(
       screen.getByRole('heading', {
         level: 3,
-        name: 'SeedPower School - Grinnell Family Campus, Nyakach',
+        name: 'SeedPower School – Grinnell Family Campus, Nyakach',
       })
     ).toBeInTheDocument();
     expect(screen.queryByText('Support Turkana')).not.toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: 'Together we can change the world' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Join Today' })).toHaveAttribute('href', '/contact');
   });
 
   it('renders the primary NeonCRM donation link with the exact confirmed URL', () => {
