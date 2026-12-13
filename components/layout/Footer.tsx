@@ -10,7 +10,7 @@ const QUICK_LINKS = [
   { label: 'About Us', href: '/who-we-are' },
   { label: 'What We Do', href: '/what-we-do' },
   { label: 'Stories of Change', href: '/impact/success-stories' },
-  { label: 'Get Involved', href: '/get-involved/volunteer' },
+  { label: 'Get Involved', href: '/give/donate' },
   { label: 'Donate', href: '/give/donate' },
   { label: 'Contact Us', href: '/contact' },
 ];

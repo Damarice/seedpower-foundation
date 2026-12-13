@@ -67,7 +67,7 @@ const fundraisingProjects = [
   {
     title: 'Staff Salaries',
     description:
-      'Support staff at the two SeedPower Education campuses: 18 teachers at $400 per month and 5 teacher assistants at $200 per month.',
+      'Support staff at the two SeedPower Education campuses: 19 teachers at $400 per month and 6 teacher assistants at $200 per month.',
   },
   {
     title: 'SeedPower School - Grinnell Family Campus, Nyakach',
@@ -246,7 +246,10 @@ export default function DonatePage() {
               variant="body-lg"
               className="text-[var(--color-text-secondary)]"
             >
-              Choose a project to support through SeedPower Foundation&apos;s secure giving platform.
+              We want you to enjoy your fundraiser and make memories while
+              raising support for vulnerable children and families. Choose a
+              special project to fund through SeedPower Foundation&apos;s secure
+              giving platform.
             </Text>
           </div>
           <ul className="m-0 grid list-none grid-cols-1 gap-5 p-0 tablet:grid-cols-2 desktop:gap-6">

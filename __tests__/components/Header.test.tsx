@@ -74,6 +74,31 @@ describe('Header', () => {
     expect(within(menu).queryByRole('menuitem', { name: 'WASH' })).not.toBeInTheDocument();
   });
 
+  it('shows Fundraise/Donate, Pray, and Volunteer under Get Involved', async () => {
+    await act(async () => {
+      render(<Header />);
+    });
+    const navigation = screen.getByRole('navigation', { name: /main navigation/i });
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: /^get involved$/i }));
+    });
+    const menu = within(navigation).getByRole('menu');
+    expect(within(menu).getAllByRole('menuitem')).toHaveLength(3);
+    expect(within(menu).getByRole('menuitem', { name: 'Fundraise/Donate' })).toHaveAttribute(
+      'href',
+      '/give/donate'
+    );
+    expect(within(menu).getByRole('menuitem', { name: 'Pray' })).toHaveAttribute(
+      'href',
+      '/get-involved/pray'
+    );
+    expect(within(menu).getByRole('menuitem', { name: 'Volunteer' })).toHaveAttribute(
+      'href',
+      '/get-involved/volunteer'
+    );
+    expect(within(menu).queryByRole('menuitem', { name: 'Sponsor a Child' })).not.toBeInTheDocument();
+  });
+
   it('renders Donate button linking to /give/donate', async () => {
     await act(async () => {
       render(<Header />);

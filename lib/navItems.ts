@@ -37,10 +37,11 @@ export const NAV_ITEMS: NavItem[] = [
   },
   {
     label: 'Get Involved',
-    href: '/get-involved/volunteer',
+    href: '/give/donate',
     children: [
+      { label: 'Fundraise/Donate', href: '/give/donate' },
+      { label: 'Pray', href: '/get-involved/pray' },
       { label: 'Volunteer', href: '/get-involved/volunteer' },
-      { label: 'Sponsor a Child', href: '/get-involved/sponsor-a-child' },
     ],
   },
   {

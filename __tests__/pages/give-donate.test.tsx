@@ -62,6 +62,7 @@ describe('DonatePage', () => {
     expect(screen.getByRole('heading', { level: 3, name: 'Text Book Drive' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 3, name: 'Teacher Health Cover' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 3, name: 'Staff Salaries' })).toBeInTheDocument();
+    expect(screen.getByText(/19 teachers at \$400 per month and 6 teacher assistants at \$200 per month/i)).toBeInTheDocument();
     expect(
       screen.getByRole('heading', {
         level: 3,

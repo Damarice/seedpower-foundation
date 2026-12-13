@@ -35,7 +35,7 @@ describe('Footer', () => {
       ['About Us', '/who-we-are'],
       ['What We Do', '/what-we-do'],
       ['Stories of Change', '/impact/success-stories'],
-      ['Get Involved', '/get-involved/volunteer'],
+      ['Get Involved', '/give/donate'],
       ['Donate', '/give/donate'],
       ['Contact Us', '/contact'],
     ];
