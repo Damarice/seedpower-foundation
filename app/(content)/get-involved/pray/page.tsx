@@ -83,6 +83,8 @@ export default function PrayPage() {
         imageAlt="SeedPower partners gather for community outreach and prayer."
       />
 
+      <GetInvolvedChoices />
+
       <Section background="white" aria-labelledby="prayer-focus-heading">
         <Container>
           <SectionJumpNav
@@ -131,7 +133,6 @@ export default function PrayPage() {
         </Container>
       </Section>
 
-      <GetInvolvedChoices />
     </>
   );
 }

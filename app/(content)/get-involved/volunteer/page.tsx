@@ -60,13 +60,14 @@ export default function VolunteerPage() {
         imageAlt="Participants meet during a school-based outreach activity."
       />
 
+      <GetInvolvedChoices />
+
       <Section background="white" aria-labelledby="volunteer-areas-heading">
         <Container>
           <SectionJumpNav
             items={[
               { id: 'volunteer-areas-heading', label: 'Ways to Volunteer' },
               { id: 'mission-trips-heading', label: 'Mission Trips' },
-              { id: 'volunteer-cta-heading', label: 'Get in Touch' },
             ]}
           />
           <div className="mb-8 max-w-[760px] tablet:mb-10">
@@ -160,7 +161,6 @@ export default function VolunteerPage() {
         </Container>
       </Section>
 
-      <GetInvolvedChoices />
     </>
   );
 }

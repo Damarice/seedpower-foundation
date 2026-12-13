@@ -13,6 +13,7 @@ import {
 } from '@/components/sections/ProgrammePageSections';
 import { ButtonLink } from '@/components/ui/ButtonLink';
 import { Heading, Text } from '@/components/ui/Typography';
+import { ExternalLink } from '@/components/primitives/ExternalLink';
 import { COMPLEMENTARY_PROGRAMMES_TITLE } from '@/lib/programmeContent';
 import { GetInvolvedChoices } from '@/components/sections/GetInvolvedCTA';
 
@@ -53,13 +54,14 @@ export default function SponsorAChildPage() {
         imageAlt="Pupils present their learning materials in a classroom."
       />
 
+      <GetInvolvedChoices />
+
       <Section background="white" aria-labelledby="sponsorship-message-heading">
         <Container>
           <SectionJumpNav
             items={[
               { id: 'sponsorship-message-heading', label: 'Sponsorship' },
               { id: 'programme-areas-heading', label: 'Programme Areas' },
-              { id: 'sponsorship-cta-heading', label: 'Next Steps' },
             ]}
           />
           <div className="grid items-center gap-8 tablet:grid-cols-2 desktop:gap-16">
@@ -174,52 +176,31 @@ export default function SponsorAChildPage() {
         </Container>
       </Section>
 
-      <Section background="brand" aria-labelledby="sponsorship-cta-heading">
+      <Section background="brand" aria-labelledby="sponsorship-portal-heading">
         <Container>
           <div className="flex flex-col items-start gap-6 tablet:flex-row tablet:items-center tablet:justify-between tablet:gap-10">
             <div className="max-w-[680px]">
               <Heading
                 variant="h2"
-                id="sponsorship-cta-heading"
+                id="sponsorship-portal-heading"
                 className="mb-3 text-white"
               >
-                Your Support Means a Lot
+                Sponsorship Portal
               </Heading>
               <Text variant="body-lg" className="text-white/90">
-                Visit the sponsorship portal, make a donation, or explore
-                volunteering with SeedPower.
+                Explore the external SeedPower sponsorship portal for more information.
               </Text>
             </div>
-            <div className="flex flex-col gap-3 tablet:flex-row tablet:flex-wrap">
-              <ButtonLink
-                href="http://www.gobgi.org/seedpowerkenya/"
-                variant="ghost"
-                size="default"
-                className="shrink-0 border-white text-white hover:bg-white/10 hover:text-white"
-              >
-                Visit the Sponsorship Portal
-              </ButtonLink>
-              <ButtonLink
-                href="/give/donate"
-                variant="ghost"
-                size="default"
-                className="shrink-0 border-white text-white hover:bg-white/10 hover:text-white"
-              >
-                Donate
-              </ButtonLink>
-              <ButtonLink
-                href="/get-involved/volunteer"
-                variant="ghost"
-                size="default"
-                className="shrink-0 border-white text-white hover:bg-white/10 hover:text-white"
-              >
-                Volunteer
-              </ButtonLink>
-            </div>
+            <ExternalLink
+              href="http://www.gobgi.org/seedpowerkenya/"
+              className="inline-flex min-h-[var(--touch-target-min)] shrink-0 items-center justify-center rounded-full border border-white px-5 py-3 text-sm font-semibold text-white no-underline hover:bg-white/10"
+              aria-label="Visit the Sponsorship Portal"
+            >
+              Visit the Sponsorship Portal
+            </ExternalLink>
           </div>
         </Container>
       </Section>
-      <GetInvolvedChoices />
     </>
   );
 }

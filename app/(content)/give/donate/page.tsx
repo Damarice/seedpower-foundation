@@ -115,6 +115,8 @@ export default function DonatePage() {
         </Container>
       </Section>
 
+      <GetInvolvedChoices />
+
       <Section background="white" aria-labelledby="why-donate-heading">
         <Container>
           <SectionJumpNav
@@ -122,7 +124,6 @@ export default function DonatePage() {
               { id: 'why-donate-heading', label: 'Why Give' },
               { id: 'impact-tiers-heading', label: 'Your Gift in Action' },
               { id: 'fundraising-projects-heading', label: 'Projects to Fund' },
-              { id: 'other-ways-donate-heading', label: 'Other Ways to Help' },
             ]}
           />
           <div className="grid gap-5 tablet:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] tablet:gap-10 desktop:gap-16">
@@ -279,7 +280,6 @@ export default function DonatePage() {
         </Container>
       </Section>
 
-      <GetInvolvedChoices />
     </>
   );
 }
