@@ -13,10 +13,6 @@
  * (Architecture v1.2 Section 13, Phase 7: "NeonCRM donation form integration
  * on /give/donate").
  *
- * Donation impact tiers ($20/$40/$480) are taken verbatim from the source
- * and represent guidance on how donations are used — not guaranteed outcomes
- * or exchange-rate calculations.
- *
  * NeonCRM primary URL: https://btgii.app.neoncrm.com/forms/seedpower
  *   — confirmed in discovery report and all source pages.
  *
@@ -26,38 +22,29 @@
 import type { Metadata } from 'next';
 import { Section } from '@/components/layout/Section';
 import { Container } from '@/components/layout/Container';
-import { SectionJumpNav } from '@/components/layout/SectionJumpNav';
 import { Heading, Text } from '@/components/ui/Typography';
 import { ExternalLink } from '@/components/primitives/ExternalLink';
 import { ProgrammeImagePlaceholder } from '@/components/sections/ProgrammePageSections';
-import { GetInvolvedChoices } from '@/components/sections/GetInvolvedCTA';
 
 export const metadata: Metadata = {
-  title: 'Donate',
+  title: 'Fundraise/Donate',
   description:
-    'Support education for vulnerable children and children with special needs in Kenya. Donations also help sustain programmes serving their communities.',
+    'Fundraise for textbook drives, teacher health cover, staff salaries, and the Grinnell Family Campus classroom project.',
   alternates: { canonical: '/give/donate' },
   openGraph: {
-    title: 'Donate | SeedPower Foundation',
+    title: 'Fundraise/Donate | SeedPower Foundation',
     description:
-      'Donate to support education for vulnerable children and children with special needs, alongside the community programmes that support them.',
+      'Support special projects that serve vulnerable children and families through SeedPower Foundation.',
     url: '/give/donate',
     type: 'website',
   },
 };
 
-/** Donation impact tiers — taken verbatim from page-ways-to-donate-donate.html */
-const donationTiers = [
-  { amount: '$20', description: 'Feed a child for a month.' },
-  { amount: '$40', description: 'Send a child to school for a month.' },
-  { amount: '$480', description: 'Send a child to school for a year.' },
-] as const;
-
 const fundraisingProjects = [
   {
     title: 'Text Book Drive',
     description:
-      'Help supply a SeedPower student with three course books. Every gift of $25 helps a student receive the textbooks needed to learn effectively.',
+      'Help supply a student at SeedPower with three course books. We have over 375 students at our SeedPower school campuses. Each student needs three textbooks for their studies. Every gift of $25 will help supply another student with what is needed to learn effectively.',
   },
   {
     title: 'Teacher Health Cover',
@@ -67,7 +54,7 @@ const fundraisingProjects = [
   {
     title: 'Staff Salaries',
     description:
-      'Support staff at the two SeedPower Education campuses: 19 teachers at $400 per month and 6 teacher assistants at $200 per month.',
+      'We are raising funds to help pay our teachers and assistant teachers in the two campuses of SeedPower Education Center. 19 teachers earn $400 per month, and 6 teacher assistants earn $200 per month.',
   },
   {
     title: 'SeedPower School - Grinnell Family Campus, Nyakach',
@@ -81,7 +68,7 @@ export default function DonatePage() {
     <>
       <Section
         background="brand"
-        aria-labelledby="donate-heading"
+        aria-labelledby="fundraise-heading"
         className="relative isolate flex min-h-[360px] items-center overflow-hidden py-12 tablet:min-h-[420px] tablet:py-16 desktop:min-h-[460px] desktop:py-20"
       >
         <ProgrammeImagePlaceholder
@@ -103,50 +90,42 @@ export default function DonatePage() {
           <div className="relative z-20 max-w-[680px]">
             <Heading
               variant="hero"
-              id="donate-heading"
+              id="fundraise-heading"
               className="mb-4 text-white"
             >
-              Donate
+              Fundraise on Special Projects
             </Heading>
             <Text variant="body-lg" className="max-w-[620px] text-white/90">
-              A cheerful giver will change the world in a special way.
+              Put the fun into fundraising while helping vulnerable children,
+              children at risk, and their families.
             </Text>
           </div>
         </Container>
       </Section>
 
-      <GetInvolvedChoices />
-
-      <Section background="white" aria-labelledby="why-donate-heading">
+      <Section background="white" aria-labelledby="fundraise-introduction-heading">
         <Container>
-          <SectionJumpNav
-            items={[
-              { id: 'why-donate-heading', label: 'Why Give' },
-              { id: 'impact-tiers-heading', label: 'Your Gift in Action' },
-              { id: 'fundraising-projects-heading', label: 'Projects to Fund' },
-            ]}
-          />
           <div className="grid gap-5 tablet:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] tablet:gap-10 desktop:gap-16">
             <Heading
               variant="h2"
-              id="why-donate-heading"
+              id="fundraise-introduction-heading"
               className="text-[var(--color-brand)]"
             >
-              Your Gift Matters
+              Fundraise for SeedPower
             </Heading>
             <div className="max-w-[760px] space-y-4">
               <Text variant="body-lg" className="text-[var(--color-text-primary)]">
-                Your generous gift will bring joy and purpose to the lives of
-                vulnerable families and children at risk.
+                We want you to enjoy your event and make memories while you
+                campaign to help vulnerable children at risk and their families
+                eradicate poverty.
               </Text>
               <Text variant="body" className="text-[var(--color-text-secondary)]">
-                Whether it&apos;s a one-time donation or a recurring monthly
-                contribution, every amount counts. Even a small donation can make
-                a big impact on a child&apos;s education and future.
+                Every single penny you raise for SeedPower counts. Your fundraiser
+                supports our projects and raises awareness of the work we do.
               </Text>
               <Text variant="body" className="text-[var(--color-text-secondary)]">
-                You may also consider a monthly gift to provide ongoing support
-                for vulnerable families throughout the year.
+                However you choose to raise money for SeedPower, we are here to
+                support you every step of the way.
               </Text>
               <div className="border-t border-[var(--color-border)] pt-5">
                 <Heading
@@ -161,7 +140,7 @@ export default function DonatePage() {
                   className="text-[var(--color-text-secondary)]"
                 >
                   Donations are processed securely through SeedPower Foundation&apos;s
-                  online giving platform. Click below to make your contribution.
+                  online giving platform.
                 </Text>
                 <ExternalLink
                   href="https://btgii.app.neoncrm.com/forms/seedpower"
@@ -187,48 +166,6 @@ export default function DonatePage() {
               </div>
             </div>
           </div>
-        </Container>
-      </Section>
-
-      <Section background="warm" aria-labelledby="impact-tiers-heading">
-        <Container>
-          <div className="mb-8 max-w-[640px]">
-            <Heading
-              variant="h2"
-              id="impact-tiers-heading"
-              className="mb-3 text-[var(--color-text-primary)]"
-            >
-              Your Gift in Action
-            </Heading>
-            <Text
-              variant="body-lg"
-              className="text-[var(--color-text-secondary)]"
-            >
-              Here are some examples of how donations support SeedPower&apos;s
-              work.
-            </Text>
-          </div>
-          <ul className="m-0 grid list-none grid-cols-1 gap-0 p-0 tablet:grid-cols-3">
-            {donationTiers.map((tier) => (
-              <li
-                key={tier.amount}
-                className="border-t border-[var(--color-border)] py-5 first:border-t-0 tablet:border-t-0 tablet:border-l tablet:pl-6 tablet:first:border-l-0 tablet:first:pl-0"
-              >
-                <p
-                  className="font-[var(--font-heading)] font-bold
-                             mb-2 text-[2.5rem] leading-none text-[var(--color-brand)]"
-                >
-                  {tier.amount}
-                </p>
-                <Text
-                  variant="body"
-                  className="max-w-[240px] text-[var(--color-text-secondary)]"
-                >
-                  {tier.description}
-                </Text>
-              </li>
-            ))}
-          </ul>
         </Container>
       </Section>
 

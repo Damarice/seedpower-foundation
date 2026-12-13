@@ -13,7 +13,6 @@ import {
 } from '@/components/sections/ProgrammePageSections';
 import { Heading, Text } from '@/components/ui/Typography';
 import { COMPLEMENTARY_PROGRAMMES_TITLE } from '@/lib/programmeContent';
-import { GetInvolvedChoices } from '@/components/sections/GetInvolvedCTA';
 
 export const metadata: Metadata = {
   title: 'Volunteer',
@@ -60,7 +59,6 @@ export default function VolunteerPage() {
         imageAlt="Participants meet during a school-based outreach activity."
       />
 
-      <GetInvolvedChoices />
 
       <Section background="white" aria-labelledby="volunteer-areas-heading">
         <Container>

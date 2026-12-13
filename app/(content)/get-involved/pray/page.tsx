@@ -9,7 +9,6 @@ import {
   ProgrammePageHero,
 } from '@/components/sections/ProgrammePageSections';
 import { Heading, Text } from '@/components/ui/Typography';
-import { GetInvolvedChoices } from '@/components/sections/GetInvolvedCTA';
 
 export const metadata: Metadata = {
   title: 'Pray',
@@ -83,7 +82,6 @@ export default function PrayPage() {
         imageAlt="SeedPower partners gather for community outreach and prayer."
       />
 
-      <GetInvolvedChoices />
 
       <Section background="white" aria-labelledby="prayer-focus-heading">
         <Container>

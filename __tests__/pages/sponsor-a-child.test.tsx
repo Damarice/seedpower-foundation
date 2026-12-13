@@ -83,16 +83,8 @@ describe('SponsorAChildPage', () => {
     expect(portalLink.getAttribute('rel')).toContain('noreferrer');
   });
 
-  it('retains the existing Donate and Volunteer destinations', () => {
+  it('retains the existing programme destinations', () => {
     render(<SponsorAChildPage />);
-    expect(screen.getAllByRole('link', { name: 'Donate' })[0]).toHaveAttribute(
-      'href',
-      '/give/donate'
-    );
-    expect(screen.getAllByRole('link', { name: 'Volunteer' })[0]).toHaveAttribute(
-      'href',
-      '/get-involved/volunteer'
-    );
     expect(
       screen.getByRole('link', { name: 'Explore Education' })
     ).toHaveAttribute('href', '/what-we-do/education');

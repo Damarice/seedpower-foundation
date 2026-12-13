@@ -15,7 +15,6 @@ import { ButtonLink } from '@/components/ui/ButtonLink';
 import { Heading, Text } from '@/components/ui/Typography';
 import { ExternalLink } from '@/components/primitives/ExternalLink';
 import { COMPLEMENTARY_PROGRAMMES_TITLE } from '@/lib/programmeContent';
-import { GetInvolvedChoices } from '@/components/sections/GetInvolvedCTA';
 
 export const metadata: Metadata = {
   title: 'Sponsor a Child',
@@ -54,7 +53,6 @@ export default function SponsorAChildPage() {
         imageAlt="Pupils present their learning materials in a classroom."
       />
 
-      <GetInvolvedChoices />
 
       <Section background="white" aria-labelledby="sponsorship-message-heading">
         <Container>
