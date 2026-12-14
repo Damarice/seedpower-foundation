@@ -25,12 +25,12 @@ import {
 export const metadata: Metadata = {
   title: 'Our Impact',
   description:
-    'Explore SeedPower Foundation’s education impact, including school-based support and teacher development, alongside supporting community programmes.',
+    'Christ-centered, inclusive education and community programmes that nurture potential and build lasting transformation.',
   alternates: { canonical: '/impact' },
   openGraph: {
     title: 'Our Impact | SeedPower Foundation',
     description:
-      'Education is SeedPower Foundation’s primary work, supported by WASH, food and community outreach programmes.',
+      'Christ-centered, inclusive education and community programmes that nurture potential and build lasting transformation.',
     url: '/impact',
     type: 'website',
   },
@@ -60,7 +60,11 @@ export default function ImpactPage() {
       <ProgrammePageHero
         headingId="impact-heading"
         title="Our Impact"
-        description="Education for children, especially children with special needs, is central to SeedPower Foundation’s work. Teacher development supports inclusive learning, while complementary programmes serve surrounding communities."
+        description={[
+          'Guided by Christ’s love, SeedPower transforms lives through tuition-free, inclusive education, particularly for children at risk and those with special needs. Through teacher development and parental empowerment, we create supportive learning environments where every child can learn, grow and thrive.',
+          'Beyond education, our WASH, sustainable food and agriculture, and community outreach programmes strengthen families, empower youth and women, and build resilient, self-reliant communities.',
+          'Together, we are planting seeds of hope, nurturing God-given potential and creating lasting transformation for generations to come.',
+        ]}
         imageLabel="Impact photography placeholder"
         imageSrc="/images/programmes/impact-classroom-learning.jpg"
         imageAlt="Pupils take part in a classroom lesson at a SeedPower education centre."

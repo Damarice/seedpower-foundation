@@ -56,18 +56,11 @@ const milestones = [
       'A team of eight from Drumright, in partnership with Kisumu County and Homabay County, provided free dental and medical care to 679 patients in the communities of Oyugis and Nyakach. The team offered free dental check-ups to 360 SeedPower students and community members, taught dental hygiene, performed tooth extractions, and provided dental hygiene supplies to support lasting oral health.',
   },
   {
-    figure: '1,738',
+    figure: '3,238',
     label: 'individuals reached',
     title: 'Education: Teacher Development',
     description:
-      'Special needs education training reached teachers, ECDE teachers, social workers, parents, community leaders, and community-based organisations across Kenya’s 47 counties.',
-  },
-  {
-    figure: '500+',
-    label: 'teachers trained in 2023',
-    title: 'Inclusive Education Training in Rwanda',
-    description:
-      'SeedPower reports that its special needs education training extended to Rwanda in 2023.',
+      'Through its partnership with Little Light House USA, SeedPower has trained and empowered 3,238 education and community stakeholders across all 47 counties in Kenya and beyond into East Africa. These initiatives strengthen inclusive education practices, build professional capacity and foster supportive learning environments where every child can thrive.',
   },
   {
     figure: '728',

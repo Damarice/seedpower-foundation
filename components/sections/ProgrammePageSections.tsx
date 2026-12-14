@@ -84,7 +84,7 @@ export function ProgrammeImagePlaceholder({
 interface ProgrammePageHeroProps {
   headingId: string;
   title: string;
-  description: string;
+  description: string | readonly string[];
   imageLabel: string;
   imageSrc?: string;
   imageAlt?: string;
@@ -137,12 +137,26 @@ export function ProgrammePageHero({
           >
             {title}
           </Heading>
-          <Text
-            variant="body-lg"
-            className="max-w-[620px] text-white/90"
-          >
-            {description}
-          </Text>
+          {typeof description === 'string' ? (
+            <Text
+              variant="body-lg"
+              className="max-w-[620px] text-white/90"
+            >
+              {description}
+            </Text>
+          ) : (
+            <div className="max-w-[620px] space-y-3">
+              {description.map((paragraph) => (
+                <Text
+                  key={paragraph}
+                  variant="body-lg"
+                  className="text-white/90"
+                >
+                  {paragraph}
+                </Text>
+              ))}
+            </div>
+          )}
         </div>
       </Container>
     </Section>

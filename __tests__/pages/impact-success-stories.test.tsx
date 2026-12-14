@@ -57,8 +57,18 @@ describe('SuccessStoriesPage', () => {
     expect(screen.getByText('679')).toBeInTheDocument();
     expect(screen.getByText(/offered free dental check-ups to 360 SeedPower students and community members/i)).toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 3, name: 'Drumright Medical Team' })).toBeInTheDocument();
-    expect(screen.getByText('1,738')).toBeInTheDocument();
-    expect(screen.getByText('500+')).toBeInTheDocument();
+    expect(screen.getByText('3,238')).toBeInTheDocument();
+    expect(
+      screen.getByText(/Through its partnership with Little Light House USA, SeedPower has trained and empowered 3,238 education and community stakeholders across all 47 counties in Kenya and beyond into East Africa/i)
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/These initiatives strengthen inclusive education practices, build professional capacity and foster supportive learning environments where every child can thrive/i)
+    ).toBeInTheDocument();
+    expect(screen.queryByText('1,738')).not.toBeInTheDocument();
+    expect(screen.queryByText('500+')).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole('heading', { level: 3, name: 'Inclusive Education Training in Rwanda' })
+    ).not.toBeInTheDocument();
     expect(screen.getByText('728')).toBeInTheDocument();
     expect(screen.getByText('4,880')).toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 3, name: 'Relief food in Turkana, Oyugis and Nyakach' })).toBeInTheDocument();

@@ -31,6 +31,19 @@ describe('ImpactPage', () => {
     ).toBeInTheDocument();
   });
 
+  it('renders the updated three-paragraph impact introduction', () => {
+    render(<ImpactPage />);
+    expect(
+      screen.getByText(/Guided by Christ’s love, SeedPower transforms lives through tuition-free, inclusive education/i)
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/Beyond education, our WASH, sustainable food and agriculture, and community outreach programmes/i)
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/Together, we are planting seeds of hope, nurturing God-given potential/i)
+    ).toBeInTheDocument();
+  });
+
   it('renders the hero without a call to action', () => {
     render(<ImpactPage />);
     expect(screen.queryByText('Impact', { exact: true })).not.toBeInTheDocument();

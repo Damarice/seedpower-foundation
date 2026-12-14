@@ -62,6 +62,47 @@ describe('WhoWeArePage', () => {
     ).toBeInTheDocument();
   });
 
+  it('renders the requested organization introduction and tagline', () => {
+    render(<WhoWeArePage />);
+    expect(
+      screen.getByText(
+        'SeedPower Foundation is a non-profit Community Based Organization committed to transforming lives through community empowerment.'
+      )
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        'Founded in 2018, we exist to uplift and empower vulnerable children, youth, and women in our communities.'
+      )
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        'We believe every person is created with purpose. Our work is to plant seeds of hope, opportunity, and knowledge — and nurture them until lives are changed.'
+      )
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        'Planting Seeds of Hope, Nurturing Potential, Transforming Lives.'
+      )
+    ).toBeInTheDocument();
+  });
+
+  it('renders the complete Statement of Faith and scripture citation', () => {
+    render(<WhoWeArePage />);
+    expect(
+      screen.getByRole('heading', { level: 2, name: 'Statement of Faith' })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/Rooted in our faith in Jesus Christ, we believe that God calls us/i)
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/our responsibility is to plant and nurture, but it is God who gives the growth/i)
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/I planted the seed, Apollos watered it, but God has been making it grow/i)
+    ).toBeInTheDocument();
+    expect(screen.getByText('— 1 Corinthians 3:6–7 (NIV)')).toBeInTheDocument();
+  });
+
   it('renders the vision statement', () => {
     render(<WhoWeArePage />);
     expect(
@@ -142,16 +183,31 @@ describe('WhoWeArePage', () => {
     ).toBeInTheDocument();
   });
 
-  it('presents the founders’ background in one continuous paragraph', () => {
+  it('presents the updated founders’ background in four paragraphs', () => {
     render(<WhoWeArePage />);
-    const biography = screen.getByText(
-      /Beldon Okeyo and Peter Opinya bring more than 13 years/i
-    );
-
-    expect(biography.tagName).toBe('P');
-    expect(biography).toHaveTextContent(/training and benchmarking/i);
-    expect(biography).toHaveTextContent(/shared childhood experiences/i);
-    expect(biography).toHaveTextContent(/established in September 2018 and registered in 2019/i);
+    expect(
+      screen.getByText(
+        'Beldon Okeyo and Peter Opinya, co-founders of SeedPower Foundation, bring over 14 years of experience in serving and empowering vulnerable communities.'
+      )
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        /Inspired by their shared childhood experiences, extensive community engagement, professional training and exposure to educational institutions across Africa and the United States/
+      )
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        /Driven by their faith in God and passion for giving back to society, they established SeedPower Foundation in September 2018, with official registration following in 2019/
+      )
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        /Their vision is to empower individuals and communities to realise their God-given potential, overcome barriers and become agents of positive and lasting transformation within their own communities/
+      )
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByText(/more than 13 years of experience working with vulnerable communities/i)
+    ).not.toBeInTheDocument();
   });
 
   it('renders all five advisory board member names', () => {
@@ -192,6 +248,8 @@ describe('WhoWeArePage', () => {
 
     expect(regions.map((region) => region.getAttribute('aria-label') || region.querySelector('h1, h2')?.textContent?.trim())).toEqual([
       'Who We Are',
+      'Our Story',
+      'Statement of Faith',
       'Our Founders',
       'Our mission, vision and aim',
       'Our Values',

@@ -36,7 +36,7 @@ import { AdvisoryBoardCarousel } from '@/components/sections/AdvisoryBoardCarous
 export const metadata: Metadata = {
   title: 'Who We Are',
   description:
-    'SeedPower Foundation is a community-based nonprofit founded in 2018 in Kenya. Education for vulnerable children, including children with special needs, is central to its mission.',
+    'SeedPower Foundation is a non-profit Community Based Organization founded in 2018, transforming lives through community empowerment.',
   alternates: {
     canonical: '/who-we-are',
   },
@@ -277,6 +277,71 @@ export default function WhoWeArePage() {
         </Container>
       </Section>
 
+      <Section background="white" aria-labelledby="our-story-heading">
+        <Container variant="narrow">
+          <div className="space-y-5">
+            <Heading
+              variant="h2"
+              id="our-story-heading"
+              className="text-[var(--color-text-primary)]"
+            >
+              Our Story
+            </Heading>
+            <Text variant="body-lg" className="text-[var(--color-text-secondary)]">
+              SeedPower Foundation is a non-profit Community Based Organization
+              committed to transforming lives through community empowerment.
+            </Text>
+            <Text variant="body-lg" className="text-[var(--color-text-secondary)]">
+              Founded in 2018, we exist to uplift and empower vulnerable
+              children, youth, and women in our communities.
+            </Text>
+            <Text variant="body-lg" className="text-[var(--color-text-secondary)]">
+              We believe every person is created with purpose. Our work is to
+              plant seeds of hope, opportunity, and knowledge — and nurture them
+              until lives are changed.
+            </Text>
+            <p className="border-l-4 border-[var(--color-brand)] bg-[var(--color-brand-surface)] px-5 py-4 font-[var(--font-heading)] text-xl font-semibold leading-relaxed text-[var(--color-brand)] tablet:text-2xl">
+              Planting Seeds of Hope, Nurturing Potential, Transforming Lives.
+            </p>
+          </div>
+        </Container>
+      </Section>
+
+      <Section background="warm" aria-labelledby="statement-of-faith-heading">
+        <Container variant="narrow">
+          <div className="space-y-5">
+            <Heading
+              variant="h2"
+              id="statement-of-faith-heading"
+              className="text-[var(--color-text-primary)]"
+            >
+              Statement of Faith
+            </Heading>
+            <Text variant="body-lg" className="text-[var(--color-text-secondary)]">
+              Rooted in our faith in Jesus Christ, we believe that God calls us
+              to plant seeds of hope, knowledge, love and opportunity in the
+              lives of those we serve. Through education, compassionate service
+              and community empowerment, we faithfully nurture these seeds,
+              trusting God to bring growth, transformation and lasting change.
+            </Text>
+            <Text variant="body-lg" className="font-semibold text-[var(--color-text-primary)]">
+              We believe that our responsibility is to plant and nurture, but it
+              is God who gives the growth.
+            </Text>
+            <figure className="m-0 rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-page)] p-6 tablet:p-8">
+              <blockquote className="m-0 font-[var(--font-heading)] text-lg leading-relaxed text-[var(--color-brand)] tablet:text-xl">
+                “I planted the seed, Apollos watered it, but God has been making
+                it grow. So neither the one who plants nor the one who waters is
+                anything, but only God, who makes things grow.”
+              </blockquote>
+              <figcaption className="mt-4 font-[var(--font-body)] text-sm font-semibold text-[var(--color-text-secondary)]">
+                — 1 Corinthians 3:6–7 (NIV)
+              </figcaption>
+            </figure>
+          </div>
+        </Container>
+      </Section>
+
       <Section
         background="white"
         aria-labelledby="founders-heading"
@@ -303,20 +368,44 @@ export default function WhoWeArePage() {
               >
                 Our Founders
               </Heading>
-              <Text
-                variant="body-lg"
-                className="mt-5 max-w-[850px] leading-relaxed text-[var(--color-text-secondary)]"
-              >
-                Beldon Okeyo and Peter Opinya bring more than 13 years of
-                experience working with vulnerable communities. After working
-                with different communities and training and benchmarking with
-                educational institutions in Africa and the USA, they were
-                inspired to start SeedPower in Kenya in 2018. Their shared
-                childhood experiences led them to give back by helping
-                vulnerable communities realise their potential and become
-                agents of transformation; SeedPower was established in
-                September 2018 and registered in 2019.
-              </Text>
+              <div className="mt-5 max-w-[850px] space-y-4">
+                <Text
+                  variant="body-lg"
+                  className="leading-relaxed text-[var(--color-text-secondary)]"
+                >
+                  Beldon Okeyo and Peter Opinya, co-founders of SeedPower
+                  Foundation, bring over 14 years of experience in serving and
+                  empowering vulnerable communities.
+                </Text>
+                <Text
+                  variant="body-lg"
+                  className="leading-relaxed text-[var(--color-text-secondary)]"
+                >
+                  Inspired by their shared childhood experiences, extensive
+                  community engagement, professional training and exposure to
+                  educational institutions across Africa and the United States,
+                  they developed a shared vision of restoring hope and creating
+                  meaningful opportunities for vulnerable children and
+                  communities.
+                </Text>
+                <Text
+                  variant="body-lg"
+                  className="leading-relaxed text-[var(--color-text-secondary)]"
+                >
+                  Driven by their faith in God and passion for giving back to
+                  society, they established SeedPower Foundation in September
+                  2018, with official registration following in 2019.
+                </Text>
+                <Text
+                  variant="body-lg"
+                  className="leading-relaxed text-[var(--color-text-secondary)]"
+                >
+                  Their vision is to empower individuals and communities to
+                  realise their God-given potential, overcome barriers and
+                  become agents of positive and lasting transformation within
+                  their own communities.
+                </Text>
+              </div>
             </div>
 
             <div className="grid gap-5 tablet:grid-cols-2 tablet:gap-6 desktop:gap-5">
