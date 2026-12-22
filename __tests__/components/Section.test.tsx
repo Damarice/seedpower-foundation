@@ -26,30 +26,28 @@ describe('Section', () => {
   it('applies soft background variant', () => {
     const { container } = render(<Section background="soft">Soft</Section>);
     const el = container.firstChild as HTMLElement;
-    expect(el.className).toContain('bg-[var(--color-bg-soft)]');
+    expect(el.className).toContain('bg-[var(--color-accent-blue-soft)]');
     expect(el.className).toContain('text-[var(--color-text-primary)]');
   });
 
   it('applies warm background variant', () => {
     const { container } = render(<Section background="warm">Warm</Section>);
     const el = container.firstChild as HTMLElement;
-    expect(el.className).toContain('bg-[var(--color-bg-warm)]');
+    expect(el.className).toContain('bg-[var(--color-accent-gold-soft)]');
     expect(el.className).toContain('text-[var(--color-text-primary)]');
   });
 
-  it('applies brand background variant with on-brand text colour', () => {
+  it('keeps brand variant sections on the light page canvas', () => {
     const { container } = render(<Section background="brand">Brand</Section>);
     const el = container.firstChild as HTMLElement;
-    // a11y-shared #5: brand variant uses the bg-brand utility (not an arbitrary
-    // value) so the .bg-brand *:focus-visible rule matches and the focus ring is white.
-    expect(el.className).toContain('bg-brand');
-    expect(el.className).toContain('text-[var(--color-text-on-brand)]');
+    expect(el.className).toContain('bg-[var(--color-bg-page)]');
+    expect(el.className).toContain('text-[var(--color-text-primary)]');
   });
 
-  it('applies dark background variant with on-dark text colour', () => {
+  it('applies a navy dark variant with on-dark text', () => {
     const { container } = render(<Section background="dark">Dark</Section>);
     const el = container.firstChild as HTMLElement;
-    expect(el.className).toContain('bg-[var(--color-bg-dark)]');
+    expect(el.className).toContain('bg-[var(--color-accent-navy)]');
     expect(el.className).toContain('text-[var(--color-text-on-dark)]');
   });
 

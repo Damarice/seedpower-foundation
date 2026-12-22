@@ -113,7 +113,7 @@ export function Header() {
                 href="/give/donate"
                 variant="primary"
                 size="sm"
-                className="!rounded-full !px-5 !py-2.5 !font-semibold shadow-sm"
+                className="!rounded-full !border-[var(--color-accent-red)] !bg-[var(--color-accent-red)] !px-5 !py-2.5 !font-semibold !text-white shadow-sm hover:!bg-[#a62c23]"
               >
                 Donate
               </ButtonLink>

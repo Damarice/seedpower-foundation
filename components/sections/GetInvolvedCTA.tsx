@@ -54,7 +54,13 @@ export function GetInvolvedCTA({ columns }: GetInvolvedCTAProps) {
               className="group flex h-full flex-col items-start gap-4 rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-page)] p-6 text-left shadow-[0_8px_24px_rgba(33,31,32,0.06)] transition-[transform,background-color,box-shadow] duration-[var(--transition-std)] [@media(hover:hover)]:hover:-translate-y-1 [@media(hover:hover)]:hover:shadow-[0_16px_40px_rgba(33,31,32,0.12)] motion-reduce:transition-none tablet:p-7 desktop:p-8"
             >
               <div
-                className="flex h-14 w-14 items-center justify-center rounded-full bg-[var(--color-brand-surface)] text-[var(--color-brand)] transition-transform duration-[var(--transition-std)] [@media(hover:hover)]:group-hover:scale-105 motion-reduce:transition-none"
+                className={`flex h-14 w-14 items-center justify-center rounded-full transition-transform duration-[var(--transition-std)] [@media(hover:hover)]:group-hover:scale-105 motion-reduce:transition-none ${
+                  index % 3 === 0
+                    ? 'bg-[var(--color-accent-green)] text-white'
+                    : index % 3 === 1
+                      ? 'bg-[var(--color-accent-gold)] text-[var(--color-accent-navy)]'
+                      : 'bg-[var(--color-accent-red)] text-white'
+                }`}
                 aria-hidden="true"
               >
                 {column.icon}
@@ -76,7 +82,7 @@ export function GetInvolvedCTA({ columns }: GetInvolvedCTAProps) {
                 size="default"
                 className={`mt-auto !rounded-full ${
                   index === 0
-                    ? '!border-[var(--color-brand)] !bg-[var(--color-brand)] !text-white !shadow-sm hover:!bg-[var(--color-brand-hover)]'
+                    ? '!border-[var(--color-accent-red)] !bg-[var(--color-accent-red)] !text-white !shadow-sm hover:!bg-[#a62c23]'
                     : '!border-[var(--color-brand)] !text-[var(--color-brand)] hover:!bg-[var(--color-brand-surface)] active:!bg-[var(--color-brand-active-surface)]'
                 }`}
               >

@@ -1,7 +1,8 @@
 /**
  * Typography primitives.
  * Uses CSS custom properties from tokens.css — no hardcoded values.
- * Font families: Manrope (headings H1–H4), Inter (body / UI).
+ * Font families: Bricolage Grotesque (headings H1–H4),
+ * Source Sans 3 (body / UI).
  *
  * Visual Design Direction v2.0 — Section 1.2.
  * Architecture v1.2 — Section 4.1.

@@ -138,7 +138,15 @@ export function ImpactStatsSection({
               >
                 <p
                   data-testid={`impact-counter-${stat.figure.replace(/[^\w]/g, '')}`}
-                  className="mb-0 font-[var(--font-heading)] text-[26px] font-bold leading-none tracking-tight tabular-nums text-[var(--color-brand)] tablet:text-[36px] desktop:text-[40px]"
+                  className={`mb-0 font-[var(--font-heading)] text-[26px] font-bold leading-none tracking-tight tabular-nums tablet:text-[36px] desktop:text-[40px] ${
+                    index % 4 === 0
+                      ? 'text-[var(--color-accent-green)]'
+                      : index % 4 === 1
+                        ? 'text-[var(--color-accent-gold)]'
+                        : index % 4 === 2
+                          ? 'text-[var(--color-accent-red)]'
+                          : 'text-[var(--color-accent-blue)]'
+                  }`}
                 >
                   <span className="sr-only">{stat.figure}</span>
                   <span aria-hidden="true">

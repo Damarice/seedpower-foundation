@@ -16,6 +16,8 @@ type SlideDirection = 'next' | 'previous';
 
 interface HeroSlide {
   headline: string;
+  accentHeadline: string;
+  headlineRest: string;
   description: string;
   cta: string;
   href: string;
@@ -26,6 +28,8 @@ interface HeroSlide {
 const slides: HeroSlide[] = [
   {
     headline: 'Every potential deserves a chance to shine.',
+    accentHeadline: 'Every potential',
+    headlineRest: 'deserves a chance to shine.',
     description:
       'Education for vulnerable children, especially children with special needs, is at the heart of our work.',
     cta: 'Discover Our Mission',
@@ -35,6 +39,8 @@ const slides: HeroSlide[] = [
   },
   {
     headline: 'Opening doors to brighter futures.',
+    accentHeadline: 'Opening doors',
+    headlineRest: 'to brighter futures.',
     description:
       'We create inclusive learning opportunities that help children reach their full potential.',
     cta: 'Explore Our Schools',
@@ -44,6 +50,8 @@ const slides: HeroSlide[] = [
   },
   {
     headline: 'Supporting children and communities.',
+    accentHeadline: 'Supporting children',
+    headlineRest: 'and communities.',
     description:
       'WASH, the food project in development, and community outreach complement our education work.',
     cta: `Explore ${COMPLEMENTARY_PROGRAMMES_TITLE}`,
@@ -202,37 +210,59 @@ export function HomeHeroCarousel() {
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-[#211f20]/75 via-[#211f20]/65 via-65% to-transparent"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(255,253,248,0.08)_0%,rgba(255,253,248,0.02)_58%,rgba(233,160,33,0.10)_100%)]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(0deg,rgba(33,31,32,0.3),transparent_58%)]"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(0deg,rgba(14,35,65,0.16),transparent_55%,rgba(233,160,33,0.05))]"
       />
 
-      <div className="mx-auto flex min-h-[inherit] w-full max-w-[var(--container-max)] flex-col justify-end px-[var(--container-padding-mobile)] pb-28 pt-12 tablet:px-[var(--container-padding-tablet)] tablet:pb-32">
+      <div className="mx-auto flex min-h-[inherit] w-full max-w-[var(--container-wide)] flex-col justify-end px-[var(--container-padding-mobile)] pb-16 pt-12 tablet:px-[var(--container-padding-tablet)] tablet:pb-20 desktop:pb-24">
         <div
           key={activeIndex}
           role="group"
           aria-roledescription="slide"
           aria-label={`${activeIndex + 1} of ${slides.length}`}
           aria-live="polite"
-          className={`max-w-[700px] ${
+          className={`relative max-w-[690px] overflow-hidden rounded-[var(--radius-lg)] border border-white/70 bg-[rgba(255,253,248,0.94)] px-6 py-7 shadow-[0_20px_60px_rgba(14,35,65,0.22)] backdrop-blur-sm tablet:px-9 tablet:py-9 desktop:px-11 desktop:py-10 ${
             slideDirection === 'next'
               ? 'hero-content-enter-next'
               : 'hero-content-enter-previous'
           }`}
         >
-          <h1 className="mb-5 max-w-[610px] font-[var(--font-heading)] text-[34px] font-bold leading-[1.08] tracking-[-0.025em] text-white tablet:text-[44px] desktop:mb-6 desktop:text-[56px] wide:text-[64px]">
-            {slide.headline}
+          <div aria-hidden="true" className="absolute inset-y-0 left-0 w-2">
+            <span className="absolute inset-x-0 top-0 h-1/3 bg-[var(--color-accent-green)]" />
+            <span className="absolute inset-x-0 top-1/3 h-1/3 bg-[var(--color-accent-gold)]" />
+            <span className="absolute inset-x-0 top-2/3 h-1/3 bg-[var(--color-accent-red)]" />
+          </div>
+          <div
+            aria-hidden="true"
+            className="mb-5 flex items-center gap-2"
+          >
+            <span className="h-1.5 w-10 rounded-full bg-[var(--color-accent-green)]" />
+            <span className="h-1.5 w-6 rounded-full bg-[var(--color-accent-gold)]" />
+            <span className="h-1.5 w-6 rounded-full bg-[var(--color-accent-red)]" />
+          </div>
+          <h1 className="mb-5 max-w-[610px] font-[var(--font-heading)] text-[34px] font-bold leading-[1.08] tracking-[-0.025em] text-[var(--color-accent-navy)] tablet:text-[44px] desktop:mb-6 desktop:text-[56px] wide:text-[64px]">
+            <span className={
+              activeIndex === 0
+                ? 'text-[var(--color-accent-green)]'
+                : activeIndex === 1
+                  ? 'text-[var(--color-accent-red)]'
+                  : 'text-[var(--color-accent-gold)]'
+            } style={{ color: activeIndex === 0 ? 'var(--color-accent-green)' : activeIndex === 1 ? 'var(--color-accent-red)' : '#8a6820' }}>
+              {slide.accentHeadline}
+            </span>{' '}
+            {slide.headlineRest}
           </h1>
-          <p className="mb-0 max-w-[560px] font-[var(--font-body)] text-base leading-[1.75] text-white/90 tablet:text-lg">
+          <p className="mb-0 max-w-[560px] font-[var(--font-body)] text-base leading-[1.75] text-[var(--color-text-secondary)] tablet:text-lg">
             {slide.description}
           </p>
           <div className="mt-7 tablet:mt-9">
             <ButtonLink
               href={slide.href}
               variant="primary"
-              className="group gap-3 !rounded-full !px-5 !py-3 !text-sm shadow-[0_8px_24px_rgba(0,0,0,0.2)] transition-[transform,box-shadow,background-color] hover:!shadow-[0_12px_28px_rgba(0,0,0,0.28)] tablet:!px-6 tablet:!text-base"
+              className="group gap-3 !rounded-full !border-[var(--color-accent-red)] !bg-[var(--color-accent-red)] !px-5 !py-3 !text-sm !text-white shadow-[0_8px_24px_rgba(0,0,0,0.2)] hover:!bg-[#a62c23] hover:!shadow-[0_12px_28px_rgba(0,0,0,0.28)] tablet:!px-6 tablet:!text-base"
             >
               {slide.cta}
               <svg

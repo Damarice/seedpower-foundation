@@ -1,23 +1,34 @@
-import { Manrope, Inter } from 'next/font/google';
+import { Bricolage_Grotesque, Open_Sans, Source_Sans_3 } from 'next/font/google';
 
 /**
- * Manrope — heading typeface
- * Used for H1–H4 across all pages (Visual Design Direction v2.0, Section 1.2)
+ * Bricolage Grotesque — heading typeface
+ * Used for H1–H4 across all pages.
  */
-export const manrope = Manrope({
-  weight: ['600', '700'],
+export const bricolageGrotesque = Bricolage_Grotesque({
+  weight: ['600', '700', '800'],
   subsets: ['latin'],
   display: 'swap',
-  variable: '--font-manrope',
+  variable: '--font-bricolage',
 });
 
 /**
- * Inter — body and UI typeface
- * Used for body text, navigation, buttons, labels, captions (Visual Design Direction v2.0, Section 1.2)
+ * Source Sans 3 — body and UI typeface
+ * Used for body text, navigation, buttons, labels, and captions.
  */
-export const inter = Inter({
+export const sourceSans = Source_Sans_3({
   weight: ['400', '500', '600'],
   subsets: ['latin'],
   display: 'swap',
-  variable: '--font-inter',
+  variable: '--font-source-sans',
+});
+
+/**
+ * Open Sans — navigation and header/UI typeface
+ * Matches the reference site's header and navigation typography.
+ */
+export const openSans = Open_Sans({
+  weight: ['400', '600', '700'],
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-open-sans',
 });

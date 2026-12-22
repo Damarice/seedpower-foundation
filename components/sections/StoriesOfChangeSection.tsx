@@ -70,7 +70,7 @@ export function StoriesOfChangeSection() {
         </div>
 
         <div className="grid grid-cols-1 items-stretch gap-6 tablet:grid-cols-2 tablet:gap-8">
-          {stories.map((story) => {
+          {stories.map((story, index) => {
             const isActive = activeStory === story.id;
 
             return (
@@ -89,6 +89,11 @@ export function StoriesOfChangeSection() {
                   'motion-reduce:transition-none',
                   '[@media(hover:hover)]:hover:-translate-y-1',
                   'desktop:aspect-[4/3] desktop:min-h-0',
+                  index % 3 === 0
+                    ? 'border-t-4 border-t-[var(--color-accent-green)]'
+                    : index % 3 === 1
+                      ? 'border-t-4 border-t-[var(--color-accent-gold)]'
+                      : 'border-t-4 border-t-[var(--color-accent-red)]',
                   isActive ? 'border-[var(--color-brand)] shadow-[var(--shadow-card)]' : '',
                 ].join(' ')}
               >

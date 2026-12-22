@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { manrope, inter } from '@/lib/fonts';
+import { bricolageGrotesque, openSans, sourceSans } from '@/lib/fonts';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { SiteInteractions } from '@/components/layout/SiteInteractions';
@@ -56,7 +56,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${manrope.variable} ${inter.variable}`}
+      className={`${bricolageGrotesque.variable} ${openSans.variable} ${sourceSans.variable}`}
     >
       <body>
         {/*

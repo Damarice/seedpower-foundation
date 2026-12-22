@@ -17,10 +17,10 @@ export interface SectionProps extends HTMLAttributes<HTMLElement> {
 
 const backgroundStyles: Record<SectionBackground, string> = {
   white: 'bg-[var(--color-bg-page)] text-[var(--color-text-primary)]',
-  soft: 'bg-[var(--color-bg-soft)] text-[var(--color-text-primary)]',
-  warm: 'bg-[var(--color-bg-warm)] text-[var(--color-text-primary)]',
-  brand: 'bg-brand text-[var(--color-text-on-brand)]',
-  dark: 'bg-[var(--color-bg-dark)] text-[var(--color-text-on-dark)]',
+  soft: 'bg-[var(--color-accent-blue-soft)] text-[var(--color-text-primary)]',
+  warm: 'bg-[var(--color-accent-gold-soft)] text-[var(--color-text-primary)]',
+  brand: 'bg-[var(--color-bg-page)] text-[var(--color-text-primary)]',
+  dark: 'bg-[var(--color-accent-navy)] text-[var(--color-text-on-dark)]',
 };
 
 const baseStyles = [

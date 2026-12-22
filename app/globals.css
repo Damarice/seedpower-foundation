@@ -104,36 +104,6 @@
   min-height: max(540px, min(76dvh, 760px));
 }
 
-@layer base {
-  body:has(.home-page) {
-    --color-brand: #006838;
-    --color-brand-hover: #05683a;
-    --color-brand-active: #004b2b;
-    --color-brand-surface: #eef5e8;
-    --color-brand-active-surface: #e2efd2;
-    --color-text-primary: #211f20;
-    --color-text-secondary: #535b54;
-    --color-bg-soft: #f7f8f3;
-    --color-bg-warm: #f1f3ed;
-    --color-bg-dark: #211f20;
-    --color-border: #e1e7df;
-    --color-brand-accent: #89c142;
-    --font-heading: Georgia, 'Times New Roman', serif;
-  }
-}
-
-@layer base {
-  body:has(.who-we-are-page) {
-    --font-heading: Georgia, 'Times New Roman', serif;
-  }
-}
-
-@layer base {
-  body:has(.what-we-do-page) {
-    --font-heading: Georgia, 'Times New Roman', serif;
-  }
-}
-
 /* ─── Box model ─────────────────────────────────────────────────── */
 @layer base {
 *, *::before, *::after {
@@ -288,7 +258,8 @@ html {
 }
 
 body {
-  font-family: var(--font-body);
+  font-family: var(--font-open-sans), Helvetica, Arial, sans-serif;
+  font-weight: 500;
   font-size: var(--text-body);
   line-height: var(--text-body--lh);
   color: var(--color-text-primary);
@@ -296,6 +267,41 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   min-height: 100vh;
+}
+
+/* Match the reference's typography roles throughout the site:
+   Bricolage Grotesque for display/headings and Source Sans 3 for all UI/body copy. */
+label {
+  font-family: var(--font-body);
+}
+
+nav,
+header,
+header a {
+  font-family: var(--font-navigation);
+}
+
+button,
+select {
+  font-family: var(--font-body);
+}
+
+input,
+textarea {
+  font-family: var(--font-navigation);
+}
+
+h1, h2, h3, h4, h5, h6,
+.font-heading {
+  font-family: var(--font-heading);
+}
+
+p,
+dd,
+dt,
+figcaption,
+blockquote {
+  font-family: var(--font-body);
 }
 
 /* ─── Focus indicator ───────────────────────────────────────────── */
@@ -324,8 +330,12 @@ body {
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading);
   color: var(--color-text-primary);
-  font-weight: var(--font-weight-bold);
+  font-weight: 800;
   line-height: 1.25;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 800 !important;
 }
 
 /*
@@ -341,10 +351,93 @@ h1, h2, h3, h4, h5, h6 {
 
 p {
   margin-bottom: var(--space-4);
+  font-weight: 500;
 }
 
 p:last-child {
   margin-bottom: 0;
+}
+
+/* Global visual-accent rhythm for all inner pages.
+   Keep surfaces light and readable; place the sample site's colors in
+   headings, top rules, cards, icons, and restrained calls to action. */
+main > section:not(.home-hero) {
+  border-top: 5px solid var(--color-accent-green);
+}
+
+main > section:not(.home-hero):nth-of-type(4n + 2) {
+  border-top-color: var(--color-accent-red);
+}
+
+main > section:not(.home-hero):nth-of-type(4n + 3) {
+  border-top-color: var(--color-accent-gold);
+}
+
+main > section:not(.home-hero):nth-of-type(4n + 4) {
+  border-top-color: var(--color-accent-blue);
+}
+
+main > section:not(.home-hero):nth-of-type(4n + 1) h2,
+main > section:not(.home-hero):nth-of-type(4n + 1) h3 {
+  color: var(--color-brand);
+}
+
+main > section:not(.home-hero):nth-of-type(4n + 2) h2,
+main > section:not(.home-hero):nth-of-type(4n + 2) h3 {
+  color: var(--color-accent-red);
+}
+
+main > section:not(.home-hero):nth-of-type(4n + 3) h2,
+main > section:not(.home-hero):nth-of-type(4n + 3) h3 {
+  color: #8a6820;
+}
+
+main > section:not(.home-hero):nth-of-type(4n + 4) h2,
+main > section:not(.home-hero):nth-of-type(4n + 4) h3 {
+  color: var(--color-accent-blue);
+}
+
+/* White/cream is the default page canvas. Accents belong primarily to
+   typography and actions, not to whole-page section backgrounds. */
+
+.bg-brand h1, .bg-brand h2, .bg-brand h3,
+.bg-brand h4, .bg-brand h5, .bg-brand h6,
+[class*="bg-[var(--color-bg-dark)]"] h1,
+[class*="bg-[var(--color-bg-dark)]"] h2,
+[class*="bg-[var(--color-bg-dark)]"] h3,
+[class*="bg-[var(--color-bg-dark)]"] h4,
+[class*="bg-[var(--color-bg-dark)]"] h5,
+[class*="bg-[var(--color-bg-dark)]"] h6 {
+  color: var(--color-text-on-dark) !important;
+}
+
+[class*="bg-[var(--color-accent-navy)]"] h1,
+[class*="bg-[var(--color-accent-navy)]"] h2,
+[class*="bg-[var(--color-accent-navy)]"] h3,
+[class*="bg-[var(--color-accent-navy)]"] h4,
+[class*="bg-[var(--color-accent-navy)]"] h5,
+[class*="bg-[var(--color-accent-navy)]"] h6 {
+  color: var(--color-text-on-dark) !important;
+}
+
+.home-hero [role="group"] h1 {
+  color: var(--color-accent-navy) !important;
+}
+
+.home-hero [role="group"] h1 span {
+  color: inherit;
+}
+
+.home-hero [role="group"] h1 span.text-\[var\(--color-accent-green\)\] {
+  color: var(--color-accent-green) !important;
+}
+
+.home-hero [role="group"] h1 span.text-\[var\(--color-accent-red\)\] {
+  color: var(--color-accent-red) !important;
+}
+
+.home-hero [role="group"] h1 span.text-\[var\(--color-accent-gold\)\] {
+  color: #8a6820 !important;
 }
 
 /* ─── Links ─────────────────────────────────────────────────────── */
@@ -360,8 +453,12 @@ img, picture, video, canvas, svg {
 }
 
 /* ─── Form elements ─────────────────────────────────────────────── */
-input, button, textarea, select {
+input, textarea, select {
   font: inherit;
+}
+
+button {
+  font-family: var(--font-body);
 }
 
 }

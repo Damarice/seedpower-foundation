@@ -89,7 +89,21 @@ export function ButtonLink({
 }: ButtonLinkProps) {
   const resolvedSize =
     variant === 'ghost' ? ghostSizeStyles[size] : sizeStyles[size];
-  const classes = cn(baseStyles, variantStyles[variant], resolvedSize, className);
+  const label = typeof children === 'string' ? children : '';
+  const isDonateButton =
+    variant === 'primary' &&
+    (href === '/give/donate' ||
+      /^donate(?: now)?$/i.test(label.trim()));
+  const donateStyles = isDonateButton
+    ? '!border-[var(--color-accent-red)] !bg-[var(--color-accent-red)] !text-white hover:!bg-[#a62c23]'
+    : '';
+  const classes = cn(
+    baseStyles,
+    variantStyles[variant],
+    resolvedSize,
+    donateStyles,
+    className
+  );
   const shouldOpenExternal = external ?? isExternal(href);
 
   if (shouldOpenExternal) {

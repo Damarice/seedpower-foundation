@@ -168,7 +168,7 @@ describe('HomePage', () => {
   it('keeps the Get Involved section on the accessible light surface', () => {
     render(<HomePage />);
     const region = screen.getByRole('region', { name: /get involved/i });
-    expect(region.className).toContain('bg-[var(--color-bg-soft)]');
+    expect(region.className).toContain('bg-[var(--color-accent-blue-soft)]');
   });
 
   it('passes axe accessibility check', async () => {

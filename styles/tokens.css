@@ -7,14 +7,14 @@
 
 @theme {
   /* ─── Brand Colours ─────────────────────────────────────────── */
-  --color-brand:         #2D5016;
+  --color-brand:         #2d5016;
   --color-brand-hover:   #1f3a0f;
   --color-brand-active:  #172a08;
   --color-brand-surface: #f0f4e8;
 
   /* ─── Text Colours ───────────────────────────────────────────── */
-  --color-text-primary:          #1a1a1a;
-  --color-text-secondary:        #666666;
+  --color-text-primary:          #211f20;
+  --color-text-secondary:        #4d5a68;
   --color-text-disabled:         #505050;
   --color-text-on-brand:         #ffffff;
   --color-text-on-dark:          #ffffff;
@@ -24,24 +24,38 @@
 
   /* ─── Background Colours ─────────────────────────────────────── */
   --color-bg-page:     #ffffff;
-  --color-bg-soft:     #f9faf8;
-  --color-bg-warm:     #f5f3f0;
-  --color-bg-dark:     #1a1a1a;
+  --color-bg-soft:     #fafafa;
+  --color-bg-warm:     #fffdf8;
+  --color-bg-dark:     #2d5016;
   --color-bg-disabled: #cccccc;
-  --color-bg-dark-hover:        #333333;
-  --color-bg-dark-active:       #111111;
+  --color-bg-dark-hover:        #1f3a0f;
+  --color-bg-dark-active:       #172a08;
   --color-brand-active-surface: #e3ecd8;
 
   /* ─── Border Colours ─────────────────────────────────────────── */
-  --color-border:           #e0e0e0;
+  --color-border:           #ddd5c6;
   --color-border-separator: #888888;
+
+  /* ─── Petra-inspired accents ────────────────────────────────── */
+  --color-accent-navy: #0e2341;
+  --color-accent-blue: #16304f;
+  --color-accent-red: #c8372c;
+  --color-accent-gold: #e9a021;
+  --color-accent-green: #0f7a4f;
+  --color-accent-cream: #fffdf8;
+  --color-accent-warm: #f1ece1;
+  --color-accent-green-soft: #e8f3ec;
+  --color-accent-red-soft: #fbeceb;
+  --color-accent-gold-soft: #fdf3e0;
+  --color-accent-blue-soft: #e6eef8;
 
   /* ─── Semantic Colours ───────────────────────────────────────── */
   --color-error: #b91c1c;
 
   /* ─── Font Families ──────────────────────────────────────────── */
-  --font-heading: var(--font-manrope), system-ui, sans-serif;
-  --font-body:    var(--font-inter), system-ui, sans-serif;
+  --font-heading: var(--font-bricolage), system-ui, sans-serif;
+  --font-body:    var(--font-source-sans), system-ui, sans-serif;
+  --font-navigation: var(--font-open-sans), Helvetica, Arial, sans-serif;
 
   /* ─── Type Scale — Mobile-first (base = mobile) ──────────────── */
   /* Hero H1 */
@@ -149,7 +163,7 @@
   --transition-slow: 300ms ease-out;
 
   /* ─── Focus Ring ─────────────────────────────────────────────── */
-  --focus-ring-color:  #2D5016;
+  --focus-ring-color:  #2d5016;
   --focus-ring-width:  2px;
   --focus-ring-offset: 3px;
   --focus-ring-style:  solid;
