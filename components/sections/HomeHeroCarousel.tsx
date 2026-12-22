@@ -210,11 +210,11 @@ export function HomeHeroCarousel() {
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(255,253,248,0.08)_0%,rgba(255,253,248,0.02)_58%,rgba(233,160,33,0.10)_100%)]"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(14,35,65,0.68)_0%,rgba(14,35,65,0.38)_52%,rgba(14,35,65,0.08)_100%)]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(0deg,rgba(14,35,65,0.16),transparent_55%,rgba(233,160,33,0.05))]"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(0deg,rgba(14,35,65,0.30),transparent_58%)]"
       />
 
       <div className="mx-auto flex min-h-[inherit] w-full max-w-[var(--container-wide)] flex-col justify-end px-[var(--container-padding-mobile)] pb-16 pt-12 tablet:px-[var(--container-padding-tablet)] tablet:pb-20 desktop:pb-24">
@@ -224,17 +224,12 @@ export function HomeHeroCarousel() {
           aria-roledescription="slide"
           aria-label={`${activeIndex + 1} of ${slides.length}`}
           aria-live="polite"
-          className={`relative max-w-[690px] overflow-hidden rounded-[var(--radius-lg)] border border-white/70 bg-[rgba(255,253,248,0.94)] px-6 py-7 shadow-[0_20px_60px_rgba(14,35,65,0.22)] backdrop-blur-sm tablet:px-9 tablet:py-9 desktop:px-11 desktop:py-10 ${
+          className={`relative max-w-[690px] ${
             slideDirection === 'next'
               ? 'hero-content-enter-next'
               : 'hero-content-enter-previous'
           }`}
         >
-          <div aria-hidden="true" className="absolute inset-y-0 left-0 w-2">
-            <span className="absolute inset-x-0 top-0 h-1/3 bg-[var(--color-accent-green)]" />
-            <span className="absolute inset-x-0 top-1/3 h-1/3 bg-[var(--color-accent-gold)]" />
-            <span className="absolute inset-x-0 top-2/3 h-1/3 bg-[var(--color-accent-red)]" />
-          </div>
           <div
             aria-hidden="true"
             className="mb-5 flex items-center gap-2"
@@ -243,19 +238,19 @@ export function HomeHeroCarousel() {
             <span className="h-1.5 w-6 rounded-full bg-[var(--color-accent-gold)]" />
             <span className="h-1.5 w-6 rounded-full bg-[var(--color-accent-red)]" />
           </div>
-          <h1 className="mb-5 max-w-[610px] font-[var(--font-heading)] text-[34px] font-bold leading-[1.08] tracking-[-0.025em] text-[var(--color-accent-navy)] tablet:text-[44px] desktop:mb-6 desktop:text-[56px] wide:text-[64px]">
+          <h1 className="mb-5 max-w-[610px] font-[var(--font-heading)] text-[34px] font-bold leading-[1.08] tracking-[-0.025em] text-white tablet:text-[44px] desktop:mb-6 desktop:text-[56px] wide:text-[64px]">
             <span className={
               activeIndex === 0
                 ? 'text-[var(--color-accent-green)]'
                 : activeIndex === 1
                   ? 'text-[var(--color-accent-red)]'
                   : 'text-[var(--color-accent-gold)]'
-            } style={{ color: activeIndex === 0 ? 'var(--color-accent-green)' : activeIndex === 1 ? 'var(--color-accent-red)' : '#8a6820' }}>
+            } style={{ color: activeIndex === 0 ? '#89c142' : activeIndex === 1 ? '#cf2e2e' : '#f2b443' }}>
               {slide.accentHeadline}
             </span>{' '}
             {slide.headlineRest}
           </h1>
-          <p className="mb-0 max-w-[560px] font-[var(--font-body)] text-base leading-[1.75] text-[var(--color-text-secondary)] tablet:text-lg">
+          <p className="mb-0 max-w-[560px] font-[var(--font-body)] text-base leading-[1.75] text-white/90 tablet:text-lg">
             {slide.description}
           </p>
           <div className="mt-7 tablet:mt-9">

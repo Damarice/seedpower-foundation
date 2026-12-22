@@ -421,7 +421,7 @@ main > section:not(.home-hero):nth-of-type(4n + 4) h3 {
 }
 
 .home-hero [role="group"] h1 {
-  color: var(--color-accent-navy) !important;
+  color: #ffffff !important;
 }
 
 .home-hero [role="group"] h1 span {
