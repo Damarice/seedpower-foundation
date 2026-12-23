@@ -394,12 +394,19 @@ blockquote {
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading);
   color: var(--color-text-primary);
-  font-weight: 800;
+  font-weight: 400;
   line-height: 1.25;
 }
 
-h1, h2, h3, h4, h5, h6 {
-  font-weight: 800 !important;
+h3, h4, h5, h6 {
+  font-family: var(--font-body);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+h1, h2 {
+  font-weight: 400;
+  letter-spacing: -0.025em;
 }
 
 /*

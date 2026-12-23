@@ -1,33 +1,22 @@
-import { Bricolage_Grotesque, Open_Sans, Source_Sans_3 } from 'next/font/google';
+import { Abril_Fatface, Open_Sans } from 'next/font/google';
 
 /**
- * Bricolage Grotesque — heading typeface
- * Used for H1–H4 across all pages.
+ * Abril Fatface — selected editorial display typeface.
+ * Used for large H1 and H2 headings to provide a confident NGO editorial voice.
  */
-export const bricolageGrotesque = Bricolage_Grotesque({
-  weight: ['600', '700', '800'],
+export const abrilFatface = Abril_Fatface({
+  weight: ['400'],
   subsets: ['latin'],
   display: 'swap',
-  variable: '--font-bricolage',
-});
-
-/**
- * Source Sans 3 — body and UI typeface
- * Used for body text, navigation, buttons, labels, and captions.
- */
-export const sourceSans = Source_Sans_3({
-  weight: ['400', '500', '600'],
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--font-source-sans',
+  variable: '--font-abril',
 });
 
 /**
  * Open Sans — navigation and header/UI typeface
- * Matches the reference site's header and navigation typography.
+ * Used for body, navigation, buttons, labels, and captions.
  */
 export const openSans = Open_Sans({
-  weight: ['400', '600', '700'],
+  weight: ['400', '500', '600', '700', '800'],
   subsets: ['latin'],
   display: 'swap',
   variable: '--font-open-sans',

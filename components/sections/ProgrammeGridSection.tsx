@@ -28,10 +28,10 @@ export function ProgrammeGridSection({
   return (
     <section
       aria-labelledby="programmes-heading"
-      className="bg-[var(--color-bg-soft)] py-16 tablet:py-20 desktop:py-24"
+      className="bg-[var(--color-bg-warm)] py-16 tablet:py-20 desktop:py-24"
     >
       <Container>
-        <div className="mb-12 tablet:mb-14 desktop:mb-16">
+        <div className="mb-12 border-t border-[var(--color-border)] pt-7 tablet:mb-14 desktop:mb-16 desktop:pt-9">
           <h2
             id="programmes-heading"
             className="mb-7 font-[var(--font-heading)] text-[length:var(--text-h2)] font-bold leading-[var(--text-h2--lh)] tracking-[-0.025em] text-[var(--color-text-primary)] tablet:mb-9"
@@ -47,7 +47,7 @@ export function ProgrammeGridSection({
 
         {/* Programme grid */}
         <div
-          className="grid grid-cols-1 items-stretch gap-6 tablet:grid-cols-2 tablet:gap-8"
+          className="grid grid-cols-1 items-stretch gap-6 tablet:grid-cols-2 tablet:gap-8 desktop:grid-cols-[1.12fr_0.88fr]"
         >
           {programmes.map((programme, index) => (
             <ProgrammeCard
@@ -55,6 +55,7 @@ export function ProgrammeGridSection({
               {...programme}
               className={[
                 programme.className,
+                index === 0 ? 'desktop:self-stretch' : 'desktop:mt-12',
                 index % 3 === 0
                   ? 'border-t-4 border-t-[var(--color-accent-green)]'
                   : index % 3 === 1

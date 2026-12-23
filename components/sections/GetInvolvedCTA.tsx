@@ -33,8 +33,12 @@ export function GetInvolvedCTA({ columns }: GetInvolvedCTAProps) {
     <Section
       background="soft"
       aria-labelledby="get-involved-heading"
-      className="py-16 tablet:py-20 desktop:py-24"
+      className="relative isolate overflow-hidden py-16 tablet:py-20 desktop:py-24"
     >
+      <div
+        aria-hidden="true"
+        className="absolute right-0 top-0 h-28 w-[38%] bg-[var(--color-accent-gold)]/20"
+      />
       <Container>
         <h2
           id="get-involved-heading"

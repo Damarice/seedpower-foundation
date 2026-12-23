@@ -217,7 +217,7 @@ export function HomeHeroCarousel() {
         className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(0deg,rgba(32,31,31,0.48),transparent_58%)]"
       />
 
-      <div className="mx-auto flex min-h-[inherit] w-full max-w-[var(--container-wide)] flex-col justify-end px-[var(--container-padding-mobile)] pb-16 pt-12 tablet:px-[var(--container-padding-tablet)] tablet:pb-20 desktop:pb-24">
+      <div className="mx-auto flex min-h-[inherit] w-full max-w-[var(--container-wide)] flex-col justify-center px-[var(--container-padding-mobile)] py-16 tablet:px-[var(--container-padding-tablet)] tablet:py-20">
         <div
           key={activeIndex}
           role="group"
@@ -238,19 +238,10 @@ export function HomeHeroCarousel() {
             <span className="h-1.5 w-6 rounded-full bg-[var(--color-accent-gold)]" />
             <span className="h-1.5 w-6 rounded-full bg-[var(--color-accent-red)]" />
           </div>
-          <h1 className="hero-load-heading mb-5 max-w-[610px] font-[var(--font-heading)] text-[34px] font-bold leading-[1.08] tracking-[-0.025em] text-white tablet:text-[44px] desktop:mb-6 desktop:text-[56px] wide:text-[64px]">
-            <span className={
-              activeIndex === 0
-                ? 'text-[var(--color-accent-green-hero)]'
-                : activeIndex === 1
-                  ? 'text-[var(--color-accent-red-hero)]'
-                  : 'text-[var(--color-accent-gold-hero)]'
-            } style={{ textShadow: '0 2px 18px rgba(32,31,31,0.72)' }}>
-              {slide.accentHeadline}
-            </span>{' '}
-            {slide.headlineRest}
+          <h1 className="hero-load-heading mb-5 max-w-[820px] font-[var(--font-heading)] text-[34px] font-normal leading-[1.02] tracking-[0.01em] text-white tablet:text-[52px] desktop:mb-6 desktop:text-[68px] wide:text-[76px]" style={{ textShadow: '0 3px 24px rgba(32,31,31,0.72)' }}>
+            {slide.headline}
           </h1>
-          <p className="hero-load-description mb-0 max-w-[560px] font-[var(--font-body)] text-base leading-[1.75] text-white/90 tablet:text-lg">
+          <p className="hero-load-description mb-0 max-w-[620px] border-l-2 border-[var(--color-accent-gold)] pl-5 font-[var(--font-body)] text-[15px] leading-[1.7] text-white tablet:text-lg">
             {slide.description}
           </p>
           <div className="hero-load-actions mt-7 tablet:mt-9">

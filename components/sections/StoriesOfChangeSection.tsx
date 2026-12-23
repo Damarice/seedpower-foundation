@@ -41,21 +41,21 @@ export function StoriesOfChangeSection() {
   return (
     <section
       aria-labelledby="stories-of-change-heading"
-      className="bg-[var(--color-bg-warm)] py-16 tablet:py-20 desktop:py-24"
+      className="bg-[var(--color-bg-dark)] py-16 text-[var(--color-text-on-dark)] tablet:py-20 desktop:py-24"
     >
       <Container>
         <div className="mb-10 flex flex-col gap-5 tablet:mb-12 tablet:flex-row tablet:items-end tablet:justify-between desktop:mb-16">
           <div className="max-w-[680px]">
-            <p className="mb-3 font-[var(--font-body)] text-[12px] font-bold uppercase tracking-[0.16em] text-[var(--color-brand)]">
+            <p className="mb-3 font-[var(--font-body)] text-[12px] font-bold uppercase tracking-[0.16em] text-[var(--color-accent-gold)]">
               REAL STORIES. LASTING CHANGE.
             </p>
             <h2
               id="stories-of-change-heading"
-              className="mb-3 font-[var(--font-heading)] text-[length:var(--text-h2)] font-bold leading-[var(--text-h2--lh)] tracking-[-0.025em] text-[var(--color-text-primary)]"
+              className="mb-3 font-[var(--font-heading)] text-[length:var(--text-h2)] font-bold leading-[var(--text-h2--lh)] tracking-[-0.025em] text-white"
             >
               Stories of Change
             </h2>
-            <p className="max-w-[620px] font-[var(--font-body)] text-[length:var(--text-body-lg)] leading-relaxed text-[var(--color-text-secondary)]">
+            <p className="max-w-[620px] font-[var(--font-body)] text-[length:var(--text-body-lg)] leading-relaxed text-white/75">
               Discover the people and communities moving towards a brighter future.
             </p>
           </div>
@@ -63,7 +63,7 @@ export function StoriesOfChangeSection() {
             href="/impact/success-stories"
             variant="ghost"
             size="default"
-            className="shrink-0 !rounded-full"
+            className="shrink-0 !rounded-full !border-white/70 !text-white hover:!bg-white/10"
           >
             View All Stories
           </ButtonLink>

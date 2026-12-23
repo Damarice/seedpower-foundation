@@ -33,21 +33,21 @@ describe('Section', () => {
   it('applies warm background variant', () => {
     const { container } = render(<Section background="warm">Warm</Section>);
     const el = container.firstChild as HTMLElement;
-    expect(el.className).toContain('bg-[var(--color-accent-gold-soft)]');
+    expect(el.className).toContain('bg-[var(--color-accent-warm)]');
     expect(el.className).toContain('text-[var(--color-text-primary)]');
   });
 
-  it('keeps brand variant sections on the light page canvas', () => {
+  it('applies brand variant on brand background', () => {
     const { container } = render(<Section background="brand">Brand</Section>);
     const el = container.firstChild as HTMLElement;
-    expect(el.className).toContain('bg-[var(--color-bg-page)]');
-    expect(el.className).toContain('text-[var(--color-text-primary)]');
+    expect(el.className).toContain('bg-brand');
+    expect(el.className).toContain('text-[var(--color-text-on-brand)]');
   });
 
-  it('applies a navy dark variant with on-dark text', () => {
+  it('applies charcoal dark variant with on-dark text', () => {
     const { container } = render(<Section background="dark">Dark</Section>);
     const el = container.firstChild as HTMLElement;
-    expect(el.className).toContain('bg-[var(--color-accent-navy)]');
+    expect(el.className).toContain('bg-[var(--color-bg-dark)]');
     expect(el.className).toContain('text-[var(--color-text-on-dark)]');
   });
 

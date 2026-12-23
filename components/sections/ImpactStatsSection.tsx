@@ -106,9 +106,15 @@ export function ImpactStatsSection({
     <section
       ref={sectionRef}
       aria-label={ariaLabel}
-      className="home-impact-stats bg-[var(--color-bg-warm)] py-6 tablet:py-8 desktop:py-10"
+      className="home-impact-stats border-y border-[var(--color-border)] bg-[var(--color-bg-warm)] py-8 tablet:py-10 desktop:py-12"
     >
       <Container>
+        <div className="mb-5 flex items-center gap-4 tablet:mb-7">
+          <p className="shrink-0 font-[var(--font-body)] text-[11px] font-bold uppercase tracking-[0.18em] text-[var(--color-brand)]">
+            Our Impact
+          </p>
+          <span aria-hidden="true" className="h-px flex-1 bg-[var(--color-border)]" />
+        </div>
         <div
           className={`grid gap-y-7 px-2 py-4 tablet:gap-y-8 tablet:px-5 tablet:py-6 ${
             hasThreeStats
