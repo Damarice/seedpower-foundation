@@ -78,18 +78,18 @@ export default function HomePage() {
               communities, especially children at risk and those with special
               needs.
             </p>
-            <p className="desktop:border-t desktop:border-[var(--color-border)] desktop:pt-4">
+            <p>
               Through tuition-free, inclusive education and teacher development,
               we strive to ensure that every child has the opportunity to learn,
               grow and thrive, regardless of their circumstances or abilities.
             </p>
-            <p className="desktop:border-t desktop:border-[var(--color-border)] desktop:pt-4">
+            <p>
               Our educational mission is complemented by water, sanitation and
               hygiene (WASH) initiatives, food support and community outreach,
               reflecting Christ&apos;s call to serve others with love, compassion
               and dignity.
             </p>
-            <p className="desktop:border-t desktop:border-[var(--color-border)] desktop:pt-4">
+            <p>
               Through these efforts, we seek to restore hope, transform lives and
               empower communities, bearing witness to God&apos;s love through
               practical acts of service and ensuring that no child is left behind.

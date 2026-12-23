@@ -35,14 +35,11 @@ export function GetInvolvedCTA({ columns }: GetInvolvedCTAProps) {
       aria-labelledby="get-involved-heading"
       className="relative isolate overflow-hidden py-16 tablet:py-20 desktop:py-24"
     >
-      <div
-        aria-hidden="true"
-        className="absolute right-0 top-0 h-36 w-[42%] bg-[var(--color-accent-gold)]/25"
-      />
       <Container>
-        <div className="mb-10 grid gap-5 border-b border-[var(--color-border)] pb-8 tablet:mb-12 tablet:grid-cols-[1fr_0.75fr] tablet:items-end desktop:pb-10">
+        <div className="mb-10 grid gap-5 pb-2 tablet:mb-12 tablet:grid-cols-[1fr_0.75fr] tablet:items-end">
           <div>
-            <p className="mb-3 font-[var(--font-body)] text-[11px] font-bold uppercase tracking-[0.2em] text-[var(--color-brand)]">
+            <p className="mb-3 flex items-center gap-3 font-[var(--font-body)] text-[11px] font-bold uppercase tracking-[0.2em] text-[var(--color-brand)]">
+              <span aria-hidden="true" className="h-1 w-8 rounded-full bg-[var(--color-accent-gold)]" />
               Take part
             </p>
             <h2

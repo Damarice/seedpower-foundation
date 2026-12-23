@@ -334,7 +334,7 @@ body {
 }
 
 /* Match the reference's typography roles throughout the site:
-   Bricolage Grotesque for display/headings and Source Sans 3 for all UI/body copy. */
+   Bricolage Grotesque for display/headings and Open Sans for body/UI copy. */
 label {
   font-family: var(--font-body);
 }

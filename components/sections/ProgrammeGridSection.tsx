@@ -31,7 +31,7 @@ export function ProgrammeGridSection({
       className="bg-[var(--color-bg-warm)] py-16 tablet:py-20 desktop:py-24"
     >
       <Container>
-        <div className="mb-12 border-t border-[var(--color-border)] pt-7 tablet:mb-14 desktop:mb-16 desktop:pt-9">
+        <div className="mb-12 tablet:mb-14 desktop:mb-16">
           <p className="mb-4 font-[var(--font-body)] text-[11px] font-bold uppercase tracking-[0.2em] text-[var(--color-brand)]">
             Our work
           </p>
@@ -58,11 +58,7 @@ export function ProgrammeGridSection({
               {...programme}
               className={[
                 programme.className,
-                index % 3 === 0
-                  ? 'border-t-4 border-t-[var(--color-accent-green)]'
-                  : index % 3 === 1
-                    ? 'border-t-4 border-t-[var(--color-accent-gold)]'
-                    : 'border-t-4 border-t-[var(--color-accent-red)]',
+                index % 2 === 0 ? 'border-t-2 border-t-[var(--color-accent-green)]' : 'border-t-2 border-t-[var(--color-accent-gold)]',
               ].filter(Boolean).join(' ')}
             />
           ))}
