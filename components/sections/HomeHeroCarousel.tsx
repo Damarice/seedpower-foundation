@@ -210,11 +210,11 @@ export function HomeHeroCarousel() {
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(32,31,31,0.82)_0%,rgba(32,31,31,0.58)_52%,rgba(32,31,31,0.20)_100%)]"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(32,31,31,0.52)_0%,rgba(32,31,31,0.34)_38%,rgba(32,31,31,0.08)_68%,transparent_100%)]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(0deg,rgba(32,31,31,0.48),transparent_58%)]"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(0deg,rgba(32,31,31,0.14),transparent_42%)]"
       />
 
       <div className="mx-auto flex min-h-[inherit] w-full max-w-[var(--container-wide)] flex-col justify-center px-[var(--container-padding-mobile)] py-16 tablet:px-[var(--container-padding-tablet)] tablet:py-20">
