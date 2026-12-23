@@ -160,11 +160,7 @@ export default function EducationPage() {
               </Heading>
               <Text variant="body-lg" className="text-[var(--color-text-secondary)]">
                 Through its partnership with Little Light House USA, SeedPower has
-                trained and empowered{' '}
-                <strong className="font-[var(--font-heading)] text-2xl text-[var(--color-brand)]">
-                  3,238
-                </strong>{' '}
-                education and community stakeholders across all 47 counties in
+                trained and empowered 3,238 education and community stakeholders across all 47 counties in
                 Kenya and beyond into East Africa. These initiatives strengthen
                 inclusive education practices, build professional capacity and
                 foster supportive learning environments where every child can thrive.

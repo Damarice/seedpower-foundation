@@ -248,7 +248,7 @@ export default function OtherProgramsPage() {
                 {foodProjectComponents.map((component) => (
                   <li
                     key={component}
-                    className="border-t border-[var(--color-border)] py-3"
+                    className="py-3"
                   >
                     <Text
                       variant="body"

@@ -238,9 +238,13 @@ export function HomeHeroCarousel() {
             <span className="h-1.5 w-6 rounded-full bg-[var(--color-accent-gold)]" />
             <span className="h-1.5 w-6 rounded-full bg-[var(--color-accent-red)]" />
           </div>
-          <h1 className="hero-load-heading mb-5 max-w-[860px] font-[var(--font-heading)] text-[38px] font-bold leading-[0.98] tracking-[-0.04em] text-white tablet:text-[58px] desktop:mb-6 desktop:text-[76px] wide:text-[84px]" style={{ textShadow: '0 2px 16px rgba(32,31,31,0.48)' }}>
+          <h1 className="hero-load-heading mb-5 max-w-[860px] font-[var(--font-heading)] text-[38px] font-bold leading-[0.98] tracking-[-0.04em] text-white tablet:text-[58px] desktop:mb-6 desktop:text-[76px] wide:text-[84px]">
             {slide.accentHeadline}{' '}
-            <span className="text-[#8AC143]">{slide.headlineRest}</span>
+            <span
+              className="text-[#8AC143] [text-shadow:0_1px_2px_rgba(0,0,0,0.72),0_0_18px_rgba(32,31,31,0.62)]"
+            >
+              {slide.headlineRest}
+            </span>
           </h1>
           <p className="hero-load-description mb-0 max-w-[620px] border-l-2 border-[var(--color-accent-gold)] pl-5 font-[var(--font-body)] text-[15px] leading-[1.7] text-white tablet:text-lg">
             {slide.description}

@@ -122,11 +122,11 @@ export function ProgrammePageHero({
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-r from-[#211f20]/75 via-[#211f20]/65 via-65% to-transparent"
+        className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-r from-[#211f20]/58 via-[#211f20]/38 via-65% to-transparent"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-10 bg-[linear-gradient(0deg,rgba(33,31,32,0.3),transparent_58%)]"
+        className="pointer-events-none absolute inset-0 z-10 bg-[linear-gradient(0deg,rgba(33,31,32,0.18),transparent_58%)]"
       />
       <Container>
         <div className="relative z-20 max-w-[680px]">

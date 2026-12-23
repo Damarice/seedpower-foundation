@@ -114,7 +114,7 @@ export function CampusSwitcher({ campuses }: CampusSwitcherProps) {
             tabIndex={0}
             hidden={!isActive}
           >
-            <article className="grid items-center gap-6 border-t border-[var(--color-border)] pt-8 desktop:grid-cols-2 desktop:gap-14">
+            <article className="grid items-center gap-6 desktop:grid-cols-2 desktop:gap-14">
               <div
                 className={`group relative aspect-[4/3] w-full overflow-hidden rounded-[var(--radius-md)] ${imageOnRight ? 'desktop:order-2' : ''}`}
               >
@@ -140,7 +140,7 @@ export function CampusSwitcher({ campuses }: CampusSwitcherProps) {
                     {campus.subtitle}
                   </p>
                 )}
-                <dl className="mb-5 grid grid-cols-2 gap-x-4 gap-y-3 border-y border-[var(--color-border)] py-4 tablet:grid-cols-3">
+                <dl className="mb-5 grid grid-cols-2 gap-x-4 gap-y-3 tablet:grid-cols-3">
                   <div>
                     <dt className="font-[var(--font-body)] text-xs font-semibold uppercase tracking-wide text-[var(--color-text-secondary)]">
                       Established

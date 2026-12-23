@@ -80,7 +80,7 @@ export default function ContactPage() {
           </Heading>
 
           <div className="grid gap-6 tablet:grid-cols-2 tablet:gap-10 desktop:max-w-[1000px]">
-            <div className="flex items-start gap-4 border-t border-[var(--color-border)] pt-6">
+            <div className="flex items-start gap-4">
               <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[var(--color-brand-surface)] text-[var(--color-brand)]">
                 <svg
                   className="h-5 w-5"
@@ -108,7 +108,7 @@ export default function ContactPage() {
               </div>
             </div>
 
-            <div className="flex items-start gap-4 border-t border-[var(--color-border)] pt-6">
+            <div className="flex items-start gap-4">
               <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[var(--color-brand-surface)] text-[var(--color-brand)]">
                 <svg
                   className="h-5 w-5"

@@ -121,7 +121,7 @@ export default function SponsorAChildPage() {
                   {educationAreas.map((area) => (
                     <li
                       key={area}
-                      className="border-t border-[var(--color-border)] py-4 font-[var(--font-body)] text-[length:var(--text-body)] leading-[var(--text-body--lh)] text-[var(--color-text-secondary)]"
+                      className="py-4 font-[var(--font-body)] text-[length:var(--text-body)] leading-[var(--text-body--lh)] text-[var(--color-text-secondary)]"
                     >
                       {area}
                     </li>
@@ -155,7 +155,7 @@ export default function SponsorAChildPage() {
                   {otherProgramAreas.map((area) => (
                     <li
                       key={area}
-                      className="border-t border-[var(--color-border)] py-4 font-[var(--font-body)] text-[length:var(--text-body)] leading-[var(--text-body--lh)] text-[var(--color-text-secondary)]"
+                      className="py-4 font-[var(--font-body)] text-[length:var(--text-body)] leading-[var(--text-body--lh)] text-[var(--color-text-secondary)]"
                     >
                       {area}
                     </li>

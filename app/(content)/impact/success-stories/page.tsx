@@ -229,7 +229,7 @@ export default function SuccessStoriesPage() {
             {campusWaterProjects.map((project) => (
               <li
                 key={project.campusName}
-                className="grid gap-5 border-t border-[var(--color-border)] py-6 tablet:grid-cols-[0.7fr_1.3fr] tablet:items-center tablet:gap-10 tablet:py-7"
+                className="grid gap-5 py-6 tablet:grid-cols-[0.7fr_1.3fr] tablet:items-center tablet:gap-10 tablet:py-7"
               >
                 <Heading variant="h3" className="text-[var(--color-brand)]">
                   {project.campusName}
@@ -278,7 +278,7 @@ export default function SuccessStoriesPage() {
             {milestones.map((milestone) => (
               <li
                 key={milestone.title}
-                className="grid gap-3 border-t border-[var(--color-border)] py-6 tablet:grid-cols-[0.65fr_0.8fr_1.55fr] tablet:items-start tablet:gap-8 tablet:py-7"
+                className="grid gap-3 py-6 tablet:grid-cols-[0.65fr_0.8fr_1.55fr] tablet:items-start tablet:gap-8 tablet:py-7"
               >
                 <p className="m-0 font-[var(--font-heading)] text-2xl font-bold leading-tight text-[var(--color-brand)]">
                   {milestone.figure}

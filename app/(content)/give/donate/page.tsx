@@ -151,7 +151,7 @@ export default function DonatePage() {
                 Find out more about SeedPower. Kindly help us raise funds in the
                 following areas of needs at SeedPower
               </Text>
-              <div className="border-t border-[var(--color-border)] pt-5">
+              <div>
                 <Heading
                   variant="h3"
                   id="donate-now-heading"
