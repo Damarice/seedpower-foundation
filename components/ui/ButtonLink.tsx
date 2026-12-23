@@ -95,7 +95,7 @@ export function ButtonLink({
     (href === '/give/donate' ||
       /^donate(?: now)?$/i.test(label.trim()));
   const donateStyles = isDonateButton
-    ? '!border-[var(--color-accent-red)] !bg-[var(--color-accent-red)] !text-white hover:!bg-[#a62c23]'
+    ? '!border-[var(--color-brand)] !bg-[var(--color-brand)] !text-white hover:!border-[var(--color-brand-hover)] hover:!bg-[var(--color-brand-hover)]'
     : '';
   const classes = cn(
     baseStyles,

@@ -210,11 +210,11 @@ export function HomeHeroCarousel() {
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(14,35,65,0.68)_0%,rgba(14,35,65,0.38)_52%,rgba(14,35,65,0.08)_100%)]"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(32,31,31,0.82)_0%,rgba(32,31,31,0.58)_52%,rgba(32,31,31,0.20)_100%)]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(0deg,rgba(14,35,65,0.30),transparent_58%)]"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(0deg,rgba(32,31,31,0.48),transparent_58%)]"
       />
 
       <div className="mx-auto flex min-h-[inherit] w-full max-w-[var(--container-wide)] flex-col justify-end px-[var(--container-padding-mobile)] pb-16 pt-12 tablet:px-[var(--container-padding-tablet)] tablet:pb-20 desktop:pb-24">
@@ -241,11 +241,11 @@ export function HomeHeroCarousel() {
           <h1 className="mb-5 max-w-[610px] font-[var(--font-heading)] text-[34px] font-bold leading-[1.08] tracking-[-0.025em] text-white tablet:text-[44px] desktop:mb-6 desktop:text-[56px] wide:text-[64px]">
             <span className={
               activeIndex === 0
-                ? 'text-[var(--color-accent-green)]'
+                ? 'text-[var(--color-accent-green-hero)]'
                 : activeIndex === 1
-                  ? 'text-[var(--color-accent-red)]'
-                  : 'text-[var(--color-accent-gold)]'
-            } style={{ color: activeIndex === 0 ? '#89c142' : activeIndex === 1 ? '#cf2e2e' : '#f2b443' }}>
+                  ? 'text-[var(--color-accent-red-hero)]'
+                  : 'text-[var(--color-accent-gold-hero)]'
+            } style={{ textShadow: '0 2px 18px rgba(32,31,31,0.72)' }}>
               {slide.accentHeadline}
             </span>{' '}
             {slide.headlineRest}
@@ -257,7 +257,7 @@ export function HomeHeroCarousel() {
             <ButtonLink
               href={slide.href}
               variant="primary"
-              className="group gap-3 !rounded-full !border-[var(--color-accent-red)] !bg-[var(--color-accent-red)] !px-5 !py-3 !text-sm !text-white shadow-[0_8px_24px_rgba(0,0,0,0.2)] hover:!bg-[#a62c23] hover:!shadow-[0_12px_28px_rgba(0,0,0,0.28)] tablet:!px-6 tablet:!text-base"
+              className="group gap-3 !rounded-full !border-[var(--color-brand)] !bg-[var(--color-brand)] !px-5 !py-3 !text-sm !text-white shadow-[0_8px_24px_rgba(0,0,0,0.2)] hover:!border-[var(--color-brand-hover)] hover:!bg-[var(--color-brand-hover)] hover:!shadow-[0_12px_28px_rgba(0,0,0,0.28)] tablet:!px-6 tablet:!text-base"
             >
               {slide.cta}
               <svg

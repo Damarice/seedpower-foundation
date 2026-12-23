@@ -451,7 +451,7 @@ All design tokens are declared in a single `@theme { }` block. Tailwind CSS 4 re
   --color-text-disabled:         #505050;
   --color-text-on-brand:         #ffffff;
   --color-text-on-dark:          #ffffff;
-  --color-text-footer-secondary: #aaaaaa;
+  --color-text-footer-secondary: #ffffff;
   --color-text-visited:          #4a6b2e;
   --color-text-placeholder:      #6b7280;
 

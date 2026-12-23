@@ -274,7 +274,7 @@ export function MobileNav({ id, onClose, closing = false }: MobileNavProps) {
           <ButtonLink
             href="/give/donate"
             variant="primary"
-            className="w-full justify-center !rounded-full !border-[var(--color-accent-red)] !bg-[var(--color-accent-red)] !py-3 !text-white shadow-sm hover:!bg-[#a62c23]"
+            className="w-full justify-center !rounded-full !border-[var(--color-brand)] !bg-[var(--color-brand)] !py-3 !text-white shadow-sm hover:!border-[var(--color-brand-hover)] hover:!bg-[var(--color-brand-hover)]"
             onClick={onClose}
           >
             Donate Now

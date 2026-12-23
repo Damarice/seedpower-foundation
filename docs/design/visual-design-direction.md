@@ -49,7 +49,7 @@ The original SeedPower Foundation green `#2D5016` is extracted from the logo ass
 | `--color-text-disabled` | `#505050` | 5.02:1 on `#cccccc` (AA) | Disabled button and input text |
 | `--color-text-on-brand` | `#ffffff` | 9.25:1 on brand (AAA) | Text inside green backgrounds |
 | `--color-text-on-dark` | `#ffffff` | 17.4:1 on `#1a1a1a` (AAA) | Text inside dark footer |
-| `--color-text-footer-secondary` | `#aaaaaa` | 7.49:1 on `#1a1a1a` (AAA) | Secondary text in footer |
+| `--color-text-footer-secondary` | `#ffffff` | 17.4:1 on `#1a1a1a` (AAA) | Footer text |
 | `--color-text-visited` | `#4a6b2e` | 6.12:1 (AA) | Visited inline links |
 | `--color-text-placeholder` | `#6b7280` | 4.83:1 (AA) | Input placeholder text |
 
@@ -421,7 +421,7 @@ Each column collapses into an expandable section. The logo and tagline remain at
 **Tagline:**
 - Text: "Exploit Potential. Eradicate Poverty."
 - Font: Inter, 14px, weight 400
-- Colour: `--color-text-footer-secondary` (`#aaaaaa`)
+- Colour: `--color-text-footer-secondary` (`#ffffff`)
 
 **Column headings:**
 - Font: Inter, 13px, weight 600
@@ -432,7 +432,7 @@ Each column collapses into an expandable section. The logo and tagline remain at
 
 **Footer links:**
 - Font: Inter, 14px, weight 400
-- Colour: `--color-text-footer-secondary` (`#aaaaaa`)
+- Colour: `--color-text-footer-secondary` (`#ffffff`)
 - Hover: `--color-text-on-dark` (`#ffffff`), no underline
 - Transition: `--transition-fast` (150ms)
 - Line-height: 2 (generous vertical rhythm)
@@ -445,7 +445,7 @@ Each column collapses into an expandable section. The logo and tagline remain at
 - Top border: 1px solid `rgba(255,255,255,0.1)`
 - Padding-top: 20px
 - Font: Inter, 13px, weight 400
-- Colour: `--color-text-footer-secondary` (`#aaaaaa`)
+- Colour: `--color-text-footer-secondary` (`#ffffff`)
 - Content: "© [year] SeedPower Foundation · Registration SRD/KK/121731/2019"
 - Privacy Policy and Sitemap links in same style
 

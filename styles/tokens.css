@@ -7,47 +7,50 @@
 
 @theme {
   /* ─── Brand Colours ─────────────────────────────────────────── */
-  --color-brand:         #2d5016;
-  --color-brand-hover:   #1f3a0f;
-  --color-brand-active:  #172a08;
-  --color-brand-surface: #f0f4e8;
+  --color-brand:         #016837;
+  --color-brand-hover:   #004f29;
+  --color-brand-active:  #003d20;
+  --color-brand-surface: #edf3e8;
 
   /* ─── Text Colours ───────────────────────────────────────────── */
-  --color-text-primary:          #211f20;
-  --color-text-secondary:        #4d5a68;
+  --color-text-primary:          #201f1f;
+  --color-text-secondary:        #615e5a;
   --color-text-disabled:         #505050;
   --color-text-on-brand:         #ffffff;
   --color-text-on-dark:          #ffffff;
-  --color-text-footer-secondary: #aaaaaa;
-  --color-text-visited:          #4a6b2e;
+  --color-text-footer-secondary: #ffffff;
+  --color-text-visited:          #724f29;
   --color-text-placeholder:      #6b7280;
 
   /* ─── Background Colours ─────────────────────────────────────── */
   --color-bg-page:     #ffffff;
-  --color-bg-soft:     #fafafa;
-  --color-bg-warm:     #fffdf8;
-  --color-bg-dark:     #2d5016;
+  --color-bg-soft:     #f7f5ef;
+  --color-bg-warm:     #ede7dc;
+  --color-bg-dark:     #201f1f;
   --color-bg-disabled: #cccccc;
-  --color-bg-dark-hover:        #1f3a0f;
-  --color-bg-dark-active:       #172a08;
-  --color-brand-active-surface: #e3ecd8;
+  --color-bg-dark-hover:        #343232;
+  --color-bg-dark-active:       #111111;
+  --color-brand-active-surface: #dfe8d8;
 
   /* ─── Border Colours ─────────────────────────────────────────── */
-  --color-border:           #ddd5c6;
-  --color-border-separator: #888888;
+  --color-border:           #ddd4c6;
+  --color-border-separator: #86817a;
 
   /* ─── Petra-inspired accents ────────────────────────────────── */
-  --color-accent-navy: #0e2341;
-  --color-accent-blue: #16304f;
-  --color-accent-red: #c8372c;
-  --color-accent-gold: #e9a021;
-  --color-accent-green: #0f7a4f;
-  --color-accent-cream: #fffdf8;
-  --color-accent-warm: #f1ece1;
-  --color-accent-green-soft: #e8f3ec;
-  --color-accent-red-soft: #fbeceb;
-  --color-accent-gold-soft: #fdf3e0;
-  --color-accent-blue-soft: #e6eef8;
+  --color-accent-navy: #201f1f;
+  --color-accent-blue: #724f29;
+  --color-accent-red: #865f3c;
+  --color-accent-gold: #8ac143;
+  --color-accent-green: #016837;
+  --color-accent-green-hero: #b8dc78;
+  --color-accent-red-hero: #d8bd9f;
+  --color-accent-gold-hero: #d9efad;
+  --color-accent-cream: #f7f5ef;
+  --color-accent-warm: #ede7dc;
+  --color-accent-green-soft: #edf3e8;
+  --color-accent-red-soft: #eee5dc;
+  --color-accent-gold-soft: #f1f5e8;
+  --color-accent-blue-soft: #f7f5ef;
 
   /* ─── Semantic Colours ───────────────────────────────────────── */
   --color-error: #b91c1c;
@@ -163,7 +166,7 @@
   --transition-slow: 300ms ease-out;
 
   /* ─── Focus Ring ─────────────────────────────────────────────── */
-  --focus-ring-color:  #2d5016;
+  --focus-ring-color:  #016837;
   --focus-ring-width:  2px;
   --focus-ring-offset: 3px;
   --focus-ring-style:  solid;

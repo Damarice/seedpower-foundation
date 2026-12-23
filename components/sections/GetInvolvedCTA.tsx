@@ -82,7 +82,7 @@ export function GetInvolvedCTA({ columns }: GetInvolvedCTAProps) {
                 size="default"
                 className={`mt-auto !rounded-full ${
                   index === 0
-                    ? '!border-[var(--color-accent-red)] !bg-[var(--color-accent-red)] !text-white !shadow-sm hover:!bg-[#a62c23]'
+                    ? '!border-[var(--color-brand)] !bg-[var(--color-brand)] !text-white !shadow-sm hover:!border-[var(--color-brand-hover)] hover:!bg-[var(--color-brand-hover)]'
                     : '!border-[var(--color-brand)] !text-[var(--color-brand)] hover:!bg-[var(--color-brand-surface)] active:!bg-[var(--color-brand-active-surface)]'
                 }`}
               >

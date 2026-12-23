@@ -23,9 +23,9 @@ const PROGRAMME_LINKS = [
 const footerLinkClass = [
   'inline-flex min-h-11 items-center py-1',
   'text-[length:var(--text-body-sm)] font-normal leading-snug',
-  'text-[var(--color-text-footer-secondary)]',
+  'text-[var(--color-text-on-dark)]',
   'transition-colors duration-[var(--transition-fast)]',
-  'hover:text-[var(--color-text-on-dark)]',
+  'hover:text-white hover:underline hover:underline-offset-4',
   'focus-visible:outline focus-visible:outline-[length:var(--focus-ring-width)]',
   'focus-visible:outline-white focus-visible:outline-offset-[var(--focus-ring-offset)]',
 ].join(' ');
@@ -51,7 +51,7 @@ function FacebookIcon() {
 export function Footer() {
   return (
     <footer
-      className="bg-[var(--color-bg-dark)] text-[var(--color-text-footer-secondary)]"
+      className="bg-[var(--color-bg-dark)] text-[var(--color-text-on-dark)]"
       aria-label="Site footer"
     >
       <div
@@ -79,7 +79,7 @@ export function Footer() {
             <h2 className="mb-2 font-[var(--font-heading)] text-base font-semibold text-white">
               Exploring Potential
             </h2>
-            <p className="max-w-[360px] text-[length:var(--text-body-sm)] leading-relaxed text-[var(--color-text-footer-secondary)]">
+            <p className="max-w-[360px] text-[length:var(--text-body-sm)] leading-relaxed text-[var(--color-text-on-dark)]">
               Education is central to SeedPower’s work: educating, equipping
               and empowering vulnerable children, including children with
               special needs and those at risk, to become Godly leaders and
@@ -147,7 +147,7 @@ export function Footer() {
             'tablet:px-[var(--container-padding-tablet)] desktop:flex-row desktop:items-center desktop:justify-between',
           ].join(' ')}
         >
-          <p className="mb-0 text-[13px] leading-relaxed text-[var(--color-text-footer-secondary)]">
+          <p className="mb-0 text-[13px] leading-relaxed text-[var(--color-text-on-dark)]">
             © <CopyrightYear /> SeedPower Foundation. All Rights Reserved.
           </p>
           <div className="flex items-center gap-3">
