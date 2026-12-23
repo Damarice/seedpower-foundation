@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { abrilFatface, openSans } from '@/lib/fonts';
+import { dmSerifDisplay, openSans } from '@/lib/fonts';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { SiteInteractions } from '@/components/layout/SiteInteractions';
@@ -56,7 +56,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${abrilFatface.variable} ${openSans.variable}`}
+      className={`${dmSerifDisplay.variable} ${openSans.variable}`}
     >
       <body>
         {/*

@@ -47,7 +47,7 @@ export function ProgrammeGridSection({
 
         {/* Programme grid */}
         <div
-          className="grid grid-cols-1 items-stretch gap-6 tablet:grid-cols-2 tablet:gap-8 desktop:grid-cols-[1.12fr_0.88fr]"
+          className="grid grid-cols-1 items-stretch gap-6 tablet:grid-cols-2 tablet:gap-8"
         >
           {programmes.map((programme, index) => (
             <ProgrammeCard
@@ -55,7 +55,6 @@ export function ProgrammeGridSection({
               {...programme}
               className={[
                 programme.className,
-                index === 0 ? 'desktop:self-stretch' : 'desktop:mt-12',
                 index % 3 === 0
                   ? 'border-t-4 border-t-[var(--color-accent-green)]'
                   : index % 3 === 1

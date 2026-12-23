@@ -67,7 +67,10 @@ export function SiteInteractions() {
     if (homePage) {
       homePage
         .querySelectorAll<HTMLElement>(':scope > section:not(.home-hero)')
-        .forEach((target) => targets.add(target));
+        .forEach((target, index) => {
+          revealDirections.set(target, index % 2 === 0 ? 'left' : 'right');
+          targets.add(target);
+        });
     } else {
       main.querySelectorAll<HTMLElement>('section').forEach((target) =>
         targets.add(target)

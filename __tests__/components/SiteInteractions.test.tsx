@@ -230,9 +230,9 @@ describe('SiteInteractions', () => {
       expect(
         animationFrames.map((frames) => frames[0]?.transform)
       ).toEqual([
-        'translateY(14px)',
-        'translateY(14px)',
-        'translateY(14px)',
+        'translateX(-24px)',
+        'translateX(24px)',
+        'translateX(-24px)',
         'translateX(-24px)',
         'translateY(14px)',
         'translateX(24px)',

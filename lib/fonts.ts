@@ -1,14 +1,15 @@
-import { Abril_Fatface, Open_Sans } from 'next/font/google';
+import { DM_Serif_Display, Open_Sans } from 'next/font/google';
 
 /**
- * Abril Fatface — selected editorial display typeface.
- * Used for large H1 and H2 headings to provide a confident NGO editorial voice.
+ * DM Serif Display — restrained editorial display typeface.
+ * Used for large H1 and H2 headings to provide a confident NGO voice
+ * without the heavier, poster-like character of Abril Fatface.
  */
-export const abrilFatface = Abril_Fatface({
+export const dmSerifDisplay = DM_Serif_Display({
   weight: ['400'],
   subsets: ['latin'],
   display: 'swap',
-  variable: '--font-abril',
+  variable: '--font-dm-serif',
 });
 
 /**

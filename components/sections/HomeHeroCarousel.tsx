@@ -196,10 +196,10 @@ export function HomeHeroCarousel() {
             alt=""
             fill
             sizes="100vw"
-            quality={85}
+            quality={90}
             loading={index === activeIndex ? 'eager' : 'lazy'}
             fetchPriority={index === activeIndex ? 'high' : undefined}
-            className="object-cover object-center"
+            className="object-cover object-[55%_58%] tablet:object-center"
           />
         </div>
       ))}
@@ -238,7 +238,7 @@ export function HomeHeroCarousel() {
             <span className="h-1.5 w-6 rounded-full bg-[var(--color-accent-gold)]" />
             <span className="h-1.5 w-6 rounded-full bg-[var(--color-accent-red)]" />
           </div>
-          <h1 className="hero-load-heading mb-5 max-w-[820px] font-[var(--font-heading)] text-[34px] font-normal leading-[1.02] tracking-[0.01em] text-white tablet:text-[52px] desktop:mb-6 desktop:text-[68px] wide:text-[76px]" style={{ textShadow: '0 3px 24px rgba(32,31,31,0.72)' }}>
+          <h1 className="hero-load-heading mb-5 max-w-[820px] font-[var(--font-heading)] text-[36px] font-normal leading-[1.02] tracking-[-0.015em] text-white tablet:text-[54px] desktop:mb-6 desktop:text-[70px] wide:text-[78px]" style={{ textShadow: '0 3px 24px rgba(32,31,31,0.72)' }}>
             {slide.headline}
           </h1>
           <p className="hero-load-description mb-0 max-w-[620px] border-l-2 border-[var(--color-accent-gold)] pl-5 font-[var(--font-body)] text-[15px] leading-[1.7] text-white tablet:text-lg">
