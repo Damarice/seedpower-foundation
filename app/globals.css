@@ -429,24 +429,8 @@ p:last-child {
   margin-bottom: 0;
 }
 
-/* Global visual-accent rhythm for all inner pages.
-   Keep surfaces light and readable; place the sample site's colors in
-   headings, top rules, cards, icons, and restrained calls to action. */
-main > section:not(.home-hero) {
-  border-top: 5px solid var(--color-accent-green);
-}
-
-main > section:not(.home-hero):nth-of-type(4n + 2) {
-  border-top-color: var(--color-accent-red);
-}
-
-main > section:not(.home-hero):nth-of-type(4n + 3) {
-  border-top-color: var(--color-accent-gold);
-}
-
-main > section:not(.home-hero):nth-of-type(4n + 4) {
-  border-top-color: var(--color-accent-blue);
-}
+/* Inner-page surfaces transition through spacing and background colour,
+   rather than repeated decorative rules. */
 
 main > section:not(.home-hero):nth-of-type(4n + 1) h2,
 main > section:not(.home-hero):nth-of-type(4n + 1) h3 {

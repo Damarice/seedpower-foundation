@@ -26,7 +26,7 @@ describe('Section', () => {
   it('applies soft background variant', () => {
     const { container } = render(<Section background="soft">Soft</Section>);
     const el = container.firstChild as HTMLElement;
-    expect(el.className).toContain('bg-[var(--color-accent-blue-soft)]');
+    expect(el.className).toContain('bg-[var(--color-bg-soft)]');
     expect(el.className).toContain('text-[var(--color-text-primary)]');
   });
 
@@ -79,7 +79,7 @@ describe('Section', () => {
     const { container } = render(<Section>Spacing</Section>);
     const el = container.firstChild as HTMLElement;
     expect(el.className).toContain('py-[var(--space-8)]');
-    expect(el.className).toContain('tablet:py-[var(--space-10)]');
+    expect(el.className).toContain('tablet:py-[var(--space-12)]');
     expect(el.className).toContain('desktop:py-[var(--space-16)]');
   });
 

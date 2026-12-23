@@ -17,16 +17,16 @@ export interface SectionProps extends HTMLAttributes<HTMLElement> {
 
 const backgroundStyles: Record<SectionBackground, string> = {
   white: 'bg-[var(--color-bg-page)] text-[var(--color-text-primary)]',
-  soft: 'bg-[var(--color-accent-blue-soft)] text-[var(--color-text-primary)]',
+  soft: 'bg-[var(--color-bg-soft)] text-[var(--color-text-primary)]',
   warm: 'bg-[var(--color-accent-warm)] text-[var(--color-text-primary)]',
   brand: 'bg-brand text-[var(--color-text-on-brand)]',
   dark: 'bg-[var(--color-bg-dark)] text-[var(--color-text-on-dark)]',
 };
 
 const baseStyles = [
-  /* Vertical padding: 32px mobile, 40px tablet, 64px desktop */
+  /* Consistent vertical rhythm across all content pages */
   'py-[var(--space-8)]',
-  'tablet:py-[var(--space-10)]',
+  'tablet:py-[var(--space-12)]',
   'desktop:py-[var(--space-16)]',
 ].join(' ');
 

@@ -98,9 +98,9 @@ export function StoriesOfChangeSection() {
                     alt={story.imageAlt ?? ''}
                     fill
                     sizes="(max-width: 767px) 100vw, (max-width: 1279px) 50vw, 600px"
-                    quality={85}
+                    quality={90}
                     className={[
-                      'object-cover',
+                      'object-cover object-center',
                       '[transition:transform_var(--transition-slow)]',
                       '[@media(hover:hover)]:group-hover:scale-[1.025]',
                       '[@media(hover:hover)]:group-focus-within:scale-[1.025]',
@@ -127,12 +127,12 @@ export function StoriesOfChangeSection() {
                   aria-hidden="true"
                   className={[
                     'absolute inset-0',
-                    'bg-[linear-gradient(180deg,rgba(20,32,15,0.06)_18%,rgba(20,32,15,0.68)_100%)]',
-                    '[@media(hover:hover)]:group-hover:bg-[linear-gradient(180deg,rgba(20,32,15,0.12)_8%,rgba(20,32,15,0.82)_100%)]',
-                    '[@media(hover:hover)]:group-focus-within:bg-[linear-gradient(180deg,rgba(20,32,15,0.12)_8%,rgba(20,32,15,0.82)_100%)]',
+                    'bg-[linear-gradient(180deg,transparent_45%,rgba(20,32,15,0.12)_68%,rgba(20,32,15,0.72)_100%)]',
+                    '[@media(hover:hover)]:group-hover:bg-[linear-gradient(180deg,transparent_45%,rgba(20,32,15,0.18)_68%,rgba(20,32,15,0.78)_100%)]',
+                    '[@media(hover:hover)]:group-focus-within:bg-[linear-gradient(180deg,transparent_45%,rgba(20,32,15,0.18)_68%,rgba(20,32,15,0.78)_100%)]',
                     'transition-[background] duration-[var(--transition-slow)]',
                     isActive
-                      ? 'bg-[linear-gradient(180deg,rgba(20,32,15,0.12)_8%,rgba(20,32,15,0.82)_100%)]'
+                      ? 'bg-[linear-gradient(180deg,transparent_45%,rgba(20,32,15,0.18)_68%,rgba(20,32,15,0.78)_100%)]'
                       : '',
                   ].join(' ')}
                 />
@@ -160,10 +160,7 @@ export function StoriesOfChangeSection() {
                   id={`${story.id}-story-details`}
                   className={[
                     'absolute inset-x-0 bottom-0 z-10 p-6 text-white',
-                    '[@media(hover:hover)]:group-hover:translate-y-0',
-                    '[@media(hover:hover)]:group-focus-within:translate-y-0',
-                    isActive ? 'translate-y-0' : 'translate-y-[calc(100%-176px)]',
-                    'transition-transform duration-[var(--transition-slow)] ease-out',
+                    'transition-opacity duration-[var(--transition-slow)]',
                     'motion-reduce:transition-none',
                   ].join(' ')}
                 >
@@ -172,7 +169,7 @@ export function StoriesOfChangeSection() {
                   </p>
                   <h3
                     id={`${story.id}-story-title`}
-                    className="mb-3 max-w-[360px] font-[var(--font-heading)] text-[22px] font-bold leading-[1.2] text-white tablet:text-2xl"
+                    className="mb-3 max-w-[360px] font-[var(--font-heading)] text-[length:var(--text-h3)] font-bold leading-[var(--text-h3--lh)] text-white"
                   >
                     {story.title}
                   </h3>

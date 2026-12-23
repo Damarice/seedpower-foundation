@@ -300,7 +300,7 @@ export default function WhoWeArePage() {
               plant seeds of hope, opportunity, and knowledge — and nurture them
               until lives are changed.
             </Text>
-            <p className="border-l-4 border-[var(--color-brand)] bg-[var(--color-brand-surface)] px-5 py-4 font-[var(--font-heading)] text-xl font-semibold leading-relaxed text-[var(--color-brand)] tablet:text-2xl">
+            <p className="bg-[var(--color-brand-surface)] px-5 py-4 font-[var(--font-heading)] text-[length:var(--text-h3)] font-semibold leading-[var(--text-h3--lh)] text-[var(--color-brand)]">
               Planting Seeds of Hope, Nurturing Potential, Transforming Lives.
             </p>
           </div>
