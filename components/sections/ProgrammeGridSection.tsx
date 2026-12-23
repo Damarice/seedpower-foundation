@@ -32,9 +32,12 @@ export function ProgrammeGridSection({
     >
       <Container>
         <div className="mb-12 border-t border-[var(--color-border)] pt-7 tablet:mb-14 desktop:mb-16 desktop:pt-9">
+          <p className="mb-4 font-[var(--font-body)] text-[11px] font-bold uppercase tracking-[0.2em] text-[var(--color-brand)]">
+            Our work
+          </p>
           <h2
             id="programmes-heading"
-            className="mb-7 font-[var(--font-heading)] text-[length:var(--text-h2)] font-bold leading-[var(--text-h2--lh)] tracking-[-0.025em] text-[var(--color-text-primary)] tablet:mb-9"
+            className="mb-7 max-w-[780px] font-[var(--font-heading)] text-[length:var(--text-h1)] font-bold leading-[1.05] tracking-[-0.035em] text-[var(--color-text-primary)] tablet:mb-9"
           >
             {heading}
           </h2>
@@ -47,7 +50,7 @@ export function ProgrammeGridSection({
 
         {/* Programme grid */}
         <div
-          className="grid grid-cols-1 items-stretch gap-6 tablet:grid-cols-2 tablet:gap-8"
+          className="grid grid-cols-1 items-stretch gap-6 tablet:grid-cols-2 tablet:gap-8 desktop:grid-cols-[1.18fr_0.82fr]"
         >
           {programmes.map((programme, index) => (
             <ProgrammeCard

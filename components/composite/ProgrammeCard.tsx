@@ -68,7 +68,7 @@ export function ProgrammeCard({
     >
       {/* ── Image area ──────────────────────────────────────────── */}
       <div
-        className="relative aspect-[16/10] w-full overflow-hidden bg-[var(--color-bg-soft)]"
+        className="relative aspect-[16/10] w-full overflow-hidden bg-[var(--color-bg-soft)] desktop:aspect-[16/11]"
       >
         {imageSrc ? (
           <Image
@@ -108,11 +108,11 @@ export function ProgrammeCard({
       </div>
 
       {/* ── Content area ────────────────────────────────────────── */}
-      <div className="flex flex-1 flex-col items-start p-5 tablet:p-7">
+      <div className="flex flex-1 flex-col items-start p-5 tablet:p-7 desktop:p-8">
         <h3
           className={cn(
             'mb-2 font-[var(--font-heading)] text-[length:var(--text-h3)]',
-            'leading-[var(--text-h3--lh)] font-semibold text-[var(--color-brand)]'
+            'leading-[var(--text-h3--lh)] font-bold tracking-[-0.02em] text-[var(--color-brand)]'
           )}
         >
           {title}

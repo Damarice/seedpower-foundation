@@ -37,18 +37,25 @@ export function GetInvolvedCTA({ columns }: GetInvolvedCTAProps) {
     >
       <div
         aria-hidden="true"
-        className="absolute right-0 top-0 h-28 w-[38%] bg-[var(--color-accent-gold)]/20"
+        className="absolute right-0 top-0 h-36 w-[42%] bg-[var(--color-accent-gold)]/25"
       />
       <Container>
-        <h2
-          id="get-involved-heading"
-          className="mb-3 font-[var(--font-heading)] text-[length:var(--text-h2)] font-bold tracking-[-0.025em] text-[var(--color-text-primary)] tablet:text-3xl"
-        >
-          Get Involved
-        </h2>
-        <p className="mb-10 max-w-[680px] font-[var(--font-body)] text-base leading-relaxed text-[var(--color-text-secondary)] tablet:mb-12">
-          Support children’s learning and the communities around their schools.
-        </p>
+        <div className="mb-10 grid gap-5 border-b border-[var(--color-border)] pb-8 tablet:mb-12 tablet:grid-cols-[1fr_0.75fr] tablet:items-end desktop:pb-10">
+          <div>
+            <p className="mb-3 font-[var(--font-body)] text-[11px] font-bold uppercase tracking-[0.2em] text-[var(--color-brand)]">
+              Take part
+            </p>
+            <h2
+              id="get-involved-heading"
+              className="mb-0 font-[var(--font-heading)] text-[length:var(--text-h1)] font-bold leading-[1.05] tracking-[-0.035em] text-[var(--color-text-primary)]"
+            >
+              Get Involved
+            </h2>
+          </div>
+          <p className="mb-0 max-w-[560px] font-[var(--font-body)] text-base leading-relaxed text-[var(--color-text-secondary)]">
+            Support children’s learning and the communities around their schools.
+          </p>
+        </div>
         <div
           className="grid grid-cols-1 items-stretch gap-5 tablet:grid-cols-3 tablet:gap-6 desktop:gap-8"
         >

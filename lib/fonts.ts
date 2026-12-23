@@ -1,15 +1,13 @@
-import { DM_Serif_Display, Open_Sans } from 'next/font/google';
+import { Bricolage_Grotesque, Open_Sans } from 'next/font/google';
 
 /**
- * DM Serif Display — restrained editorial display typeface.
- * Used for large H1 and H2 headings to provide a confident NGO voice
- * without the heavier, poster-like character of Abril Fatface.
+ * Bricolage Grotesque — expressive heading typeface.
  */
-export const dmSerifDisplay = DM_Serif_Display({
-  weight: ['400'],
+export const bricolageGrotesque = Bricolage_Grotesque({
+  weight: ['600', '700', '800'],
   subsets: ['latin'],
   display: 'swap',
-  variable: '--font-dm-serif',
+  variable: '--font-bricolage',
 });
 
 /**

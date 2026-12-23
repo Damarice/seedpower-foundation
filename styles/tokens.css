@@ -56,7 +56,7 @@
   --color-error: #b91c1c;
 
   /* ─── Font Families ──────────────────────────────────────────── */
-  --font-heading: var(--font-dm-serif), Georgia, serif;
+  --font-heading: var(--font-bricolage), system-ui, sans-serif;
   --font-body:    var(--font-open-sans), system-ui, sans-serif;
   --font-navigation: var(--font-open-sans), Helvetica, Arial, sans-serif;
 
