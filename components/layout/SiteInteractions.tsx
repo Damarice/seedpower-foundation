@@ -60,6 +60,7 @@ export function SiteInteractions() {
     const targets = new Set<HTMLElement>();
     const revealDelays = new WeakMap<HTMLElement, number>();
     const revealDirections = new WeakMap<HTMLElement, 'up' | 'left' | 'right'>();
+    const imageTargets = new WeakSet<HTMLElement>();
     const homePage =
       pathname === '/' ? main.querySelector<HTMLElement>('.home-page') : null;
 
@@ -68,7 +69,7 @@ export function SiteInteractions() {
         .querySelectorAll<HTMLElement>(':scope > section:not(.home-hero)')
         .forEach((target) => targets.add(target));
     } else {
-      main.querySelectorAll<HTMLElement>(':scope > section').forEach((target) =>
+      main.querySelectorAll<HTMLElement>('section').forEach((target) =>
         targets.add(target)
       );
     }
@@ -93,6 +94,19 @@ export function SiteInteractions() {
       });
     });
 
+    const footer = document.querySelector<HTMLElement>('footer');
+    if (footer) targets.add(footer);
+
+    main.querySelectorAll<HTMLImageElement>('img').forEach((image) => {
+      if (image.closest('.home-hero') || image.closest('header')) return;
+      imageTargets.add(image);
+      targets.add(image);
+    });
+    footer?.querySelectorAll<HTMLImageElement>('img').forEach((image) => {
+      imageTargets.add(image);
+      targets.add(image);
+    });
+
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -100,8 +114,9 @@ export function SiteInteractions() {
           const target = entry.target as HTMLElement;
           const delay = revealDelays.get(target) ?? 0;
           const direction = revealDirections.get(target) ?? 'up';
-          const initialTransform =
-            direction === 'left'
+          const initialTransform = imageTargets.has(target)
+            ? 'translateY(10px) scale(1.025)'
+            : direction === 'left'
               ? 'translateX(-24px)'
               : direction === 'right'
                 ? 'translateX(24px)'

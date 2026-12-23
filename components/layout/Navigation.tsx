@@ -36,8 +36,10 @@ interface DropdownItemProps {
 
 function DropdownItem({ item }: DropdownItemProps) {
   const [open, setOpen] = useState(false);
+  const [closing, setClosing] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
+  const closeTimerRef = useRef<number | undefined>(undefined);
   const baseId = useId();
   const dropdownId = `dropdown-${baseId}`;
   const pathname = usePathname();
@@ -45,7 +47,24 @@ function DropdownItem({ item }: DropdownItemProps) {
   const isActive = pathname === item.href ||
     item.children?.some((c) => pathname === c.href);
 
-  const close = useCallback(() => setOpen(false), []);
+  const close = useCallback(() => {
+    if (closeTimerRef.current !== undefined) return;
+    setClosing(true);
+    closeTimerRef.current = window.setTimeout(() => {
+      setOpen(false);
+      setClosing(false);
+      closeTimerRef.current = undefined;
+    }, 180);
+  }, []);
+
+  useEffect(
+    () => () => {
+      if (closeTimerRef.current !== undefined) {
+        window.clearTimeout(closeTimerRef.current);
+      }
+    },
+    []
+  );
 
   // Close when clicking outside or focus leaves the container
   useEffect(() => {
@@ -92,7 +111,14 @@ function DropdownItem({ item }: DropdownItemProps) {
       <button
         ref={triggerRef}
         type="button"
-        onClick={() => setOpen((v) => !v)}
+        onClick={() => {
+          if (open) {
+            close();
+            return;
+          }
+          setClosing(false);
+          setOpen(true);
+        }}
         onKeyDown={(e) => {
           if (e.key === 'Escape') {
             close();
@@ -136,7 +162,7 @@ function DropdownItem({ item }: DropdownItemProps) {
           id={dropdownId}
           role="menu"
           className={[
-            'nav-dropdown-enter',
+            closing ? 'nav-dropdown-exit' : 'nav-dropdown-enter',
             'absolute left-0 mt-1',
             'min-w-[200px]',
             'bg-[var(--color-bg-page)]',

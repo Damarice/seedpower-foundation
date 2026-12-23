@@ -52,6 +52,28 @@
   }
 }
 
+@keyframes hero-load-up {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-load-scale {
+  from {
+    opacity: 0;
+    transform: scaleX(0.72);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .hero-image-enter-next {
     animation: hero-image-enter-next 800ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
@@ -72,6 +94,31 @@
   .hero-indicator-progress {
     animation: hero-indicator-progress 5000ms linear both;
     transform-origin: left center;
+  }
+
+  .hero-load-indicator,
+  .hero-load-heading,
+  .hero-load-description,
+  .hero-load-actions {
+    opacity: 0;
+    animation: hero-load-up 640ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .hero-load-indicator {
+    animation-name: hero-load-scale;
+    animation-delay: 80ms;
+  }
+
+  .hero-load-heading {
+    animation-delay: 180ms;
+  }
+
+  .hero-load-description {
+    animation-delay: 300ms;
+  }
+
+  .hero-load-actions {
+    animation-delay: 420ms;
   }
 }
 
@@ -155,6 +202,17 @@ html {
   }
 }
 
+@keyframes dropdown-out {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.985);
+  }
+}
+
 @keyframes drawer-in {
   from {
     transform: translateX(-100%);
@@ -216,6 +274,11 @@ html {
   animation: dropdown-in var(--transition-std) cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
+.nav-dropdown-exit {
+  transform-origin: top left;
+  animation: dropdown-out 180ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
 .mobile-drawer-enter {
   animation: drawer-in var(--transition-slow) cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
@@ -246,6 +309,7 @@ html {
 
 @media (prefers-reduced-motion: reduce) {
   .nav-dropdown-enter,
+  .nav-dropdown-exit,
   .mobile-drawer-enter,
   .mobile-drawer-exit,
   .mobile-nav-overlay-enter,

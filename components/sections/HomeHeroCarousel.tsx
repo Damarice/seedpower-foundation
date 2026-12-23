@@ -232,13 +232,13 @@ export function HomeHeroCarousel() {
         >
           <div
             aria-hidden="true"
-            className="mb-5 flex items-center gap-2"
+            className="hero-load-indicator mb-5 flex items-center gap-2"
           >
             <span className="h-1.5 w-10 rounded-full bg-[var(--color-accent-green)]" />
             <span className="h-1.5 w-6 rounded-full bg-[var(--color-accent-gold)]" />
             <span className="h-1.5 w-6 rounded-full bg-[var(--color-accent-red)]" />
           </div>
-          <h1 className="mb-5 max-w-[610px] font-[var(--font-heading)] text-[34px] font-bold leading-[1.08] tracking-[-0.025em] text-white tablet:text-[44px] desktop:mb-6 desktop:text-[56px] wide:text-[64px]">
+          <h1 className="hero-load-heading mb-5 max-w-[610px] font-[var(--font-heading)] text-[34px] font-bold leading-[1.08] tracking-[-0.025em] text-white tablet:text-[44px] desktop:mb-6 desktop:text-[56px] wide:text-[64px]">
             <span className={
               activeIndex === 0
                 ? 'text-[var(--color-accent-green-hero)]'
@@ -250,10 +250,10 @@ export function HomeHeroCarousel() {
             </span>{' '}
             {slide.headlineRest}
           </h1>
-          <p className="mb-0 max-w-[560px] font-[var(--font-body)] text-base leading-[1.75] text-white/90 tablet:text-lg">
+          <p className="hero-load-description mb-0 max-w-[560px] font-[var(--font-body)] text-base leading-[1.75] text-white/90 tablet:text-lg">
             {slide.description}
           </p>
-          <div className="mt-7 tablet:mt-9">
+          <div className="hero-load-actions mt-7 tablet:mt-9">
             <ButtonLink
               href={slide.href}
               variant="primary"
